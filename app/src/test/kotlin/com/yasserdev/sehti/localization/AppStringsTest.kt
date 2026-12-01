@@ -13,6 +13,9 @@ class AppStringsTest {
             assertFalse(strings.disclaimerBody.isBlank())
             assertFalse(strings.privacyPromise.isBlank())
             assertFalse(strings.emergencySummary.isBlank())
+            assertFalse(strings.deleteAllHealthData.isBlank())
+            assertFalse(strings.deleteAllConfirmBody.isBlank())
+            assertFalse(strings.deleteAllComplete.isBlank())
             assertTrue(strings.disclaimerBody.length > 80)
         }
     }

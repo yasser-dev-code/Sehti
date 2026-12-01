@@ -83,6 +83,13 @@ data class AppStrings(
     val exportContinue: String,
     val exportComplete: String,
     val exportFailed: String,
+    val privacyControls: String,
+    val deleteAllHealthData: String,
+    val deleteAllHealthDataSummary: String,
+    val deleteAllConfirmTitle: String,
+    val deleteAllConfirmBody: String,
+    val deleteAllConfirm: String,
+    val deleteAllComplete: String,
 )
 
 private val arabic = AppStrings(
@@ -171,6 +178,13 @@ private val arabic = AppStrings(
     exportContinue = "اختيار مكان الحفظ",
     exportComplete = "تم حفظ ملف التصدير.",
     exportFailed = "تعذر حفظ الملف. اختر مكاناً آخر وحاول مجدداً.",
+    privacyControls = "الخصوصية والبيانات",
+    deleteAllHealthData = "حذف جميع السجلات الصحية",
+    deleteAllHealthDataSummary = "يحذف نهائياً كل قياساتك وسجلاتك الصحية من هذا الجهاز. تبقى اللغة والمظهر وحجم الخط كما هي.",
+    deleteAllConfirmTitle = "حذف جميع السجلات الصحية؟",
+    deleteAllConfirmBody = "لا يمكن التراجع عن هذا الإجراء. لن يحذف أي ملف CSV سبق أن صدّرته إلى مكان آخر.",
+    deleteAllConfirm = "حذف نهائياً",
+    deleteAllComplete = "تم حذف جميع السجلات الصحية من التطبيق.",
 )
 
 private val darija = AppStrings(
@@ -259,6 +273,13 @@ private val darija = AppStrings(
     exportContinue = "اختار فين يتحفظ",
     exportComplete = "تحفظ ملف التصدير.",
     exportFailed = "ما قدرناش نحفظو الملف. اختار بلاصة أخرى وعاود جرّب.",
+    privacyControls = "الخصوصية والمعلومات",
+    deleteAllHealthData = "مسح كاع السجلات الصحية",
+    deleteAllHealthDataSummary = "كيمسح نهائياً كاع القياسات والسجلات الصحية من هاد التليفون. اللغة والمظهر وحجم الخط كيبقاو كيف ما هما.",
+    deleteAllConfirmTitle = "واش نمسحو كاع السجلات الصحية؟",
+    deleteAllConfirmBody = "ما يمكنش ترجع هاد العملية. ملفات CSV اللي سبق خرجتيهم وبقاو فبلاصة أخرى ما غاديش يتمسحو.",
+    deleteAllConfirm = "مسح نهائياً",
+    deleteAllComplete = "تمسحات كاع السجلات الصحية من التطبيق.",
 )
 
 private val french = AppStrings(
@@ -347,6 +368,13 @@ private val french = AppStrings(
     exportContinue = "Choisir l’emplacement",
     exportComplete = "Le fichier a été enregistré.",
     exportFailed = "Impossible d’enregistrer le fichier. Choisissez un autre emplacement et réessayez.",
+    privacyControls = "Confidentialité et données",
+    deleteAllHealthData = "Supprimer tous les dossiers de santé",
+    deleteAllHealthDataSummary = "Supprime définitivement toutes vos mesures et données de santé de cet appareil. La langue, le thème et la taille du texte sont conservés.",
+    deleteAllConfirmTitle = "Supprimer toutes les données de santé ?",
+    deleteAllConfirmBody = "Cette action est irréversible. Elle ne supprime pas les fichiers CSV déjà exportés vers un autre emplacement.",
+    deleteAllConfirm = "Supprimer définitivement",
+    deleteAllComplete = "Toutes les données de santé ont été supprimées de l’application.",
 )
 
 fun stringsFor(language: AppLanguage): AppStrings = when (language) {

@@ -23,6 +23,10 @@ class HealthRepository(private val bloodGlucoseDao: BloodGlucoseDao) {
     suspend fun deleteBloodGlucoseEntry(entry: BloodGlucoseEntry) {
         bloodGlucoseDao.delete(entry.toEntity())
     }
+
+    suspend fun deleteAllHealthData() {
+        bloodGlucoseDao.deleteAll()
+    }
 }
 
 private fun BloodGlucoseEntity.toDomain() = BloodGlucoseEntry(

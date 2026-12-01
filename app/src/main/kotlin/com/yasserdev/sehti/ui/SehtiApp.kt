@@ -77,6 +77,7 @@ fun SehtiApp(viewModel: SehtiViewModel) {
                             onLanguageSelected = viewModel::setLanguage,
                             onThemeSelected = viewModel::setThemeMode,
                             onFontScaleSelected = viewModel::setFontScale,
+                            onDeleteAllHealthData = viewModel::deleteAllHealthData,
                             onBack = { navController.popBackStack() },
                         )
                     }

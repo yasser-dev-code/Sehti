@@ -12,7 +12,7 @@ This file is the authoritative handoff record for continuing Sehti development i
 - **Application ID:** `com.yasserdev.sehti`
 - **Minimum Android version:** Android 8.0 / API 26
 - **Primary device target:** Samsung Galaxy A03s (SM-A037F/DS)
-- **Latest implementation commit:** `1ca7052` — `feat: add glucose targets and offline trend charts`
+- **Latest implementation commit:** `3ce5ec3` — `test: stabilize on-device instrumentation`
 
 ## Completed features and tasks
 
@@ -79,6 +79,17 @@ This file is the authoritative handoff record for continuing Sehti development i
 - Migrated Compose tests to the current `junit4.v2` rule API so no deprecated test rule is committed.
 - Created implementation checkpoint commit `1ca7052`.
 
+### Milestone 5 — API 37.1 device execution and instrumentation stabilization (2026-12-01)
+
+- Created the `Sehti_API_37_1_LowMem` AVD using the installed Android 37.1 Google Play x86_64 16 KB-page image and a compact 720 × 1280 small-phone profile.
+- Confirmed that the Codex shell cannot expose Windows Hypervisor Platform to a directly launched emulator, while the same AVD starts successfully through the installed Android Studio Device Manager.
+- Completed first boot, verified ADB state `device` and `sys.boot_completed=1`, and installed both the application and instrumentation APKs.
+- Executed all four Android tests on the API 37.1 emulator. The first run correctly exposed two failures: Room's schema helper resolved an incompatible serialization runtime, and the French privacy test did not scroll its destructive action into the compact viewport.
+- Aligned debug/AndroidTest `kotlinx.serialization` to 1.8.1, matching Room 2.8.5's migration helper, and made the compact-screen privacy test scroll to and verify the delete button before clicking it.
+- Rebuilt, reinstalled, and reran the complete suite. All four tests passed: real Room CRUD/order/delete-all, exported version-1 schema creation/query, unset clinician-defined target guidance, and irreversible deletion confirmation.
+- Reran the complete non-device regression gate after the fixes: JVM tests, lint, and instrumentation-APK assembly all passed.
+- Created implementation checkpoint commit `3ce5ec3`.
+
 ## Environment audit
 
 | Component | Observed state | Notes |
@@ -88,8 +99,8 @@ This file is the authoritative handoff record for continuing Sehti development i
 | Android SDK | Installed | `C:\Users\yasse\AppData\Local\Android\Sdk` |
 | Android platform | Installed | `android-36.1`, `android-37.0`, and `android-37.1`; the project compiles against 37.1 |
 | Android build tools | Installed | `36.0.0` and `37.0.0` |
-| ADB | Installed | Version `37.0.3-16887417`; no connected devices |
-| Emulator | Installed | No AVD is currently configured |
+| ADB | Installed and device-verified | Version `37.0.3-16887417`; `emulator-5554` reached `device` with `sys.boot_completed=1` during validation |
+| Emulator | Configured and boot-tested | `Sehti_API_37_1_LowMem`, Android/API 37.1, Google Play x86_64 16 KB-page image, 720 × 1280 compact profile; launch through Android Studio is required in the Codex sandbox |
 | Standalone Gradle | Not installed | Checked-in Gradle 9.6.0 Wrapper is the supported entry point |
 | Git | Installed | Version `2.56.1.windows.1`; global identity is configured |
 | GitHub CLI | Installed | Version `2.104.0`; saved authentication for `yasser-dev-code` is invalid (HTTP 401) |
@@ -120,6 +131,8 @@ The current Compose 1.13 artifacts require compile SDK 37.1 or newer. Platform 3
 - Trend charts use only local journal data, fixed retrospective windows (24 hours, 7 days, and 30 days), and a Compose Canvas implementation with no third-party chart dependency.
 - The packaged APK may retain WorkManager's local scheduling permissions (`WAKE_LOCK`, `ACCESS_NETWORK_STATE`, `RECEIVE_BOOT_COMPLETED`, and `FOREGROUND_SERVICE`). `ACCESS_NETWORK_STATE` only observes connectivity; the APK deliberately omits `INTERNET`, so it cannot open network sockets through normal Android APIs.
 - Codex build verification uses a fresh `%TEMP%` project mirror, a persistent read-mostly dependency cache, `--no-build-cache`, and a mirror-local `ANDROID_USER_HOME`. The authoritative source remains `C:\Users\yasse\Desktop\Sehti`.
+- AndroidTest resolves dependencies consistently with the debug target. The debug and AndroidTest configurations therefore align `kotlinx.serialization` to 1.8.1, the version requested by Room 2.8.5's migration helper, instead of accepting Lifecycle's older 1.7.3 runtime.
+- In the Codex sandbox, Gradle's Java child cannot execute the SDK `adb.exe` even though direct ADB commands are permitted. Device validation therefore builds both APKs with Gradle, then installs them and invokes `AndroidJUnitRunner` directly through ADB. This is an environment workaround, not an application behavior change.
 
 ## Test and verification results
 
@@ -152,14 +165,18 @@ The current Compose 1.13 artifacts require compile SDK 37.1 or newer. Platform 3
 - Android instrumentation source compilation and APK assembly: passed. `BloodGlucoseDaoTest` and `SehtiDatabaseSchemaTest` compile and package successfully.
 - Post-cleanup combined gate: `testDebugUnitTest lintDebug assembleDebugAndroidTest` passed in 2m 8s with 74 actionable tasks executed and no AGP schema-DSL warning.
 - Glucose target/trend unit tests: passed. Coverage includes period filtering, future/expired entry exclusion, ordering, min/average/max values, empty statistics, target validation, and inclusive bounds.
-- Target/deletion Compose tests: compile and package in the instrumentation APK using the current `junit4.v2` test rule; device execution remains pending.
+- Target/deletion Compose tests: compile and package with the current `junit4.v2` test rule and pass on the API 37.1 emulator.
 - Glucose target/trend combined gate: `testDebugUnitTest lintDebug assembleDebugAndroidTest` passed in 2m 10s with 74 actionable tasks executed and no deprecated Compose-test warning.
+- API 37.1 AVD creation and boot: passed. `Sehti_API_37_1_LowMem` booted through Android Studio; ADB reported `emulator-5554 device` and `sys.boot_completed=1`.
+- Direct APK installation: passed for both `app-debug.apk` and `app-debug-androidTest.apk`.
+- Initial device suite: executed four tests with two passes and two failures. `SehtiDatabaseSchemaTest` failed with `AbstractMethodError` from the resolved serialization 1.7.3/Room 1.8.1 mismatch; `SettingsScreenTest` failed because the compact viewport required scrolling to the delete action. Both causes were fixed rather than suppressing tests.
+- Corrected device suite: passed. `AndroidJUnitRunner` reported `OK (4 tests)` in 15.939 seconds on API 37.1.
+- Post-device-fix regression gate: `testDebugUnitTest lintDebug assembleDebugAndroidTest` passed in 2m 39s with 74 actionable tasks executed.
 
 ### Not yet run
 
-- Instrumentation and Compose UI test execution. Room DAO/schema tests are authored and compiled but cannot execute without a device.
 - Release build/signing verification.
-- APK installation, launch, and airplane-mode verification.
+- Interactive APK launch, full manual workflow, process-restart persistence, and airplane-mode verification. Debug/test APK installation itself is verified.
 - Accessibility, performance, and low-memory validation.
 - Dependency/license/security audits.
 
@@ -168,7 +185,7 @@ No unexecuted test is considered passing.
 ## Current errors and blockers
 
 1. **GitHub authentication:** `gh auth status` reports an invalid token for `yasser-dev-code` (HTTP 401). Local development and commits can continue. Re-authentication will be requested only when remote repository work is ready.
-2. **No emulator device:** no Android Virtual Device exists and no physical device is connected. Project creation, unit tests, lint, and builds can continue; instrumentation, screenshots, installation, launch, and airplane-mode tests require creating an AVD or attaching a device.
+2. **Codex emulator/ADB sandbox boundary:** the configured AVD boots when started from Android Studio, but direct shell launch cannot access Windows Hypervisor Platform, and Gradle's sandboxed Java child cannot execute `adb.exe`. Direct ADB install/instrument commands are verified as a working test path. Normal local Android Studio execution should not have this restriction.
 3. **Release signing credentials:** no release keystore/password has been provided. Do not create or commit signing secrets without a secure user-approved flow. This blocks only the final signed release.
 4. **Independent medical review:** content may be researched and source-verified, but it must not be described as clinically reviewed until a qualified healthcare professional completes that review.
 
@@ -190,7 +207,7 @@ There are currently no known source-compilation, unit-test, lint, or debug-assem
 
 ### P1 — core health records and reminders
 
-- [ ] Blood glucose journal, validated unit conversions, charts, edit/delete, targets, and CSV export. (All requested source features are implemented; unit/lint/build gates pass; real Room and Compose tests are authored/compiled, but device execution and visual/accessibility validation remain.)
+- [ ] Blood glucose journal, validated unit conversions, charts, edit/delete, targets, and CSV export. (All requested source features are implemented; unit/lint/build gates and all four current API 37.1 device tests pass; full manual workflow plus visual/accessibility validation remain.)
 - [ ] Gout flare/uric-acid journal, history, calendar, charts, and export.
 - [ ] Medication, appointment, and laboratory reminders with local notifications and history.
 - [ ] Water intake tracker with user-defined goals and cautions.
@@ -211,7 +228,7 @@ There are currently no known source-compilation, unit-test, lint, or debug-assem
 - [ ] Translation completeness and RTL/LTR validation.
 - [ ] Medical-reference integrity, missing-citation, and duplicate-content validation.
 - [ ] Accessibility and low-end performance checks.
-- [ ] Create/configure a low-memory API-compatible AVD and run instrumentation tests.
+- [x] Create/configure a compact API-compatible AVD and run the current Room/Compose instrumentation suite.
 - [ ] Capture at least 20 real application screenshots in `docs/screenshots/` using fictional data.
 - [ ] Complete README files (English/French/Arabic), privacy, security, medical-source, contribution, change log, licensing, and third-party notices.
 - [ ] Add a secret-free GitHub Actions build/test workflow.
@@ -222,8 +239,8 @@ There are currently no known source-compilation, unit-test, lint, or debug-assem
 
 ## Exact next steps
 
-1. Create a compatible low-memory AVD; execute the compiled Room DAO/schema and Compose tests, then install the debug APK and test onboarding, Arabic/Darija/French switching, RTL/LTR, add/edit/delete/export/delete-all, target entry/removal, trend periods, emergency dialer intents, process restart persistence, and airplane-mode behavior.
-2. Perform visual and accessibility validation of the trend chart and target dialog at small/normal/large font scales and in RTL/LTR layouts.
+1. Launch the installed debug APK on `Sehti_API_37_1_LowMem` and manually verify onboarding, Arabic/Darija/French switching, RTL/LTR, add/edit/delete/export/delete-all, target entry/removal, trend periods, emergency dialer intents, process-restart persistence, and airplane-mode behavior.
+2. Perform visual and accessibility validation of the trend chart and target dialog at small/normal/large font scales and in RTL/LTR layouts; capture only fictional health data.
 3. Begin the gout flare/uric-acid journal using the verified Room/MVVM pattern and add its DAO to the centralized delete-all operation.
 4. Add the first real Room migration only when the schema advances to version 2, then test data preservation from version 1.
 5. Continue source-verified diabetes/gout/nutrition content authoring only with per-claim citations and explicit review status.
@@ -253,3 +270,4 @@ Before ending a session:
 | 2026-12-01 | Glucose editing/export, Gradle Wrapper, Android 37.1, and verified test/lint/debug build | `fd6f2c5` | Completed; 58-task gate passed |
 | 2026-12-01 | Confirmed local health-data deletion, exported Room schema, and DAO/schema test packaging | `6b1386e` | Completed; 74-task gate passed |
 | 2026-12-01 | Optional clinician-defined glucose targets, offline trend charts, and Compose test coverage | `1ca7052` | Completed; 74-task gate passed |
+| 2026-12-01 | API 37.1 AVD validation and stabilized on-device Room/Compose tests | `3ce5ec3` | Completed; all 4 device tests and 74-task regression gate passed |

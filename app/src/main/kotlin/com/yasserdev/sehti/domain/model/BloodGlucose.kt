@@ -25,6 +25,32 @@ data class BloodGlucoseEntry(
     val notes: String,
 )
 
+data class GlucoseTargetRange(
+    val lowerMgDl: Double,
+    val upperMgDl: Double,
+) {
+    init {
+        require(isValid(lowerMgDl, upperMgDl)) { "A glucose target must be finite, positive, and ordered." }
+    }
+
+    fun contains(valueMgDl: Double): Boolean = valueMgDl in lowerMgDl..upperMgDl
+
+    companion object {
+        fun fromOrNull(lowerMgDl: Double?, upperMgDl: Double?): GlucoseTargetRange? =
+            if (lowerMgDl != null && upperMgDl != null && isValid(lowerMgDl, upperMgDl)) {
+                GlucoseTargetRange(lowerMgDl, upperMgDl)
+            } else {
+                null
+            }
+
+        private fun isValid(lowerMgDl: Double, upperMgDl: Double): Boolean =
+            lowerMgDl.isFinite() &&
+                upperMgDl.isFinite() &&
+                lowerMgDl > 0.0 &&
+                upperMgDl > lowerMgDl
+    }
+}
+
 object GlucoseConverter {
     private const val GLUCOSE_MOLAR_FACTOR = 18.0182
 

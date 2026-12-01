@@ -6,6 +6,7 @@ import androidx.lifecycle.viewModelScope
 import com.yasserdev.sehti.SehtiApplication
 import com.yasserdev.sehti.domain.model.AppLanguage
 import com.yasserdev.sehti.domain.model.BloodGlucoseEntry
+import com.yasserdev.sehti.domain.model.GlucoseTargetRange
 import com.yasserdev.sehti.domain.model.ThemeMode
 import com.yasserdev.sehti.domain.model.UserSettings
 import kotlinx.coroutines.flow.SharingStarted
@@ -68,6 +69,11 @@ class SehtiViewModel(application: Application) : AndroidViewModel(application) {
 
     fun deleteAllHealthData(onComplete: () -> Unit = {}) = viewModelScope.launch {
         healthRepository.deleteAllHealthData()
+        repository.clearHealthPreferences()
         onComplete()
+    }
+
+    fun setGlucoseTargetRange(targetRange: GlucoseTargetRange?) = viewModelScope.launch {
+        repository.setGlucoseTargetRange(targetRange)
     }
 }

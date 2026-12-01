@@ -16,6 +16,9 @@ class AppStringsTest {
             assertFalse(strings.deleteAllHealthData.isBlank())
             assertFalse(strings.deleteAllConfirmBody.isBlank())
             assertFalse(strings.deleteAllComplete.isBlank())
+            assertFalse(strings.glucoseTrends.isBlank())
+            assertFalse(strings.targetSafetyNotice.isBlank())
+            assertFalse(strings.invalidTargetRange.isBlank())
             assertTrue(strings.disclaimerBody.length > 80)
         }
     }

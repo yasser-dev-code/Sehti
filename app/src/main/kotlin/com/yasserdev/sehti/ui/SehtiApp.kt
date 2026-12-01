@@ -85,9 +85,11 @@ fun SehtiApp(viewModel: SehtiViewModel) {
                         GlucoseJournalScreen(
                             entries = viewModel.bloodGlucoseEntries.collectAsStateWithLifecycle().value,
                             language = settings.language,
+                            targetRange = settings.glucoseTargetRange,
                             onAdd = viewModel::addBloodGlucoseEntry,
                             onUpdate = viewModel::updateBloodGlucoseEntry,
                             onDelete = viewModel::deleteBloodGlucoseEntry,
+                            onTargetRangeChange = viewModel::setGlucoseTargetRange,
                             onBack = { navController.popBackStack() },
                         )
                     }

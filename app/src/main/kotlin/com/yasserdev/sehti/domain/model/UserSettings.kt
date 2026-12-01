@@ -17,4 +17,5 @@ data class UserSettings(
     val themeMode: ThemeMode = ThemeMode.LIGHT,
     val fontScale: Float = 1f,
     val acceptedDisclaimer: Boolean = false,
+    val glucoseTargetRange: GlucoseTargetRange? = null,
 )

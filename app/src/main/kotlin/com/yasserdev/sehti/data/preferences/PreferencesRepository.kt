@@ -7,6 +7,7 @@ import androidx.datastore.preferences.core.floatPreferencesKey
 import androidx.datastore.preferences.core.stringPreferencesKey
 import androidx.datastore.preferences.preferencesDataStore
 import com.yasserdev.sehti.domain.model.AppLanguage
+import com.yasserdev.sehti.domain.model.GlucoseTargetRange
 import com.yasserdev.sehti.domain.model.ThemeMode
 import com.yasserdev.sehti.domain.model.UserSettings
 import java.io.IOException
@@ -22,6 +23,8 @@ class PreferencesRepository(private val context: Context) {
         val themeMode = stringPreferencesKey("theme_mode")
         val fontScale = floatPreferencesKey("font_scale")
         val acceptedDisclaimer = booleanPreferencesKey("accepted_disclaimer")
+        val glucoseTargetLowerMgDl = floatPreferencesKey("glucose_target_lower_mg_dl")
+        val glucoseTargetUpperMgDl = floatPreferencesKey("glucose_target_upper_mg_dl")
     }
 
     val settings: Flow<UserSettings> = context.sehtiDataStore.data
@@ -39,6 +42,10 @@ class PreferencesRepository(private val context: Context) {
                     ?: ThemeMode.LIGHT,
                 fontScale = preferences[Keys.fontScale]?.coerceIn(0.9f, 1.3f) ?: 1f,
                 acceptedDisclaimer = preferences[Keys.acceptedDisclaimer] ?: false,
+                glucoseTargetRange = GlucoseTargetRange.fromOrNull(
+                    preferences[Keys.glucoseTargetLowerMgDl]?.toDouble(),
+                    preferences[Keys.glucoseTargetUpperMgDl]?.toDouble(),
+                ),
             )
         }
 
@@ -56,5 +63,21 @@ class PreferencesRepository(private val context: Context) {
 
     suspend fun acceptDisclaimer() {
         context.sehtiDataStore.edit { it[Keys.acceptedDisclaimer] = true }
+    }
+
+    suspend fun setGlucoseTargetRange(targetRange: GlucoseTargetRange?) {
+        context.sehtiDataStore.edit { preferences ->
+            if (targetRange == null) {
+                preferences.remove(Keys.glucoseTargetLowerMgDl)
+                preferences.remove(Keys.glucoseTargetUpperMgDl)
+            } else {
+                preferences[Keys.glucoseTargetLowerMgDl] = targetRange.lowerMgDl.toFloat()
+                preferences[Keys.glucoseTargetUpperMgDl] = targetRange.upperMgDl.toFloat()
+            }
+        }
+    }
+
+    suspend fun clearHealthPreferences() {
+        setGlucoseTargetRange(null)
     }
 }

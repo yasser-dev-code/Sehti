@@ -6,13 +6,13 @@ This file is the authoritative handoff record for continuing Sehti development i
 
 - **Last updated:** 2026-12-01 (Africa/Casablanca)
 - **Project path:** `C:\Users\yasse\Desktop\Sehti`
-- **Current phase:** Phase 1 — offline app foundation and build verification
+- **Current phase:** Phase 2 — verified core foundation and journal expansion
 - **Overall status:** In progress
 - **Application version target:** 1.0.0 (`versionCode` 1)
 - **Application ID:** `com.yasserdev.sehti`
 - **Minimum Android version:** Android 8.0 / API 26
 - **Primary device target:** Samsung Galaxy A03s (SM-A037F/DS)
-- **Latest implementation commit:** `4d17769d0b19642b9f41cf84b1a0d721f3acf800` — `feat: add offline app foundation and glucose journal`
+- **Latest implementation commit:** `fd6f2c5` — `feat: add glucose editing export and verified build tooling`
 
 ## Completed features and tasks
 
@@ -40,6 +40,19 @@ This file is the authoritative handoff record for continuing Sehti development i
 - Added initial unit tests for glucose conversions/input validation and required trilingual safety copy.
 - Created implementation checkpoint commit `4d17769d0b19642b9f41cf84b1a0d721f3acf800`.
 
+### Milestone 2 — reproducible build and completed glucose edit/export path (2026-12-01)
+
+- Downloaded Gradle 9.6.0 from the official distribution service and verified SHA-256 `bbaeb2fef8710818cf0e261201dab964c572f92b942812df0c3620d62a529a01` before use.
+- Generated and checked in the Gradle Wrapper. The wrapper JAR SHA-256 is `497c8c2a7e5031f6aa847f88104aa80a93532ec32ee17bdb8d1d2f67a194a9c7`, and the wrapper properties pin the official distribution checksum.
+- Installed Android SDK Platform 37.1 from Google's repository after verifying its declared size (67,500,655 bytes), SHA-1 `62aeba1ec09c2b1fdf888e79549daf678fa0d75f`, and ZIP structure.
+- Updated the project to AGP's official minor API syntax for `compileSdk` 37.1 while retaining `targetSdk` 37.
+- Fixed current Compose API/import compatibility for layout direction, row weights, and `TextUnit` scaling.
+- Added blood-glucose entry editing with original timestamp preservation.
+- Added a Storage Access Framework CSV export with an explicit privacy warning, UTF-8 BOM, stable normalized columns, CSV escaping, and spreadsheet-formula injection mitigation.
+- Added unit tests for normalized CSV values, UTC timestamps, escaping, and formula mitigation.
+- Completed the first verified end-to-end Gradle gate: unit tests, Android lint, and debug APK assembly all pass.
+- Created implementation checkpoint commit `fd6f2c5`.
+
 ## Environment audit
 
 | Component | Observed state | Notes |
@@ -47,15 +60,15 @@ This file is the authoritative handoff record for continuing Sehti development i
 | Android Studio | Installed | Build `AI-262.10968.63.2622.17032966` |
 | Bundled JDK | Installed | JetBrains Runtime / OpenJDK `25.0.4.1`; shell PATH is not configured, so builds must set `JAVA_HOME` explicitly or use Android Studio |
 | Android SDK | Installed | `C:\Users\yasse\AppData\Local\Android\Sdk` |
-| Android platform | Installed | `android-36.1` |
+| Android platform | Installed | `android-36.1`, `android-37.0`, and `android-37.1`; the project compiles against 37.1 |
 | Android build tools | Installed | `36.0.0` and `37.0.0` |
 | ADB | Installed | Version `37.0.3-16887417`; no connected devices |
 | Emulator | Installed | No AVD is currently configured |
-| Standalone Gradle | Not installed | The project will use the Gradle Wrapper |
+| Standalone Gradle | Not installed | Checked-in Gradle 9.6.0 Wrapper is the supported entry point |
 | Git | Installed | Version `2.56.1.windows.1`; global identity is configured |
 | GitHub CLI | Installed | Version `2.104.0`; saved authentication for `yasser-dev-code` is invalid (HTTP 401) |
 
-Android platform 37 is required by the selected current Compose release. Its installation is pending; the project enables AGP SDK auto-download as a fallback because the new Android CLI bootstrap stalled.
+The current Compose 1.13 artifacts require compile SDK 37.1 or newer. Platform 37.1 is now installed and checksum-verified. In the Codex sandbox, Gradle verification must use a disposable mirror under `%TEMP%` because Java child processes cannot write to otherwise authorized persistent paths; this does not affect normal Android Studio or local wrapper usage.
 
 ## Technical decisions
 
@@ -71,10 +84,12 @@ Android platform 37 is required by the selected current Compose release. Its ins
 - The medical content will be labeled as educational and not independently clinician-reviewed until a qualified reviewer actually signs it off.
 - GPL-3.0-only is the project-code license, with separate commercial licensing information and contributor/relicensing safeguards documented explicitly.
 - Build stack pinned after official-source verification on 2026-12-01: Android Gradle Plugin 9.5.0, Gradle 9.6.0, Kotlin/Compose compiler 2.4.21, Compose BOM 2026.11.01, KSP 2.3.14, Navigation 2.10.2, DataStore 1.2.1, Room 2.8.5, and WorkManager 2.12.0.
-- `compileSdk`/`targetSdk` are 37 because Compose 1.12+ requires API 37; Android Studio Rabbit 2 supports AGP through 9.5, and AGP 9.5 requires Gradle 9.6.
+- `compileSdk` is Android 37.1 because the pinned Compose 1.13 artifacts require it. `targetSdk` remains 37 because compile API access and runtime-behavior opt-in are separate decisions. Android Studio Rabbit 2 supports AGP through 9.5, and AGP 9.5 requires Gradle 9.6.
 - AGP 9 built-in Kotlin is used; applying the Compose compiler plugin at 2.4.21 aligns the Kotlin Gradle plugin version without the legacy `kotlin-android` plugin.
 - Health measurement values are normalized for storage. Blood glucose is stored as mg/dL and converted for display using glucose's molar factor (18.0182 mg/dL per mmol/L); conversions must remain covered by unit tests.
 - Emergency actions open the system dialer through `ACTION_DIAL`; the app does not request direct-call permission.
+- Health-data CSV exports use the system document picker instead of broad storage permission, show a privacy warning before export, and neutralize spreadsheet-formula prefixes in user-entered notes.
+- Codex build verification uses a fresh `%TEMP%` project mirror, a persistent read-mostly dependency cache, `--no-build-cache`, and a mirror-local `ANDROID_USER_HOME`. The authoritative source remains `C:\Users\yasse\Desktop\Sehti`.
 
 ## Test and verification results
 
@@ -89,14 +104,22 @@ Android platform 37 is required by the selected current Compose release. Its ins
 - Static JSON parsing for the medical inventory: passed.
 - Static XML parsing for Android resources/manifest: passed.
 - Git whitespace/conflict-marker check (`git diff --check`): passed before implementation checkpoint.
+- Gradle configuration check (`gradle help` with Gradle 9.6.0): passed in 9m 21s on the first cold-cache run.
+- Gradle Wrapper generation and wrapper checksum verification: passed.
+- Android SDK Platform 37.0 official archive SHA-1 verification: passed (`ed8ebf7f8822a4de5686d427f237d2fa30ff7410`).
+- Android SDK Platform 37.1 official archive SHA-1 verification: passed (`62aeba1ec09c2b1fdf888e79549daf678fa0d75f`).
+- Kotlin/Room/KSP compilation: passed.
+- Unit tests (`testDebugUnitTest`): passed, including glucose conversion, trilingual safety-copy, and CSV export tests.
+- Android lint (`lintDebug`): passed; HTML and SARIF reports were generated in the disposable build mirror.
+- Debug APK build (`assembleDebug`): passed.
+- Combined verified gate: `testDebugUnitTest lintDebug assembleDebug` completed successfully in 2m 19s with 58 actionable tasks executed.
+- Debug APK from the verified gate: 15,020,379 bytes; SHA-256 `22183131a56a360380d10792a1b870ef45c052dff95e13524cd6f5974e92383a`.
+- Git staged whitespace/conflict-marker check before commit `fd6f2c5`: passed.
 
 ### Not yet run
 
-- Gradle sync and dependency resolution (Gradle 9.6 distribution is currently downloading from the official service with published SHA-256 verification enabled).
-- Android lint.
-- Unit tests.
 - Instrumentation and Compose UI tests.
-- Debug/release builds.
+- Release build/signing verification.
 - APK installation, launch, and airplane-mode verification.
 - Accessibility, performance, and low-memory validation.
 - Dependency/license/security audits.
@@ -109,8 +132,8 @@ No unexecuted test is considered passing.
 2. **No emulator device:** no Android Virtual Device exists and no physical device is connected. Project creation, unit tests, lint, and builds can continue; instrumentation, screenshots, installation, launch, and airplane-mode tests require creating an AVD or attaching a device.
 3. **Release signing credentials:** no release keystore/password has been provided. Do not create or commit signing secrets without a secure user-approved flow. This blocks only the final signed release.
 4. **Independent medical review:** content may be researched and source-verified, but it must not be described as clinically reviewed until a qualified healthcare professional completes that review.
-5. **Build bootstrap in progress:** the verified Gradle 9.6 distribution download is slow. No Gradle task has completed yet; source presence must not be treated as a successful build.
-6. **Android 37 platform pending:** only platform 36.1 is currently installed. The Android CLI bootstrap stalled while downloading its own replacement binary; AGP automatic SDK download is enabled for the first build attempt.
+
+There are currently no known source-compilation, unit-test, lint, or debug-assembly blockers.
 
 ## Remaining tasks and priorities
 
@@ -118,7 +141,7 @@ No unexecuted test is considered passing.
 
 - [x] Verify stable compatible Android Gradle Plugin, Kotlin, Compose BOM, Room, Navigation, DataStore, and WorkManager versions from official sources.
 - [x] Initialize Git on branch `main` and make the baseline checkpoint commit.
-- [ ] Create the Gradle/Android project and confirm a minimal debug build. (Source created; build not yet verified.)
+- [x] Create the Gradle/Android project and confirm a debug build with unit tests and lint.
 - [x] Implement the initial design system, app shell, navigation, localization framework, Arabic default, RTL/LTR switching, theme modes, and font scaling.
 - [x] Implement onboarding and the medical disclaimer in Arabic, natural Moroccan Darija, and French.
 - [ ] Design Room entities/DAOs and DataStore preferences with migrations and backup exclusions.
@@ -128,7 +151,7 @@ No unexecuted test is considered passing.
 
 ### P1 — core health records and reminders
 
-- [ ] Blood glucose journal, validated unit conversions, charts, edit/delete, targets, and CSV export. (Add/history/delete/unit conversion implemented; edit, charts, targets, export, and UI/device tests remain.)
+- [ ] Blood glucose journal, validated unit conversions, charts, edit/delete, targets, and CSV export. (Add/history/edit/delete/unit conversion/privacy-warning CSV export implemented and unit-tested; charts, clinician-defined targets, DAO/UI/device tests remain.)
 - [ ] Gout flare/uric-acid journal, history, calendar, charts, and export.
 - [ ] Medication, appointment, and laboratory reminders with local notifications and history.
 - [ ] Water intake tracker with user-defined goals and cautions.
@@ -160,12 +183,12 @@ No unexecuted test is considered passing.
 
 ## Exact next steps
 
-1. Finish the official Gradle 9.6.0 download, verify it against SHA-256 `bbaeb2fef8710818cf0e261201dab964c572f92b942812df0c3620d62a529a01`, and generate the checked-in wrapper.
-2. Run `gradlew help`; fix build-script/plugin errors before attempting application tasks.
-3. Run unit tests, Android lint, and `assembleDebug`. Allow AGP to install platform 37 if needed, then record exact task results and errors here.
-4. Fix all reproducible foundation errors, verify the manifest contains no internet permission, and inspect the debug APK manifest.
-5. Create a compatible low-memory AVD after the Android CLI/bootstrap issue is resolved; install and launch the debug APK.
-6. Complete the glucose vertical slice with edit, privacy-warning CSV export, optional clinician-defined target ranges, daily/weekly/monthly charts, Room DAO tests, and Compose UI tests.
+1. Inspect the packaged debug APK manifest and permissions with Android build tools; explicitly confirm that no internet, broad storage, or direct-call permission is packaged.
+2. Add Room DAO tests, database migration coverage, and an explicit delete-all-private-data flow.
+3. Complete the glucose vertical slice with optional clinician-defined target ranges and daily/weekly/monthly charts, followed by Compose UI tests.
+4. Create a compatible low-memory AVD, install the debug APK, and test onboarding, Arabic/Darija/French switching, RTL/LTR, add/edit/delete/export, emergency dialer intents, process restart persistence, and airplane-mode behavior.
+5. Begin the gout flare/uric-acid journal using the verified Room/MVVM pattern.
+6. Continue source-verified diabetes/gout/nutrition content authoring only with per-claim citations and explicit review status.
 
 ## Session continuation procedure
 
@@ -189,3 +212,4 @@ Before ending a session:
 | --- | --- | --- | --- |
 | 2026-12-01 | Environment audit and progress tracking initialized | `8cdf47a` | Completed |
 | 2026-12-01 | Offline app foundation, source registry, emergency screen, and glucose journal source | `4d17769` | Implemented; Gradle build pending |
+| 2026-12-01 | Glucose editing/export, Gradle Wrapper, Android 37.1, and verified test/lint/debug build | `fd6f2c5` | Completed; 58-task gate passed |

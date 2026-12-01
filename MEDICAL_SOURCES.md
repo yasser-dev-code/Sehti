@@ -1,0 +1,197 @@
+# Sehti Medical Sources and Review Method
+
+## Status and safety boundary
+
+Sehti is an educational health companion. Its content is **not clinically validated**, does not diagnose, and does not replace individualized care. Source verification is not the same as clinical review. Before any public claim of clinical reliability, all medical content and translations require independent review by appropriately qualified health professionals familiar with diabetes, gout, kidney disease, nutrition, emergency care, and Moroccan practice.
+
+Last source verification: **2026-12-01**
+
+## Editorial method
+
+1. Prefer current clinical guidelines, government health agencies, medical professional societies, and official patient-education material.
+2. Open and inspect the source page itself; search-result snippets are not accepted as evidence.
+3. Write an original plain-language summary. Do not copy source prose except for short attributed excerpts when legally appropriate.
+4. Assign stable source IDs and article/food IDs. Every medical claim in bundled content must link to at least one source ID in the structured inventory.
+5. Record the source title, publisher, URL, publication/update date when available, verification date, scope, and limitations.
+6. Qualify advice that depends on diabetes type, prescribed medicines, age, pregnancy, kidney or heart function, frailty, fluid restriction, or other conditions.
+7. Do not convert general guideline targets into personalized goals. User-entered targets must be described as clinician-defined.
+8. Treat dietary labels as explanatory categories, never individualized prescriptions. Avoid unsupported exact carbohydrate, purine, calorie, or serving values.
+9. When reliable sources conflict, use conservative wording, present the uncertainty, and route treatment decisions to a clinician.
+10. Omit claims that cannot be verified. Mark incomplete content `research_pending`; mark source-checked but not clinician-reviewed content `source_verified`; use `clinically_reviewed` only after a named, documented professional review process actually occurs.
+
+## Review states
+
+| State | Meaning |
+| --- | --- |
+| `research_pending` | Draft or planned content; evidence review is incomplete and it must not ship as health guidance. |
+| `source_verified` | Claims were checked against the listed authoritative sources, but no independent clinical reviewer has approved them. |
+| `translation_review_pending` | Source-verified base content whose Arabic, Darija, or French medical translation still needs specialist/language review. |
+| `clinically_reviewed` | Reserved for content that has completed a documented independent review by a qualified professional. No current Sehti content has this status. |
+
+## Source register
+
+### Diabetes
+
+#### `WHO-DIAB-2026`
+
+- **Title:** Diabetes
+- **Publisher:** World Health Organization
+- **URL:** https://www.who.int/news-room/fact-sheets/detail/diabetes/
+- **Updated:** 2026-11-11
+- **Verified:** 2026-12-01
+- **Use:** Overview, types, common symptoms, complications, prevention context for type 2 diabetes, diagnosis and treatment overview.
+- **Limits:** Global overview; not a substitute for individualized targets or national treatment pathways.
+
+#### `WHO-DIAB-QA-2026`
+
+- **Title:** Diabetes — Questions and answers
+- **Publisher:** World Health Organization
+- **URL:** https://www.who.int/news-room/questions-and-answers/item/diabetes
+- **Updated:** 2026-09-01
+- **Verified:** 2026-12-01
+- **Use:** Plain-language definitions, types, symptoms, diagnostic test overview, and prevention distinctions between type 1 and type 2.
+
+#### `ADA-SOC-2026`
+
+- **Title:** Standards of Care in Diabetes—2026
+- **Publisher:** American Diabetes Association Professional Practice Committee / *Diabetes Care*
+- **URL:** https://professional.diabetes.org/SOC
+- **Published:** 2025-12 (2026 annual standard)
+- **Verified:** 2026-12-01
+- **Use:** Current clinical recommendations, person-centered language, individualized goals, hypoglycemia and hyperglycemic crises, complication screening, nutrition and activity context.
+- **Limits:** Professional clinical guidance; patient summaries in Sehti must not turn recommendations into unsupervised treatment instructions.
+
+#### `NIDDK-MANAGE-DIAB`
+
+- **Title:** Managing Diabetes
+- **Publisher:** U.S. National Institute of Diabetes and Digestive and Kidney Diseases
+- **URL:** https://www.niddk.nih.gov/health-information/diabetes/overview/managing-diabetes
+- **Verified:** 2026-12-01
+- **Use:** Day-to-day management overview, individualized planning, low-glucose warning context, and complication prevention.
+
+#### `NIDDK-HYPO`
+
+- **Title:** Low Blood Glucose (Hypoglycemia)
+- **Publisher:** U.S. National Institute of Diabetes and Digestive and Kidney Diseases
+- **URL:** https://www.niddk.nih.gov/health-information/diabetes/overview/preventing-problems/low-blood-glucose-hypoglycemia
+- **Verified:** 2026-12-01
+- **Use:** Causes, symptoms, risk factors, severe hypoglycemia, and the requirement to follow a personal treatment plan.
+- **Limits:** Thresholds and actions can differ by person; emergency instructions must be reconciled with the 2026 ADA standard and clinically reviewed.
+
+#### `NIDDK-DIAB-FOOT`
+
+- **Title:** Diabetes & Foot Problems
+- **Publisher:** U.S. National Institute of Diabetes and Digestive and Kidney Diseases
+- **URL:** https://www.niddk.nih.gov/health-information/diabetes/overview/preventing-problems/foot-problems
+- **Verified:** 2026-12-01
+- **Use:** Foot-risk explanation, daily care principles, and reasons to seek professional care.
+
+#### `CDC-DKA-2024`
+
+- **Title:** Diabetic Ketoacidosis
+- **Publisher:** U.S. Centers for Disease Control and Prevention
+- **URL:** https://www.cdc.gov/diabetes/about/diabetic-ketoacidosis.html
+- **Updated:** 2024-05-15
+- **Verified:** 2026-12-01
+- **Use:** DKA warning symptoms and the need for immediate emergency treatment.
+- **Limits:** The page names U.S. emergency pathways; Sehti substitutes the verified Moroccan numbers and does not copy U.S. phone numbers.
+
+#### `ADA-SEVERE-HYPO`
+
+- **Title:** Severe Hypoglycemia (Severe Low Blood Glucose)
+- **Publisher:** American Diabetes Association
+- **URL:** https://diabetes.org/living-with-diabetes/hypoglycemia-low-blood-glucose/severe
+- **Verified:** 2026-12-01
+- **Use:** Severe hypoglycemia as an emergency, including confusion, inability to self-treat or swallow safely, seizure, and loss of consciousness.
+- **Limits:** Any use of glucagon must follow the person’s prescribed emergency plan and product instructions; Sehti does not prescribe it.
+
+### Gout
+
+#### `NICE-GOUT-NG219`
+
+- **Title:** Gout: diagnosis and management — Recommendations (NG219)
+- **Publisher:** National Institute for Health and Care Excellence
+- **URL:** https://www.nice.org.uk/guidance/ng219/chapter/Recommendations
+- **Published:** 2022-06-09
+- **Verified:** 2026-12-01
+- **Use:** Symptoms and differential diagnosis, septic-joint warning, flare management context, urate-lowering therapy as long-term care, treat-to-target context, comorbidity and referral qualifications.
+- **Limits:** UK care pathway and prescribing context; Sehti must not recommend starting, stopping, or dosing medicines.
+
+#### `ACR-GOUT-2020`
+
+- **Title:** 2020 Guideline for the Management of Gout
+- **Publisher:** American College of Rheumatology
+- **URL:** https://rheumatology.org/gout-guideline
+- **Published:** 2020
+- **Verified:** 2026-12-01
+- **Use:** Evidence-graded gout management, indications for urate-lowering therapy, treat-to-target approach, medication and lifestyle recommendation strength.
+
+#### `ACR-GOUT-FACT-2025`
+
+- **Title:** Gout — Patient Fact Sheet
+- **Publisher:** American College of Rheumatology
+- **URL:** https://rheumatology.org/Portals/0/Files/Gout-Fact-Sheet.pdf
+- **Updated:** 2025-02
+- **Verified:** 2026-12-01
+- **Use:** Patient-facing overview and relationship with kidney/cardiovascular health.
+
+#### `EULAR-GOUT-LAY`
+
+- **Title:** Managing gout — Lay version of the EULAR recommendations
+- **Publisher:** European Alliance of Associations for Rheumatology
+- **URL:** https://www.eular.org/document/download/200/68a408cc-54e1-4d9e-a4cf-0dcce37903fd/318
+- **Verified:** 2026-12-01
+- **Use:** Patient-facing long-term management and serum urate context.
+
+#### `NHS-GOUT`
+
+- **Title:** Gout
+- **Publisher:** UK National Health Service
+- **URL:** https://www.nhs.uk/conditions/gout/
+- **Verified:** 2026-12-01
+- **Use:** Plain-language symptoms, common triggers, flare self-care alongside prescribed treatment, and urgent warning for a hot swollen joint with fever/systemic illness.
+- **Limits:** UK emergency pathways/numbers must not be reproduced in the Moroccan app.
+
+### Morocco emergency services
+
+#### `MA-DGPC-15`
+
+- **Title:** Direction Générale de la Protection Civile — emergency guidance
+- **Publisher:** Direction Générale de la Protection Civile, Morocco
+- **URL:** https://protectioncivile.ma/page-daccueil/
+- **Verified:** 2026-12-01
+- **Use:** Confirms **15** for Protection Civile and the information to provide during an emergency call.
+
+#### `MA-ANRT-SHORT-NUMBERS`
+
+- **Title:** Que sont les numéros spéciaux ?
+- **Publisher:** Agence Nationale de Réglementation des Télécommunications, Morocco
+- **URL:** https://www.anrt.ma/infos-pratiques/que-sont-les-numeros-speciaux
+- **Verified:** 2026-12-01
+- **Use:** Confirms multi-operator public-interest short numbers: **15** (Protection Civile/fire and rescue), **19** (Police), and **177** (Gendarmerie Royale).
+
+#### `MA-CESE-EMERGENCY-2024`
+
+- **Title:** CESE opinion on medical emergencies (official published opinion)
+- **Publisher:** Conseil Économique, Social et Environnemental, Morocco
+- **URL:** https://www.cese.ma/wp-content/uploads/2024/06/ASA-C3-092022-68-7254bis-fr-1.pdf
+- **Published:** 2024
+- **Verified:** 2026-12-01
+- **Use:** Confirms **15** for Protection Civile and **141** for the public-sector SAMU medical-regulation service; explains that Morocco does not have a single unified medical-emergency number.
+- **Limits:** Service availability can depend on location and operational coverage. The app must advise users to configure local contacts and not promise connection or response times.
+
+## Translation policy
+
+- Base medical claims are drafted in clear source-linked English working notes, then rendered independently into Modern Standard Arabic, Moroccan Darija in Arabic script, and French.
+- Darija should sound natural and respectful without weakening clinical meaning.
+- Emergency wording must be short, action-oriented, and tested for comprehension.
+- Medication names, units, laboratory terminology, and warning signs receive a terminology consistency pass.
+- Machine translation alone is not a clinical or linguistic review.
+
+## Known evidence and legal limitations
+
+- Sehti has no qualified clinical reviewer attached as of 2026-12-01.
+- U.S., UK, European, and global sources may not reflect every Moroccan care pathway, medicine availability, or emergency-service arrangement.
+- Guideline and source licensing must be respected. Sehti stores original summaries and bibliographic facts, not copied guideline text.
+- Food and recipe content requires culturally informed nutrition review. Exact nutrient or purine values will not be invented.
+- Medical and emergency content must be re-verified before each public release and whenever a source announces a material update.

@@ -1,0 +1,99 @@
+package com.yasserdev.sehti.ui
+
+import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.material3.CircularProgressIndicator
+import androidx.compose.material3.MaterialTheme
+import androidx.compose.runtime.Composable
+import androidx.compose.runtime.CompositionLocalProvider
+import androidx.compose.ui.Alignment
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.unit.LayoutDirection
+import androidx.compose.ui.unit.LocalLayoutDirection
+import androidx.lifecycle.compose.collectAsStateWithLifecycle
+import androidx.navigation.compose.NavHost
+import androidx.navigation.compose.composable
+import androidx.navigation.compose.rememberNavController
+import com.yasserdev.sehti.domain.model.AppLanguage
+import com.yasserdev.sehti.localization.LocalAppStrings
+import com.yasserdev.sehti.localization.stringsFor
+import com.yasserdev.sehti.ui.screens.HomeScreen
+import com.yasserdev.sehti.ui.screens.GlucoseJournalScreen
+import com.yasserdev.sehti.ui.screens.EmergencyScreen
+import com.yasserdev.sehti.ui.screens.OnboardingScreen
+import com.yasserdev.sehti.ui.screens.SettingsScreen
+import com.yasserdev.sehti.ui.theme.SehtiTheme
+
+private const val HOME = "home"
+private const val SETTINGS = "settings"
+private const val GLUCOSE_JOURNAL = "glucose_journal"
+private const val EMERGENCY = "emergency"
+
+@Composable
+fun SehtiApp(viewModel: SehtiViewModel) {
+    val uiState = viewModel.uiState.collectAsStateWithLifecycle().value
+    val settings = uiState.settings
+    val strings = stringsFor(settings.language)
+    val direction = if (settings.language == AppLanguage.FRENCH) {
+        LayoutDirection.Ltr
+    } else {
+        LayoutDirection.Rtl
+    }
+
+    SehtiTheme(
+        themeMode = settings.themeMode,
+        fontScale = settings.fontScale,
+    ) {
+        CompositionLocalProvider(
+            LocalAppStrings provides strings,
+            LocalLayoutDirection provides direction,
+        ) {
+            if (uiState.isLoading) {
+                Box(
+                    modifier = Modifier.fillMaxSize(),
+                    contentAlignment = Alignment.Center,
+                ) {
+                    CircularProgressIndicator(color = MaterialTheme.colorScheme.primary)
+                }
+            } else if (!settings.acceptedDisclaimer) {
+                OnboardingScreen(
+                    selectedLanguage = settings.language,
+                    onLanguageSelected = viewModel::setLanguage,
+                    onContinue = viewModel::acceptDisclaimer,
+                )
+            } else {
+                val navController = rememberNavController()
+                NavHost(navController = navController, startDestination = HOME) {
+                    composable(HOME) {
+                        HomeScreen(
+                            onOpenSettings = { navController.navigate(SETTINGS) },
+                            onOpenGlucoseJournal = { navController.navigate(GLUCOSE_JOURNAL) },
+                            onOpenEmergency = { navController.navigate(EMERGENCY) },
+                        )
+                    }
+                    composable(SETTINGS) {
+                        SettingsScreen(
+                            settings = settings,
+                            onLanguageSelected = viewModel::setLanguage,
+                            onThemeSelected = viewModel::setThemeMode,
+                            onFontScaleSelected = viewModel::setFontScale,
+                            onBack = { navController.popBackStack() },
+                        )
+                    }
+                    composable(GLUCOSE_JOURNAL) {
+                        GlucoseJournalScreen(
+                            entries = viewModel.bloodGlucoseEntries.collectAsStateWithLifecycle().value,
+                            language = settings.language,
+                            onAdd = viewModel::addBloodGlucoseEntry,
+                            onDelete = viewModel::deleteBloodGlucoseEntry,
+                            onBack = { navController.popBackStack() },
+                        )
+                    }
+                    composable(EMERGENCY) {
+                        EmergencyScreen(onBack = { navController.popBackStack() })
+                    }
+                }
+            }
+        }
+    }
+}

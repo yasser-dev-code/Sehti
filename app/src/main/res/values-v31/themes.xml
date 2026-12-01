@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <style name="Theme.Sehti" parent="android:style/Theme.Material.Light.NoActionBar">
+        <item name="android:fontFamily">sans</item>
+        <item name="android:windowSplashScreenBackground">@color/sehti_mint</item>
+        <item name="android:windowSplashScreenAnimatedIcon">@drawable/ic_sehti_mark</item>
+        <item name="android:windowSplashScreenIconBackgroundColor">@color/sehti_mint</item>
+        <item name="android:windowBackground">@color/sehti_mint</item>
+        <item name="android:navigationBarColor">@color/sehti_mint</item>
+        <item name="android:statusBarColor">@color/sehti_mint</item>
+        <item name="android:windowLightStatusBar">true</item>
+    </style>
+</resources>

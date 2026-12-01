@@ -1,5 +1,6 @@
 # Android Studio and Gradle
 .gradle/
+.gradle-user-home/
 build/
 **/build/
 local.properties
@@ -28,4 +29,3 @@ Thumbs.db
 exports/
 private/
 *.csv
-

@@ -1,0 +1,68 @@
+{
+  "schemaVersion": 1,
+  "lastVerified": "2026-12-01",
+  "allowedReviewStates": [
+    "research_pending",
+    "source_verified",
+    "translation_review_pending",
+    "clinically_reviewed"
+  ],
+  "globalClinicalReviewStatus": "not_reviewed",
+  "articles": [
+    {
+      "id": "diabetes-overview",
+      "topic": "diabetes",
+      "status": "research_pending",
+      "sourceIds": ["WHO-DIAB-2026", "WHO-DIAB-QA-2026", "ADA-SOC-2026"],
+      "languages": {"ar": "draft_pending", "ary": "draft_pending", "fr": "draft_pending"}
+    },
+    {
+      "id": "diabetes-hypoglycemia",
+      "topic": "diabetes",
+      "status": "research_pending",
+      "sourceIds": ["ADA-SOC-2026", "NIDDK-HYPO"],
+      "languages": {"ar": "draft_pending", "ary": "draft_pending", "fr": "draft_pending"}
+    },
+    {
+      "id": "diabetes-foot-care",
+      "topic": "diabetes",
+      "status": "research_pending",
+      "sourceIds": ["ADA-SOC-2026", "NIDDK-DIAB-FOOT"],
+      "languages": {"ar": "draft_pending", "ary": "draft_pending", "fr": "draft_pending"}
+    },
+    {
+      "id": "gout-overview",
+      "topic": "gout",
+      "status": "research_pending",
+      "sourceIds": ["NICE-GOUT-NG219", "ACR-GOUT-2020", "ACR-GOUT-FACT-2025", "EULAR-GOUT-LAY"],
+      "languages": {"ar": "draft_pending", "ary": "draft_pending", "fr": "draft_pending"}
+    },
+    {
+      "id": "gout-flare-and-red-flags",
+      "topic": "gout",
+      "status": "research_pending",
+      "sourceIds": ["NICE-GOUT-NG219", "NHS-GOUT"],
+      "languages": {"ar": "draft_pending", "ary": "draft_pending", "fr": "draft_pending"}
+    },
+    {
+      "id": "morocco-emergency-numbers",
+      "topic": "emergency",
+      "status": "source_verified",
+      "sourceIds": ["MA-DGPC-15", "MA-ANRT-SHORT-NUMBERS", "MA-CESE-EMERGENCY-2024"],
+      "languages": {"ar": "translation_review_pending", "ary": "translation_review_pending", "fr": "translation_review_pending"}
+    },
+    {
+      "id": "diabetes-and-joint-emergency-red-flags",
+      "topic": "emergency",
+      "status": "source_verified",
+      "sourceIds": ["ADA-SEVERE-HYPO", "CDC-DKA-2024", "NICE-GOUT-NG219", "NHS-GOUT", "NIDDK-DIAB-FOOT"],
+      "languages": {"ar": "translation_review_pending", "ary": "translation_review_pending", "fr": "translation_review_pending"}
+    }
+  ],
+  "foods": [],
+  "notes": [
+    "No food entry is approved for shipping yet.",
+    "An empty foods array is intentional until every entry has a source-supported, non-diagnostic explanation.",
+    "No item currently has clinically_reviewed status."
+  ]
+}

@@ -1,0 +1,31 @@
+# Android Studio and Gradle
+.gradle/
+build/
+**/build/
+local.properties
+.idea/
+*.iml
+
+# Android signing and packaged artifacts
+*.jks
+*.keystore
+*.apk
+*.aab
+signing.properties
+keystore.properties
+
+# Native and generated files
+.cxx/
+.externalNativeBuild/
+captures/
+
+# Operating-system and editor files
+.DS_Store
+Thumbs.db
+*.swp
+
+# Sensitive exports and local health data
+exports/
+private/
+*.csv
+

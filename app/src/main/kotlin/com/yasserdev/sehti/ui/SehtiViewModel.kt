@@ -61,4 +61,8 @@ class SehtiViewModel(application: Application) : AndroidViewModel(application) {
     fun deleteBloodGlucoseEntry(entry: BloodGlucoseEntry) = viewModelScope.launch {
         healthRepository.deleteBloodGlucoseEntry(entry)
     }
+
+    fun updateBloodGlucoseEntry(entry: BloodGlucoseEntry) = viewModelScope.launch {
+        healthRepository.updateBloodGlucoseEntry(entry)
+    }
 }

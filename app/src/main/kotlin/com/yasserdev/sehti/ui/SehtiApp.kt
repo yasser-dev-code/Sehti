@@ -8,8 +8,8 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.platform.LocalLayoutDirection
 import androidx.compose.ui.unit.LayoutDirection
-import androidx.compose.ui.unit.LocalLayoutDirection
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.navigation.compose.NavHost
 import androidx.navigation.compose.composable
@@ -85,6 +85,7 @@ fun SehtiApp(viewModel: SehtiViewModel) {
                             entries = viewModel.bloodGlucoseEntries.collectAsStateWithLifecycle().value,
                             language = settings.language,
                             onAdd = viewModel::addBloodGlucoseEntry,
+                            onUpdate = viewModel::updateBloodGlucoseEntry,
                             onDelete = viewModel::deleteBloodGlucoseEntry,
                             onBack = { navController.popBackStack() },
                         )

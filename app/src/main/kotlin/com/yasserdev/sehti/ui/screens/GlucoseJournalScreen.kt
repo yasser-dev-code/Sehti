@@ -1,5 +1,7 @@
 package com.yasserdev.sehti.ui.screens
 
+import androidx.activity.compose.rememberLauncherForActivityResult
+import androidx.activity.result.contract.ActivityResultContracts
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.PaddingValues
@@ -32,11 +34,13 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.unit.dp
 import com.yasserdev.sehti.domain.model.AppLanguage
 import com.yasserdev.sehti.domain.model.BloodGlucoseEntry
+import com.yasserdev.sehti.domain.export.GlucoseCsvExporter
 import com.yasserdev.sehti.domain.model.GlucoseConverter
 import com.yasserdev.sehti.domain.model.GlucoseUnit
 import com.yasserdev.sehti.domain.model.MeasurementContext
@@ -53,12 +57,31 @@ fun GlucoseJournalScreen(
     entries: List<BloodGlucoseEntry>,
     language: AppLanguage,
     onAdd: (BloodGlucoseEntry) -> Unit,
+    onUpdate: (BloodGlucoseEntry) -> Unit,
     onDelete: (BloodGlucoseEntry) -> Unit,
     onBack: () -> Unit,
 ) {
     val strings = LocalAppStrings.current
+    val context = LocalContext.current
     var showAddDialog by remember { mutableStateOf(false) }
+    var entryToEdit by remember { mutableStateOf<BloodGlucoseEntry?>(null) }
+    var showExportWarning by remember { mutableStateOf(false) }
+    var exportMessage by remember { mutableStateOf<String?>(null) }
     var displayUnit by remember { mutableStateOf(GlucoseUnit.MG_DL) }
+    val exportLauncher = rememberLauncherForActivityResult(
+        contract = ActivityResultContracts.CreateDocument("text/csv"),
+    ) { uri ->
+        if (uri != null) {
+            exportMessage = runCatching {
+                context.contentResolver.openOutputStream(uri)?.bufferedWriter(Charsets.UTF_8)?.use {
+                    it.write(GlucoseCsvExporter.create(entries))
+                } ?: error("The selected export destination could not be opened.")
+            }.fold(
+                onSuccess = { strings.exportComplete },
+                onFailure = { strings.exportFailed },
+            )
+        }
+    }
 
     Scaffold(
         topBar = {
@@ -83,6 +106,17 @@ fun GlucoseJournalScreen(
             item {
                 Text(strings.glucoseJournalSubtitle, style = MaterialTheme.typography.bodyLarge)
                 Spacer(Modifier.height(12.dp))
+                Button(
+                    onClick = { showExportWarning = true },
+                    enabled = entries.isNotEmpty(),
+                ) {
+                    Text(strings.exportCsv)
+                }
+                exportMessage?.let { message ->
+                    Spacer(Modifier.height(8.dp))
+                    Text(message, style = MaterialTheme.typography.bodySmall)
+                }
+                Spacer(Modifier.height(8.dp))
                 Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                     GlucoseUnit.entries.forEach { unit ->
                         FilterChip(
@@ -132,6 +166,7 @@ fun GlucoseJournalScreen(
                         displayUnit = displayUnit,
                         strings = strings,
                         language = language,
+                        onEdit = { entryToEdit = entry },
                         onDelete = { onDelete(entry) },
                     )
                 }
@@ -142,6 +177,7 @@ fun GlucoseJournalScreen(
     if (showAddDialog) {
         AddGlucoseDialog(
             strings = strings,
+            initialEntry = null,
             onDismiss = { showAddDialog = false },
             onSave = { value, unit, context, notes ->
                 onAdd(
@@ -156,6 +192,43 @@ fun GlucoseJournalScreen(
             },
         )
     }
+
+    entryToEdit?.let { entry ->
+        AddGlucoseDialog(
+            strings = strings,
+            initialEntry = entry,
+            onDismiss = { entryToEdit = null },
+            onSave = { value, unit, measurementContext, notes ->
+                onUpdate(
+                    entry.copy(
+                        valueMgDl = GlucoseConverter.toMgDl(value, unit),
+                        context = measurementContext,
+                        notes = notes.trim(),
+                    ),
+                )
+                entryToEdit = null
+            },
+        )
+    }
+
+    if (showExportWarning) {
+        AlertDialog(
+            onDismissRequest = { showExportWarning = false },
+            title = { Text(strings.exportWarningTitle) },
+            text = { Text(strings.exportWarningBody) },
+            confirmButton = {
+                Button(
+                    onClick = {
+                        showExportWarning = false
+                        exportLauncher.launch("sehti-glucose-${java.time.LocalDate.now()}.csv")
+                    },
+                ) { Text(strings.exportContinue) }
+            },
+            dismissButton = {
+                TextButton(onClick = { showExportWarning = false }) { Text(strings.cancel) }
+            },
+        )
+    }
 }
 
 @Composable
@@ -164,6 +237,7 @@ private fun GlucoseEntryCard(
     displayUnit: GlucoseUnit,
     strings: AppStrings,
     language: AppLanguage,
+    onEdit: () -> Unit,
     onDelete: () -> Unit,
 ) {
     val locale = when (language) {
@@ -192,7 +266,10 @@ private fun GlucoseEntryCard(
                     fontWeight = FontWeight.Bold,
                     color = MaterialTheme.colorScheme.primary,
                 )
-                TextButton(onClick = onDelete) { Text(strings.delete) }
+                Row {
+                    TextButton(onClick = onEdit) { Text(strings.edit) }
+                    TextButton(onClick = onDelete) { Text(strings.delete) }
+                }
             }
             Text(contextLabel(entry.context, strings), style = MaterialTheme.typography.titleMedium)
             Text(
@@ -211,18 +288,25 @@ private fun GlucoseEntryCard(
 @Composable
 private fun AddGlucoseDialog(
     strings: AppStrings,
+    initialEntry: BloodGlucoseEntry?,
     onDismiss: () -> Unit,
     onSave: (Double, GlucoseUnit, MeasurementContext, String) -> Unit,
 ) {
-    var valueText by remember { mutableStateOf("") }
+    var valueText by remember(initialEntry) {
+        mutableStateOf(
+            initialEntry?.let { GlucoseConverter.formatted(it.valueMgDl, GlucoseUnit.MG_DL) }.orEmpty(),
+        )
+    }
     var unit by remember { mutableStateOf(GlucoseUnit.MG_DL) }
-    var context by remember { mutableStateOf(MeasurementContext.FASTING) }
-    var notes by remember { mutableStateOf("") }
+    var context by remember(initialEntry) {
+        mutableStateOf(initialEntry?.context ?: MeasurementContext.FASTING)
+    }
+    var notes by remember(initialEntry) { mutableStateOf(initialEntry?.notes.orEmpty()) }
     var showError by remember { mutableStateOf(false) }
 
     AlertDialog(
         onDismissRequest = onDismiss,
-        title = { Text(strings.addMeasurement) },
+        title = { Text(if (initialEntry == null) strings.addMeasurement else strings.editMeasurement) },
         text = {
             Column(
                 modifier = Modifier.fillMaxWidth(),

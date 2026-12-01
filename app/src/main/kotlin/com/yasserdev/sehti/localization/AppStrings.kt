@@ -75,6 +75,14 @@ data class AppStrings(
     val gendarmerie: String,
     val emergencyCoverageNote: String,
     val emergencySources: String,
+    val edit: String,
+    val editMeasurement: String,
+    val exportCsv: String,
+    val exportWarningTitle: String,
+    val exportWarningBody: String,
+    val exportContinue: String,
+    val exportComplete: String,
+    val exportFailed: String,
 )
 
 private val arabic = AppStrings(
@@ -155,6 +163,14 @@ private val arabic = AppStrings(
     gendarmerie = "الدرك الملكي — خارج المدن والطرق",
     emergencyCoverageNote = "لا يوجد رقم طبي موحّد واحد في المغرب، وقد تختلف التغطية حسب المكان. إذا تعذر رقم، جرّب خدمة طوارئ أخرى أو اذهب إلى أقرب قسم مستعجلات بمساعدة شخص آخر.",
     emergencySources = "الأرقام: الوقاية المدنية، الوكالة الوطنية لتقنين المواصلات، والمجلس الاقتصادي والاجتماعي والبيئي. العلامات: ADA وCDC وNIDDK وNICE وNHS. آخر تحقق: 1 دجنبر 2026.",
+    edit = "تعديل",
+    editMeasurement = "تعديل القياس",
+    exportCsv = "تصدير CSV",
+    exportWarningTitle = "تصدير بيانات صحية حساسة",
+    exportWarningBody = "سيحتوي الملف على قياسات سكر الدم والتواريخ والملاحظات. احفظه في مكان خاص ولا تشاركه إلا مع شخص تثق به. الملف غير مشفر بعد التصدير.",
+    exportContinue = "اختيار مكان الحفظ",
+    exportComplete = "تم حفظ ملف التصدير.",
+    exportFailed = "تعذر حفظ الملف. اختر مكاناً آخر وحاول مجدداً.",
 )
 
 private val darija = AppStrings(
@@ -235,6 +251,14 @@ private val darija = AppStrings(
     gendarmerie = "الدرك الملكي — خارج المدينة والطرقان",
     emergencyCoverageNote = "ما كاينش رقم طبي واحد موحّد فالمغرب، والتغطية كتبدّل على حساب البلاصة. إلا ما خدمش رقم، جرّب مصلحة طوارئ أخرى ولا سير لأقرب مستعجلات مع شي واحد يعاونك.",
     emergencySources = "الأرقام من الوقاية المدنية وANRT وCESE. العلامات من ADA وCDC وNIDDK وNICE وNHS. آخر تحقق: 1 دجنبر 2026.",
+    edit = "بدّل",
+    editMeasurement = "بدّل القياس",
+    exportCsv = "خرّج CSV",
+    exportWarningTitle = "غادي تخرّج معلومات صحية حساسة",
+    exportWarningBody = "الملف غادي يكون فيه قياسات السكر والتواريخ والملاحظات. خليه فبلاصة خاصة وما تشاركو غير مع شي واحد كاتيق فيه. الملف ماشي مشفّر من بعد التصدير.",
+    exportContinue = "اختار فين يتحفظ",
+    exportComplete = "تحفظ ملف التصدير.",
+    exportFailed = "ما قدرناش نحفظو الملف. اختار بلاصة أخرى وعاود جرّب.",
 )
 
 private val french = AppStrings(
@@ -315,6 +339,14 @@ private val french = AppStrings(
     gendarmerie = "Gendarmerie royale — hors ville et routes",
     emergencyCoverageNote = "Le Maroc ne dispose pas d’un numéro médical unique et la couverture peut varier selon le lieu. Si un numéro ne répond pas, essayez un autre service d’urgence ou faites-vous accompagner vers les urgences les plus proches.",
     emergencySources = "Numéros : Protection civile, ANRT et CESE. Signes : ADA, CDC, NIDDK, NICE et NHS. Dernière vérification : 1 décembre 2026.",
+    edit = "Modifier",
+    editMeasurement = "Modifier la mesure",
+    exportCsv = "Exporter en CSV",
+    exportWarningTitle = "Export de données de santé sensibles",
+    exportWarningBody = "Le fichier contiendra les mesures de glycémie, les dates et les notes. Conservez-le dans un emplacement privé et partagez-le uniquement avec une personne de confiance. Le fichier exporté n’est pas chiffré.",
+    exportContinue = "Choisir l’emplacement",
+    exportComplete = "Le fichier a été enregistré.",
+    exportFailed = "Impossible d’enregistrer le fichier. Choisissez un autre emplacement et réessayez.",
 )
 
 fun stringsFor(language: AppLanguage): AppStrings = when (language) {

@@ -15,6 +15,11 @@ class HealthRepository(private val bloodGlucoseDao: BloodGlucoseDao) {
         bloodGlucoseDao.insert(entry.toEntity())
     }
 
+    suspend fun updateBloodGlucoseEntry(entry: BloodGlucoseEntry) {
+        require(entry.id > 0) { "An existing glucose entry must have a database ID." }
+        bloodGlucoseDao.update(entry.toEntity())
+    }
+
     suspend fun deleteBloodGlucoseEntry(entry: BloodGlucoseEntry) {
         bloodGlucoseDao.delete(entry.toEntity())
     }

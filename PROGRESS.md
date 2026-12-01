@@ -12,7 +12,7 @@ This file is the authoritative handoff record for continuing Sehti development i
 - **Application ID:** `com.yasserdev.sehti`
 - **Minimum Android version:** Android 8.0 / API 26
 - **Primary device target:** Samsung Galaxy A03s (SM-A037F/DS)
-- **Latest implementation commit:** `fd6f2c5` — `feat: add glucose editing export and verified build tooling`
+- **Latest implementation commit:** `6b1386e` — `feat: add confirmed local health data deletion`
 
 ## Completed features and tasks
 
@@ -53,6 +53,19 @@ This file is the authoritative handoff record for continuing Sehti development i
 - Completed the first verified end-to-end Gradle gate: unit tests, Android lint, and debug APK assembly all pass.
 - Created implementation checkpoint commit `fd6f2c5`.
 
+### Milestone 3 — privacy deletion and Room schema baseline (2026-12-01)
+
+- Added a trilingual privacy-and-data section to Settings.
+- Added an irreversible confirmation dialog that deletes every current health record from Room while preserving language, theme, font size, and disclaimer preferences.
+- Added explicit copy explaining that previously exported CSV files are outside the app and cannot be deleted by this operation.
+- Added completion feedback after the database deletion finishes.
+- Added a repository deletion unit test using an in-memory fake DAO; the test verifies that all current glucose records disappear and the DAO wipe runs exactly once.
+- Exported and committed Room schema version 1 for future migration testing.
+- Added Android instrumentation tests for real Room insert/update/order/delete-all behavior and for creating/querying the exported version-1 schema.
+- Added stable AndroidX Test 1.7.0 and Room testing 2.8.5 dependencies, and packaged the schema as Android-test assets with the current AGP 9 DSL.
+- Verified JVM tests, lint, application compilation, Room/KSP generation, and the Android instrumentation-test APK in a 74-task gate.
+- Created implementation checkpoint commit `6b1386e`.
+
 ## Environment audit
 
 | Component | Observed state | Notes |
@@ -89,6 +102,7 @@ The current Compose 1.13 artifacts require compile SDK 37.1 or newer. Platform 3
 - Health measurement values are normalized for storage. Blood glucose is stored as mg/dL and converted for display using glucose's molar factor (18.0182 mg/dL per mmol/L); conversions must remain covered by unit tests.
 - Emergency actions open the system dialer through `ACTION_DIAL`; the app does not request direct-call permission.
 - Health-data CSV exports use the system document picker instead of broad storage permission, show a privacy warning before export, and neutralize spreadsheet-formula prefixes in user-entered notes.
+- The delete-all operation is scoped to private health records and deliberately preserves accessibility/language preferences. Every future health-record DAO must be added to this centralized repository operation before its feature is considered complete.
 - The packaged APK may retain WorkManager's local scheduling permissions (`WAKE_LOCK`, `ACCESS_NETWORK_STATE`, `RECEIVE_BOOT_COMPLETED`, and `FOREGROUND_SERVICE`). `ACCESS_NETWORK_STATE` only observes connectivity; the APK deliberately omits `INTERNET`, so it cannot open network sockets through normal Android APIs.
 - Codex build verification uses a fresh `%TEMP%` project mirror, a persistent read-mostly dependency cache, `--no-build-cache`, and a mirror-local `ANDROID_USER_HOME`. The authoritative source remains `C:\Users\yasse\Desktop\Sehti`.
 
@@ -118,10 +132,14 @@ The current Compose 1.13 artifacts require compile SDK 37.1 or newer. Platform 3
 - Git staged whitespace/conflict-marker check before commit `fd6f2c5`: passed.
 - Packaged-permission audit (`aapt2 dump permissions` on a fresh debug APK): passed. `INTERNET`, `CALL_PHONE`, `READ_EXTERNAL_STORAGE`, `WRITE_EXTERNAL_STORAGE`, and `MANAGE_EXTERNAL_STORAGE` are absent. WorkManager contributes `WAKE_LOCK`, `ACCESS_NETWORK_STATE`, `RECEIVE_BOOT_COMPLETED`, `FOREGROUND_SERVICE`, and an app-scoped non-exported dynamic-receiver permission.
 - Permission-audit rebuild (`assembleDebug`): passed in 59s with 37 actionable tasks executed; APK size remained 15,020,379 bytes. Its debug-signature-dependent SHA-256 was `6bb32c29c47d54e582a5ebc291a6be657e7a029a739c0e242a6aad29ea5eb026`.
+- Privacy/data JVM gate: passed. `HealthRepositoryTest` verifies the centralized delete-all path clears every current health record; localization tests verify the destructive-flow copy exists in all three languages.
+- Room schema export: passed. `app/schemas/com.yasserdev.sehti.data.local.SehtiDatabase/1.json` parses as format 1, database version 1, one `blood_glucose_entries` entity, identity hash `caf79ddc55e8c7c5f0250283dee199a5`.
+- Android instrumentation source compilation and APK assembly: passed. `BloodGlucoseDaoTest` and `SehtiDatabaseSchemaTest` compile and package successfully.
+- Post-cleanup combined gate: `testDebugUnitTest lintDebug assembleDebugAndroidTest` passed in 2m 8s with 74 actionable tasks executed and no AGP schema-DSL warning.
 
 ### Not yet run
 
-- Instrumentation and Compose UI tests.
+- Instrumentation and Compose UI test execution. Room DAO/schema tests are authored and compiled but cannot execute without a device.
 - Release build/signing verification.
 - APK installation, launch, and airplane-mode verification.
 - Accessibility, performance, and low-memory validation.
@@ -147,14 +165,14 @@ There are currently no known source-compilation, unit-test, lint, or debug-assem
 - [x] Create the Gradle/Android project and confirm a debug build with unit tests and lint.
 - [x] Implement the initial design system, app shell, navigation, localization framework, Arabic default, RTL/LTR switching, theme modes, and font scaling.
 - [x] Implement onboarding and the medical disclaimer in Arabic, natural Moroccan Darija, and French.
-- [ ] Design Room entities/DAOs and DataStore preferences with migrations and backup exclusions.
-- [ ] Add privacy controls and full local-data deletion.
+- [ ] Design Room entities/DAOs and DataStore preferences with migrations and backup exclusions. (Version-1 schema export and baseline schema test are complete; no real migration exists until the schema advances to version 2.)
+- [x] Add privacy controls and confirmed deletion for every current health-record table; preserve non-health accessibility/language preferences.
 - [x] Establish medical-source methodology, content inventory, review statuses, and per-claim references before broad content authoring.
 - [x] Implement the first emergency guidance screen after verifying Morocco-specific numbers through authoritative sources. (Independent clinical/translation review and user-configured contacts remain.)
 
 ### P1 — core health records and reminders
 
-- [ ] Blood glucose journal, validated unit conversions, charts, edit/delete, targets, and CSV export. (Add/history/edit/delete/unit conversion/privacy-warning CSV export implemented and unit-tested; charts, clinician-defined targets, DAO/UI/device tests remain.)
+- [ ] Blood glucose journal, validated unit conversions, charts, edit/delete, targets, and CSV export. (Add/history/edit/delete/unit conversion/privacy-warning CSV export implemented and unit-tested; real Room DAO test is authored/compiled; charts, clinician-defined targets, Compose UI tests, and device execution remain.)
 - [ ] Gout flare/uric-acid journal, history, calendar, charts, and export.
 - [ ] Medication, appointment, and laboratory reminders with local notifications and history.
 - [ ] Water intake tracker with user-defined goals and cautions.
@@ -186,10 +204,10 @@ There are currently no known source-compilation, unit-test, lint, or debug-assem
 
 ## Exact next steps
 
-1. Add Room DAO tests, database migration coverage, and an explicit delete-all-private-data flow.
-2. Complete the glucose vertical slice with optional clinician-defined target ranges and daily/weekly/monthly charts, followed by Compose UI tests.
-3. Create a compatible low-memory AVD, install the debug APK, and test onboarding, Arabic/Darija/French switching, RTL/LTR, add/edit/delete/export, emergency dialer intents, process restart persistence, and airplane-mode behavior.
-4. Begin the gout flare/uric-acid journal using the verified Room/MVVM pattern.
+1. Complete the glucose vertical slice with optional clinician-defined target ranges and daily/weekly/monthly charts, followed by Compose UI tests.
+2. Create a compatible low-memory AVD; execute the compiled Room DAO/schema tests, then install the debug APK and test onboarding, Arabic/Darija/French switching, RTL/LTR, add/edit/delete/export/delete-all, emergency dialer intents, process restart persistence, and airplane-mode behavior.
+3. Begin the gout flare/uric-acid journal using the verified Room/MVVM pattern and add its DAO to the centralized delete-all operation.
+4. Add the first real Room migration only when the schema advances to version 2, then test data preservation from version 1.
 5. Continue source-verified diabetes/gout/nutrition content authoring only with per-claim citations and explicit review status.
 
 ## Session continuation procedure
@@ -215,3 +233,4 @@ Before ending a session:
 | 2026-12-01 | Environment audit and progress tracking initialized | `8cdf47a` | Completed |
 | 2026-12-01 | Offline app foundation, source registry, emergency screen, and glucose journal source | `4d17769` | Implemented; Gradle build pending |
 | 2026-12-01 | Glucose editing/export, Gradle Wrapper, Android 37.1, and verified test/lint/debug build | `fd6f2c5` | Completed; 58-task gate passed |
+| 2026-12-01 | Confirmed local health-data deletion, exported Room schema, and DAO/schema test packaging | `6b1386e` | Completed; 74-task gate passed |

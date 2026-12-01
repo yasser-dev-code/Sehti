@@ -90,6 +90,17 @@ This file is the authoritative handoff record for continuing Sehti development i
 - Reran the complete non-device regression gate after the fixes: JVM tests, lint, and instrumentation-APK assembly all passed.
 - Created implementation checkpoint commit `3ce5ec3`.
 
+### Milestone 6 — compact-device manual smoke validation (2026-12-01)
+
+- Cold-launched the installed debug APK on `Sehti_API_37_1_LowMem`; `MainActivity` started successfully and Arabic was the first-run default.
+- Verified the onboarding content is scrollable on the compact viewport, French switches to LTR without a process restart, and accepting the disclaimer reaches the dashboard.
+- Force-stopped and cold-restarted the application; the accepted disclaimer and selected French language persisted. Switched back to Arabic in Settings and verified the screen and dashboard changed to RTL in place.
+- Added a fictional 110 mg/dL fasting glucose record. The journal enabled export, rendered the data point, and displayed minimum/average/maximum values of 110 mg/dL.
+- Opened the saved record's edit form and verified the original value was prefilled, then cancelled without changing it. Deleted the fictional record and verified the empty-history/trend state returned.
+- Opened the target-range dialog and verified it starts empty and visibly warns the user to enter only a clinician/care-team range.
+- Verified the emergency screen renders the four configured Morocco numbers (15, 141, 19, and 177) with contextual labels. Tapping 141 opened the system dialer with `141` prefilled and did not place a call.
+- Enabled emulator airplane mode, confirmed `airplane_mode_on=1`, cold-launched Sehti successfully with persisted Arabic state, then restored airplane mode and confirmed `airplane_mode_on=0`.
+
 ## Environment audit
 
 | Component | Observed state | Notes |
@@ -172,11 +183,16 @@ The current Compose 1.13 artifacts require compile SDK 37.1 or newer. Platform 3
 - Initial device suite: executed four tests with two passes and two failures. `SehtiDatabaseSchemaTest` failed with `AbstractMethodError` from the resolved serialization 1.7.3/Room 1.8.1 mismatch; `SettingsScreenTest` failed because the compact viewport required scrolling to the delete action. Both causes were fixed rather than suppressing tests.
 - Corrected device suite: passed. `AndroidJUnitRunner` reported `OK (4 tests)` in 15.939 seconds on API 37.1.
 - Post-device-fix regression gate: `testDebugUnitTest lintDebug assembleDebugAndroidTest` passed in 2m 39s with 74 actionable tasks executed.
+- Compact-device cold launch: passed. Initial `MainActivity` launch completed in 2.772s; later persisted-state and airplane-mode cold launches also completed successfully.
+- Manual localization/layout smoke test: passed for Arabic RTL and French LTR, including in-process switching, compact onboarding scrolling, disclaimer acceptance, and cold-restart persistence.
+- Manual glucose smoke test: passed for fictional-record add, normalized display/chart summary, edit-form prefill/cancel, deletion, empty state, and unset clinician-target safety dialog.
+- Manual emergency smoke test: passed. All configured Morocco numbers rendered, and `ACTION_DIAL` opened the system dialer prefilled with 141 without calling.
+- Airplane-mode cold launch: passed; the emulator setting was restored to off after the check.
 
 ### Not yet run
 
 - Release build/signing verification.
-- Interactive APK launch, full manual workflow, process-restart persistence, and airplane-mode verification. Debug/test APK installation itself is verified.
+- Remaining manual workflow cases: Darija layout, edit-and-save, multi-point trend periods, target save/remove, CSV privacy warning/document creation/content, delete-all completion, and post-deletion preference preservation. Interactive launch, basic add/edit-open/delete, restart persistence, emergency dialer, and airplane mode are verified.
 - Accessibility, performance, and low-memory validation.
 - Dependency/license/security audits.
 
@@ -207,7 +223,7 @@ There are currently no known source-compilation, unit-test, lint, or debug-assem
 
 ### P1 — core health records and reminders
 
-- [ ] Blood glucose journal, validated unit conversions, charts, edit/delete, targets, and CSV export. (All requested source features are implemented; unit/lint/build gates and all four current API 37.1 device tests pass; full manual workflow plus visual/accessibility validation remain.)
+- [ ] Blood glucose journal, validated unit conversions, charts, edit/delete, targets, and CSV export. (All requested source features are implemented; unit/lint/build gates, all four current API 37.1 device tests, and the basic compact-device add/chart/edit-open/delete smoke flow pass. CSV, multi-point trends, target persistence, delete-all, and visual/accessibility checks remain.)
 - [ ] Gout flare/uric-acid journal, history, calendar, charts, and export.
 - [ ] Medication, appointment, and laboratory reminders with local notifications and history.
 - [ ] Water intake tracker with user-defined goals and cautions.
@@ -239,8 +255,8 @@ There are currently no known source-compilation, unit-test, lint, or debug-assem
 
 ## Exact next steps
 
-1. Launch the installed debug APK on `Sehti_API_37_1_LowMem` and manually verify onboarding, Arabic/Darija/French switching, RTL/LTR, add/edit/delete/export/delete-all, target entry/removal, trend periods, emergency dialer intents, process-restart persistence, and airplane-mode behavior.
-2. Perform visual and accessibility validation of the trend chart and target dialog at small/normal/large font scales and in RTL/LTR layouts; capture only fictional health data.
+1. Finish the remaining compact-device glucose workflow using only fictional data: Darija switching, edit-and-save, multiple timestamps/period filters, target save/remove, CSV privacy warning plus document content, delete-all completion, and confirmation that language/theme/font preferences survive health-data deletion.
+2. Perform visual and accessibility validation of the trend chart and target dialog at small/normal/large font scales and in Arabic/Darija RTL plus French LTR; capture only fictional health data.
 3. Begin the gout flare/uric-acid journal using the verified Room/MVVM pattern and add its DAO to the centralized delete-all operation.
 4. Add the first real Room migration only when the schema advances to version 2, then test data preservation from version 1.
 5. Continue source-verified diabetes/gout/nutrition content authoring only with per-claim citations and explicit review status.

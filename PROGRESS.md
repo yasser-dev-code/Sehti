@@ -89,6 +89,7 @@ The current Compose 1.13 artifacts require compile SDK 37.1 or newer. Platform 3
 - Health measurement values are normalized for storage. Blood glucose is stored as mg/dL and converted for display using glucose's molar factor (18.0182 mg/dL per mmol/L); conversions must remain covered by unit tests.
 - Emergency actions open the system dialer through `ACTION_DIAL`; the app does not request direct-call permission.
 - Health-data CSV exports use the system document picker instead of broad storage permission, show a privacy warning before export, and neutralize spreadsheet-formula prefixes in user-entered notes.
+- The packaged APK may retain WorkManager's local scheduling permissions (`WAKE_LOCK`, `ACCESS_NETWORK_STATE`, `RECEIVE_BOOT_COMPLETED`, and `FOREGROUND_SERVICE`). `ACCESS_NETWORK_STATE` only observes connectivity; the APK deliberately omits `INTERNET`, so it cannot open network sockets through normal Android APIs.
 - Codex build verification uses a fresh `%TEMP%` project mirror, a persistent read-mostly dependency cache, `--no-build-cache`, and a mirror-local `ANDROID_USER_HOME`. The authoritative source remains `C:\Users\yasse\Desktop\Sehti`.
 
 ## Test and verification results
@@ -115,6 +116,8 @@ The current Compose 1.13 artifacts require compile SDK 37.1 or newer. Platform 3
 - Combined verified gate: `testDebugUnitTest lintDebug assembleDebug` completed successfully in 2m 19s with 58 actionable tasks executed.
 - Debug APK from the verified gate: 15,020,379 bytes; SHA-256 `22183131a56a360380d10792a1b870ef45c052dff95e13524cd6f5974e92383a`.
 - Git staged whitespace/conflict-marker check before commit `fd6f2c5`: passed.
+- Packaged-permission audit (`aapt2 dump permissions` on a fresh debug APK): passed. `INTERNET`, `CALL_PHONE`, `READ_EXTERNAL_STORAGE`, `WRITE_EXTERNAL_STORAGE`, and `MANAGE_EXTERNAL_STORAGE` are absent. WorkManager contributes `WAKE_LOCK`, `ACCESS_NETWORK_STATE`, `RECEIVE_BOOT_COMPLETED`, `FOREGROUND_SERVICE`, and an app-scoped non-exported dynamic-receiver permission.
+- Permission-audit rebuild (`assembleDebug`): passed in 59s with 37 actionable tasks executed; APK size remained 15,020,379 bytes. Its debug-signature-dependent SHA-256 was `6bb32c29c47d54e582a5ebc291a6be657e7a029a739c0e242a6aad29ea5eb026`.
 
 ### Not yet run
 
@@ -183,12 +186,11 @@ There are currently no known source-compilation, unit-test, lint, or debug-assem
 
 ## Exact next steps
 
-1. Inspect the packaged debug APK manifest and permissions with Android build tools; explicitly confirm that no internet, broad storage, or direct-call permission is packaged.
-2. Add Room DAO tests, database migration coverage, and an explicit delete-all-private-data flow.
-3. Complete the glucose vertical slice with optional clinician-defined target ranges and daily/weekly/monthly charts, followed by Compose UI tests.
-4. Create a compatible low-memory AVD, install the debug APK, and test onboarding, Arabic/Darija/French switching, RTL/LTR, add/edit/delete/export, emergency dialer intents, process restart persistence, and airplane-mode behavior.
-5. Begin the gout flare/uric-acid journal using the verified Room/MVVM pattern.
-6. Continue source-verified diabetes/gout/nutrition content authoring only with per-claim citations and explicit review status.
+1. Add Room DAO tests, database migration coverage, and an explicit delete-all-private-data flow.
+2. Complete the glucose vertical slice with optional clinician-defined target ranges and daily/weekly/monthly charts, followed by Compose UI tests.
+3. Create a compatible low-memory AVD, install the debug APK, and test onboarding, Arabic/Darija/French switching, RTL/LTR, add/edit/delete/export, emergency dialer intents, process restart persistence, and airplane-mode behavior.
+4. Begin the gout flare/uric-acid journal using the verified Room/MVVM pattern.
+5. Continue source-verified diabetes/gout/nutrition content authoring only with per-claim citations and explicit review status.
 
 ## Session continuation procedure
 

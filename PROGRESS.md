@@ -12,7 +12,7 @@ This file is the authoritative handoff record for continuing Sehti development i
 - **Application ID:** `com.yasserdev.sehti`
 - **Minimum Android version:** Android 8.0 / API 26
 - **Primary device target:** Samsung Galaxy A03s (SM-A037F/DS)
-- **Latest implementation commit:** `6b1386e` — `feat: add confirmed local health data deletion`
+- **Latest implementation commit:** `1ca7052` — `feat: add glucose targets and offline trend charts`
 
 ## Completed features and tasks
 
@@ -66,6 +66,19 @@ This file is the authoritative handoff record for continuing Sehti development i
 - Verified JVM tests, lint, application compilation, Room/KSP generation, and the Android instrumentation-test APK in a 74-task gate.
 - Created implementation checkpoint commit `6b1386e`.
 
+### Milestone 4 — clinician-defined targets and offline glucose trends (2026-12-01)
+
+- Added an opt-in glucose target range with no medical default. The UI explicitly tells the user to enter only the range supplied by their clinician or care team.
+- Normalized target bounds to mg/dL in DataStore and converted them for display/input in mg/dL, g/L, or mmol/L.
+- Added validation requiring finite positive bounds with the upper bound greater than the lower bound.
+- Included the target range in the delete-all-health-data operation while continuing to preserve language, theme, and font-size preferences.
+- Added last-24-hours, last-7-days, and last-30-days trend periods with tested chronological filtering and min/average/max calculations.
+- Added a dependency-free Compose Canvas trend chart, optional user-defined target band, period filters, localized empty state, and localized summary metrics.
+- Added JVM tests for timeframe filtering, ordering, statistics, empty states, inclusive target bounds, and invalid target rejection.
+- Added Compose instrumentation tests proving the target starts unset, the clinician-defined warning is shown, and health-data deletion requires irreversible confirmation.
+- Migrated Compose tests to the current `junit4.v2` rule API so no deprecated test rule is committed.
+- Created implementation checkpoint commit `1ca7052`.
+
 ## Environment audit
 
 | Component | Observed state | Notes |
@@ -103,6 +116,8 @@ The current Compose 1.13 artifacts require compile SDK 37.1 or newer. Platform 3
 - Emergency actions open the system dialer through `ACTION_DIAL`; the app does not request direct-call permission.
 - Health-data CSV exports use the system document picker instead of broad storage permission, show a privacy warning before export, and neutralize spreadsheet-formula prefixes in user-entered notes.
 - The delete-all operation is scoped to private health records and deliberately preserves accessibility/language preferences. Every future health-record DAO must be added to this centralized repository operation before its feature is considered complete.
+- Glucose target ranges are optional, have no application-supplied default, and are stored in normalized mg/dL. They are user-entered records of clinician-defined goals, not app recommendations.
+- Trend charts use only local journal data, fixed retrospective windows (24 hours, 7 days, and 30 days), and a Compose Canvas implementation with no third-party chart dependency.
 - The packaged APK may retain WorkManager's local scheduling permissions (`WAKE_LOCK`, `ACCESS_NETWORK_STATE`, `RECEIVE_BOOT_COMPLETED`, and `FOREGROUND_SERVICE`). `ACCESS_NETWORK_STATE` only observes connectivity; the APK deliberately omits `INTERNET`, so it cannot open network sockets through normal Android APIs.
 - Codex build verification uses a fresh `%TEMP%` project mirror, a persistent read-mostly dependency cache, `--no-build-cache`, and a mirror-local `ANDROID_USER_HOME`. The authoritative source remains `C:\Users\yasse\Desktop\Sehti`.
 
@@ -136,6 +151,9 @@ The current Compose 1.13 artifacts require compile SDK 37.1 or newer. Platform 3
 - Room schema export: passed. `app/schemas/com.yasserdev.sehti.data.local.SehtiDatabase/1.json` parses as format 1, database version 1, one `blood_glucose_entries` entity, identity hash `caf79ddc55e8c7c5f0250283dee199a5`.
 - Android instrumentation source compilation and APK assembly: passed. `BloodGlucoseDaoTest` and `SehtiDatabaseSchemaTest` compile and package successfully.
 - Post-cleanup combined gate: `testDebugUnitTest lintDebug assembleDebugAndroidTest` passed in 2m 8s with 74 actionable tasks executed and no AGP schema-DSL warning.
+- Glucose target/trend unit tests: passed. Coverage includes period filtering, future/expired entry exclusion, ordering, min/average/max values, empty statistics, target validation, and inclusive bounds.
+- Target/deletion Compose tests: compile and package in the instrumentation APK using the current `junit4.v2` test rule; device execution remains pending.
+- Glucose target/trend combined gate: `testDebugUnitTest lintDebug assembleDebugAndroidTest` passed in 2m 10s with 74 actionable tasks executed and no deprecated Compose-test warning.
 
 ### Not yet run
 
@@ -172,7 +190,7 @@ There are currently no known source-compilation, unit-test, lint, or debug-assem
 
 ### P1 — core health records and reminders
 
-- [ ] Blood glucose journal, validated unit conversions, charts, edit/delete, targets, and CSV export. (Add/history/edit/delete/unit conversion/privacy-warning CSV export implemented and unit-tested; real Room DAO test is authored/compiled; charts, clinician-defined targets, Compose UI tests, and device execution remain.)
+- [ ] Blood glucose journal, validated unit conversions, charts, edit/delete, targets, and CSV export. (All requested source features are implemented; unit/lint/build gates pass; real Room and Compose tests are authored/compiled, but device execution and visual/accessibility validation remain.)
 - [ ] Gout flare/uric-acid journal, history, calendar, charts, and export.
 - [ ] Medication, appointment, and laboratory reminders with local notifications and history.
 - [ ] Water intake tracker with user-defined goals and cautions.
@@ -204,8 +222,8 @@ There are currently no known source-compilation, unit-test, lint, or debug-assem
 
 ## Exact next steps
 
-1. Complete the glucose vertical slice with optional clinician-defined target ranges and daily/weekly/monthly charts, followed by Compose UI tests.
-2. Create a compatible low-memory AVD; execute the compiled Room DAO/schema tests, then install the debug APK and test onboarding, Arabic/Darija/French switching, RTL/LTR, add/edit/delete/export/delete-all, emergency dialer intents, process restart persistence, and airplane-mode behavior.
+1. Create a compatible low-memory AVD; execute the compiled Room DAO/schema and Compose tests, then install the debug APK and test onboarding, Arabic/Darija/French switching, RTL/LTR, add/edit/delete/export/delete-all, target entry/removal, trend periods, emergency dialer intents, process restart persistence, and airplane-mode behavior.
+2. Perform visual and accessibility validation of the trend chart and target dialog at small/normal/large font scales and in RTL/LTR layouts.
 3. Begin the gout flare/uric-acid journal using the verified Room/MVVM pattern and add its DAO to the centralized delete-all operation.
 4. Add the first real Room migration only when the schema advances to version 2, then test data preservation from version 1.
 5. Continue source-verified diabetes/gout/nutrition content authoring only with per-claim citations and explicit review status.
@@ -234,3 +252,4 @@ Before ending a session:
 | 2026-12-01 | Offline app foundation, source registry, emergency screen, and glucose journal source | `4d17769` | Implemented; Gradle build pending |
 | 2026-12-01 | Glucose editing/export, Gradle Wrapper, Android 37.1, and verified test/lint/debug build | `fd6f2c5` | Completed; 58-task gate passed |
 | 2026-12-01 | Confirmed local health-data deletion, exported Room schema, and DAO/schema test packaging | `6b1386e` | Completed; 74-task gate passed |
+| 2026-12-01 | Optional clinician-defined glucose targets, offline trend charts, and Compose test coverage | `1ca7052` | Completed; 74-task gate passed |

@@ -5,6 +5,7 @@ import androidx.compose.ui.test.assertIsDisplayed
 import androidx.compose.ui.test.junit4.v2.createComposeRule
 import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.performClick
+import androidx.compose.ui.test.performScrollTo
 import com.yasserdev.sehti.domain.model.AppLanguage
 import com.yasserdev.sehti.domain.model.ThemeMode
 import com.yasserdev.sehti.domain.model.UserSettings
@@ -36,7 +37,10 @@ class SettingsScreenTest {
             }
         }
 
-        composeRule.onNodeWithText(strings.deleteAllHealthData).performClick()
+        composeRule.onNodeWithText(strings.deleteAllHealthData)
+            .performScrollTo()
+            .assertIsDisplayed()
+            .performClick()
         composeRule.onNodeWithText(strings.deleteAllConfirmTitle).assertIsDisplayed()
         composeRule.onNodeWithText(strings.deleteAllConfirmBody).assertIsDisplayed()
         composeRule.onNodeWithText(strings.deleteAllConfirm).assertIsDisplayed()

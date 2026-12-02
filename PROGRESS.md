@@ -113,6 +113,13 @@ This file is the authoritative handoff record for continuing Sehti development i
 - Force-stopped and cold-launched Sehti after deletion. The accepted disclaimer, Darija language, dark theme, and large text persisted; the app returned directly to the Darija RTL dashboard instead of onboarding.
 - Verified the external 156-byte CSV remained in Android Downloads after app-data deletion with SHA-256 `47649d9c03acd47b088fbb952e61c86c89f17565ec99c3dcfb02150a0055a745`.
 
+### Milestone 8 — compact responsive layout matrix (2026-12-02)
+
+- Checked three representative localization/accessibility combinations on the 720 × 1280 API 37.1 AVD: French LTR/light/small, Arabic RTL/light/normal, and Darija RTL/dark/large.
+- Verified Settings and dashboard layout direction, typography, chips, cards, and scroll behavior in each combination.
+- Verified the empty glucose journal, disabled export state, period controls, unset-target card, and target safety dialog remain readable and reachable at French/small and Darija/large extremes.
+- Found no blocking clipping or unreachable actions in this compact-device matrix. Full TalkBack/semantics review and physical Galaxy A03s performance testing remain separate P2 work.
+
 ## Environment audit
 
 | Component | Observed state | Notes |
@@ -206,11 +213,12 @@ The current Compose 1.13 artifacts require compile SDK 37.1 or newer. Platform 3
 - CSV device export test: passed. Android Downloads contains a 156-byte UTF-8 CSV with the expected header and two normalized fictional rows; no broad storage permission was used.
 - User-confirmed delete-all device test: passed. Two fictional Room rows and the fictional target were removed, the localized completion message appeared, and the journal/target/export UI returned to the correct empty state.
 - Post-deletion preservation test: passed across a cold 5.084s launch. Darija, dark theme, large text, and disclaimer acceptance persisted; the external CSV remained byte-for-byte unchanged at the recorded SHA-256.
+- Compact responsive matrix: passed for French/light/small, Arabic/light/normal, and Darija/dark/large across Settings/dashboard plus representative glucose/target/trend screens.
 
 ### Not yet run
 
 - Release build/signing verification.
-- Broader accessibility/performance validation remains. The complete fictional glucose workflow—including Darija, edit-and-save, two-point 24-hour statistics, target save/remove, real CSV content, user-confirmed delete-all, preference preservation, restart persistence, emergency dialer, and airplane mode—is verified on the compact API 37.1 AVD.
+- TalkBack/semantics and physical low-end performance validation remain. The complete fictional glucose workflow—including responsive font/localization extremes, Darija, edit-and-save, two-point 24-hour statistics, target save/remove, real CSV content, user-confirmed delete-all, preference preservation, restart persistence, emergency dialer, and airplane mode—is verified on the compact API 37.1 AVD.
 - Accessibility, performance, and low-memory validation.
 - Dependency/license/security audits.
 
@@ -241,7 +249,7 @@ There are currently no known source-compilation, unit-test, lint, or debug-assem
 
 ### P1 — core health records and reminders
 
-- [ ] Blood glucose journal, validated unit conversions, charts, edit/delete, targets, and CSV export. (All requested source features are implemented; unit/lint/build gates, all four API 37.1 device tests, Darija RTL, add/edit-save/delete, two-point statistics, target save/remove, real SAF CSV content, and user-confirmed delete-all preservation pass. Broader visual/accessibility checks remain.)
+- [x] Blood glucose journal, validated unit conversions, charts, edit/delete, targets, and CSV export. (Source, unit/lint/build gates, all four API 37.1 tests, the full fictional-data workflow, SAF export content, delete-all preservation, and the compact three-language/font/theme matrix pass. TalkBack and physical-device performance remain cross-cutting P2 work.)
 - [ ] Gout flare/uric-acid journal, history, calendar, charts, and export.
 - [ ] Medication, appointment, and laboratory reminders with local notifications and history.
 - [ ] Water intake tracker with user-defined goals and cautions.
@@ -273,9 +281,9 @@ There are currently no known source-compilation, unit-test, lint, or debug-assem
 
 ## Exact next steps
 
-1. Perform broader visual and accessibility validation of the trend chart and target dialog at small/normal/large font scales and in Arabic/Darija RTL plus French LTR; capture only fictional health data. (Darija/dark/large already has a successful compact-device smoke pass.)
-2. Begin the gout flare/uric-acid journal using the verified Room/MVVM pattern and add its DAO to the centralized delete-all operation.
-3. Add the first real Room migration only when the schema advances to version 2, then test data preservation from version 1.
+1. Begin the gout flare/uric-acid journal using the verified Room/MVVM pattern and add its DAO to the centralized delete-all operation.
+2. Advance Room to schema version 2 for the new gout/uric-acid entities, implement an explicit 1→2 migration that preserves glucose data, export the schema, and test migration/data preservation on device.
+3. Add gout history/calendar/trends/export plus tests, then run the complete JVM/lint/AndroidTest gate and the API 37.1 device suite.
 4. Continue source-verified diabetes/gout/nutrition content authoring only with per-claim citations and explicit review status.
 
 ## Session continuation procedure

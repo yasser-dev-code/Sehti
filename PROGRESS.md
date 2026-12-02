@@ -101,15 +101,17 @@ This file is the authoritative handoff record for continuing Sehti development i
 - Verified the emergency screen renders the four configured Morocco numbers (15, 141, 19, and 177) with contextual labels. Tapping 141 opened the system dialer with `141` prefilled and did not place a call.
 - Enabled emulator airplane mode, confirmed `airplane_mode_on=1`, cold-launched Sehti successfully with persisted Arabic state, then restored airplane mode and confirmed `airplane_mode_on=0`.
 
-### Milestone 7 — extended fictional-data workflow validation (2026-12-02, pending final deletion confirmation)
+### Milestone 7 — extended fictional-data workflow and deletion preservation (2026-12-02)
 
 - Resumed the persisted API 37.1 emulator state without repeating completed onboarding or instrumentation work.
 - Verified the Moroccan Darija UI and dashboard render RTL with distinct Darija copy.
 - Created two fictional fasting readings (100 and 140 mg/dL), edited 140 to 150 mg/dL, and verified the chart recalculated minimum/average/maximum to 100/125/150 mg/dL.
 - Saved a fictional clinician-defined target of 80–180 mg/dL, verified it rendered in the journal/chart, removed it successfully, and then restaged the same range for the delete-all test.
 - Verified the Darija CSV privacy warning, used the Android Storage Access Framework to save an export, and inspected the 156-byte file in Android Downloads. The UTF-8 BOM/header and two normalized rows were correct: 100.0 and 150.0 mg/dL, `FASTING`, UTC timestamps, and empty quoted notes. The emulator-derived filename is `sehti-glucose-2026-12-03.csv` because the emulator timezone had crossed midnight.
-- Set Darija, dark theme, and large text, then opened the irreversible delete-all confirmation. The final delete action has deliberately not been pressed because UI-driven local deletion requires action-time user confirmation.
-- Current staged emulator state: two fictional glucose records and an 80–180 mg/dL target remain inside Sehti; the exported fictional CSV remains outside the app in Android Downloads; the confirmation dialog is open.
+- Set Darija, dark theme, and large text, then opened the irreversible delete-all confirmation. After receiving explicit action-time user confirmation, pressed the final delete action and observed the localized success message.
+- Verified the journal returned to its empty state, CSV export became disabled, and the 80–180 mg/dL target became unset.
+- Force-stopped and cold-launched Sehti after deletion. The accepted disclaimer, Darija language, dark theme, and large text persisted; the app returned directly to the Darija RTL dashboard instead of onboarding.
+- Verified the external 156-byte CSV remained in Android Downloads after app-data deletion with SHA-256 `47649d9c03acd47b088fbb952e61c86c89f17565ec99c3dcfb02150a0055a745`.
 
 ## Environment audit
 
@@ -202,11 +204,13 @@ The current Compose 1.13 artifacts require compile SDK 37.1 or newer. Platform 3
 - Multi-point trend/edit test: passed. Editing 140 to 150 mg/dL updated the record and recalculated 24-hour statistics to minimum 100, average 125, and maximum 150 mg/dL.
 - Target save/remove test: passed for a fictional 80–180 mg/dL clinician-defined range; the range was restaged for the pending delete-all verification.
 - CSV device export test: passed. Android Downloads contains a 156-byte UTF-8 CSV with the expected header and two normalized fictional rows; no broad storage permission was used.
+- User-confirmed delete-all device test: passed. Two fictional Room rows and the fictional target were removed, the localized completion message appeared, and the journal/target/export UI returned to the correct empty state.
+- Post-deletion preservation test: passed across a cold 5.084s launch. Darija, dark theme, large text, and disclaimer acceptance persisted; the external CSV remained byte-for-byte unchanged at the recorded SHA-256.
 
 ### Not yet run
 
 - Release build/signing verification.
-- Remaining manual workflow cases: user-confirmed delete-all completion, verification that records and target are cleared, verification that Darija/dark/large preferences survive, and verification that the external CSV remains. Darija, edit-and-save, two-point 24-hour statistics, target save/remove, CSV privacy/document/content, restart persistence, emergency dialer, and airplane mode are verified.
+- Broader accessibility/performance validation remains. The complete fictional glucose workflow—including Darija, edit-and-save, two-point 24-hour statistics, target save/remove, real CSV content, user-confirmed delete-all, preference preservation, restart persistence, emergency dialer, and airplane mode—is verified on the compact API 37.1 AVD.
 - Accessibility, performance, and low-memory validation.
 - Dependency/license/security audits.
 
@@ -218,7 +222,6 @@ No unexecuted test is considered passing.
 2. **Codex emulator/ADB sandbox boundary:** the configured AVD boots when started from Android Studio, but direct shell launch cannot access Windows Hypervisor Platform, and Gradle's sandboxed Java child cannot execute `adb.exe`. Direct ADB install/instrument commands are verified as a working test path. Normal local Android Studio execution should not have this restriction.
 3. **Release signing credentials:** no release keystore/password has been provided. Do not create or commit signing secrets without a secure user-approved flow. This blocks only the final signed release.
 4. **Independent medical review:** content may be researched and source-verified, but it must not be described as clinically reviewed until a qualified healthcare professional completes that review.
-5. **Pending destructive-test confirmation:** the delete-all confirmation dialog is open on the emulator. Pressing its final action will permanently remove two fictional glucose rows and the fictional 80–180 mg/dL target from Sehti. This is intentionally waiting for explicit action-time user confirmation; the exported fictional CSV is outside the app and should remain.
 
 There are currently no known source-compilation, unit-test, lint, or debug-assembly blockers.
 
@@ -238,7 +241,7 @@ There are currently no known source-compilation, unit-test, lint, or debug-assem
 
 ### P1 — core health records and reminders
 
-- [ ] Blood glucose journal, validated unit conversions, charts, edit/delete, targets, and CSV export. (All requested source features are implemented; unit/lint/build gates, all four API 37.1 device tests, Darija RTL, add/edit-save/delete, two-point statistics, target save/remove, and real SAF CSV content checks pass. User-confirmed delete-all preservation and broader visual/accessibility checks remain.)
+- [ ] Blood glucose journal, validated unit conversions, charts, edit/delete, targets, and CSV export. (All requested source features are implemented; unit/lint/build gates, all four API 37.1 device tests, Darija RTL, add/edit-save/delete, two-point statistics, target save/remove, real SAF CSV content, and user-confirmed delete-all preservation pass. Broader visual/accessibility checks remain.)
 - [ ] Gout flare/uric-acid journal, history, calendar, charts, and export.
 - [ ] Medication, appointment, and laboratory reminders with local notifications and history.
 - [ ] Water intake tracker with user-defined goals and cautions.
@@ -270,11 +273,10 @@ There are currently no known source-compilation, unit-test, lint, or debug-assem
 
 ## Exact next steps
 
-1. After explicit user confirmation, press the staged `مسح نهائياً` action and verify that both fictional records plus the 80–180 mg/dL target are gone, while Darija, dark theme, large text, disclaimer acceptance, and `Download/sehti-glucose-2026-12-03.csv` remain. If confirmation is withheld, cancel the dialog and leave the data untouched.
-2. Perform broader visual and accessibility validation of the trend chart and target dialog at small/normal/large font scales and in Arabic/Darija RTL plus French LTR; capture only fictional health data.
-3. Begin the gout flare/uric-acid journal using the verified Room/MVVM pattern and add its DAO to the centralized delete-all operation.
-4. Add the first real Room migration only when the schema advances to version 2, then test data preservation from version 1.
-5. Continue source-verified diabetes/gout/nutrition content authoring only with per-claim citations and explicit review status.
+1. Perform broader visual and accessibility validation of the trend chart and target dialog at small/normal/large font scales and in Arabic/Darija RTL plus French LTR; capture only fictional health data. (Darija/dark/large already has a successful compact-device smoke pass.)
+2. Begin the gout flare/uric-acid journal using the verified Room/MVVM pattern and add its DAO to the centralized delete-all operation.
+3. Add the first real Room migration only when the schema advances to version 2, then test data preservation from version 1.
+4. Continue source-verified diabetes/gout/nutrition content authoring only with per-claim citations and explicit review status.
 
 ## Session continuation procedure
 

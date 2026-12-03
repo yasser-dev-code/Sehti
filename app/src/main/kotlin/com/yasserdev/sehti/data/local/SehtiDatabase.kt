@@ -16,8 +16,10 @@ import androidx.sqlite.db.SupportSQLiteDatabase
         WaterIntakeEntity::class,
         WaterGlassPresetEntity::class,
         WaterReminderEntity::class,
+        ChecklistTaskEntity::class,
+        ChecklistCompletionEntity::class,
     ],
-    version = 4,
+    version = 5,
     exportSchema = true,
 )
 abstract class SehtiDatabase : RoomDatabase() {
@@ -25,6 +27,7 @@ abstract class SehtiDatabase : RoomDatabase() {
     abstract fun goutDao(): GoutDao
     abstract fun reminderDao(): ReminderDao
     abstract fun waterDao(): WaterDao
+    abstract fun checklistDao(): ChecklistDao
 
     companion object {
         val MIGRATION_1_2 = object : Migration(1, 2) {
@@ -156,6 +159,40 @@ abstract class SehtiDatabase : RoomDatabase() {
                 db.execSQL(
                     "CREATE INDEX IF NOT EXISTS `index_water_reminders_isActive` " +
                         "ON `water_reminders` (`isActive`)",
+                )
+            }
+        }
+
+        val MIGRATION_4_5 = object : Migration(4, 5) {
+            override fun migrate(db: SupportSQLiteDatabase) {
+                db.execSQL(
+                    """
+                    CREATE TABLE IF NOT EXISTS `checklist_tasks` (
+                        `id` INTEGER PRIMARY KEY AUTOINCREMENT NOT NULL,
+                        `title` TEXT NOT NULL,
+                        `createdAt` INTEGER NOT NULL
+                    )
+                    """.trimIndent(),
+                )
+                db.execSQL(
+                    """
+                    CREATE TABLE IF NOT EXISTS `checklist_completions` (
+                        `id` INTEGER PRIMARY KEY AUTOINCREMENT NOT NULL,
+                        `taskId` INTEGER NOT NULL,
+                        `taskTitle` TEXT NOT NULL,
+                        `completedDateEpochDay` INTEGER NOT NULL,
+                        `completedAt` INTEGER NOT NULL
+                    )
+                    """.trimIndent(),
+                )
+                db.execSQL(
+                    "CREATE UNIQUE INDEX IF NOT EXISTS " +
+                        "`index_checklist_completions_taskId_completedDateEpochDay` " +
+                        "ON `checklist_completions` (`taskId`, `completedDateEpochDay`)",
+                )
+                db.execSQL(
+                    "CREATE INDEX IF NOT EXISTS `index_checklist_completions_completedDateEpochDay` " +
+                        "ON `checklist_completions` (`completedDateEpochDay`)",
                 )
             }
         }

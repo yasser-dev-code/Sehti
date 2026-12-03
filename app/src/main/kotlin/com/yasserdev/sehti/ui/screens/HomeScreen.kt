@@ -42,6 +42,7 @@ fun HomeScreen(
     onOpenGoutJournal: () -> Unit,
     onOpenReminders: () -> Unit,
     onOpenWater: () -> Unit,
+    onOpenChecklist: () -> Unit,
     onOpenEmergency: () -> Unit,
 ) {
     val strings = LocalAppStrings.current
@@ -75,6 +76,13 @@ fun HomeScreen(
             strings.waterSummary,
             Color(0xFF0B7285),
             onOpenWater,
+        ),
+        DashboardItem(
+            "✓",
+            strings.checklist,
+            strings.checklistSummary,
+            Color(0xFF5F3DC4),
+            onOpenChecklist,
         ),
         DashboardItem(
             "!",

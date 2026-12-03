@@ -64,6 +64,13 @@
       "status": "source_verified",
       "sourceIds": ["NIDDK-CKD-LIQUIDS", "NICE-HF-NG106-FLUIDS"],
       "languages": {"ar": "translation_review_pending", "ary": "translation_review_pending", "fr": "translation_review_pending"}
+    },
+    {
+      "id": "daily-checklist-safety-boundary",
+      "topic": "self-management",
+      "status": "source_verified",
+      "sourceIds": ["ADA-SOC-2026", "NIDDK-DIAB-FOOT", "NIDDK-CKD-LIQUIDS", "NICE-HF-NG106-FLUIDS"],
+      "languages": {"ar": "translation_review_pending", "ary": "translation_review_pending", "fr": "translation_review_pending"}
     }
   ],
   "foods": [],

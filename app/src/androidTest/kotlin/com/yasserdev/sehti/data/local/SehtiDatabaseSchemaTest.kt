@@ -201,10 +201,56 @@ class SehtiDatabaseSchemaTest {
         }
     }
 
+    @Test
+    fun migrationFromFourToFivePreservesWaterAndCreatesChecklistTables() {
+        migrationHelper.createDatabase(MIGRATION_FOUR_FIVE_DATABASE, 4).use { database ->
+            database.execSQL(
+                """
+                INSERT INTO water_intake_entries (id, amountMl, consumedAt, createdAt)
+                VALUES (5, 250, 12000, 11000)
+                """.trimIndent(),
+            )
+        }
+
+        migrationHelper.runMigrationsAndValidate(
+            MIGRATION_FOUR_FIVE_DATABASE,
+            5,
+            true,
+            SehtiDatabase.MIGRATION_4_5,
+        ).use { database ->
+            database.query("SELECT amountMl FROM water_intake_entries WHERE id = 5").use { cursor ->
+                check(cursor.moveToFirst())
+                check(cursor.getInt(0) == 250)
+            }
+            database.execSQL(
+                """
+                INSERT INTO checklist_tasks (id, title, createdAt)
+                VALUES (1, 'Fictional task', 13000)
+                """.trimIndent(),
+            )
+            database.execSQL(
+                """
+                INSERT INTO checklist_completions
+                    (id, taskId, taskTitle, completedDateEpochDay, completedAt)
+                VALUES (1, 1, 'Fictional task', 20000, 14000)
+                """.trimIndent(),
+            )
+            database.query("SELECT COUNT(*) FROM checklist_tasks").use { cursor ->
+                check(cursor.moveToFirst())
+                check(cursor.getInt(0) == 1)
+            }
+            database.query("SELECT COUNT(*) FROM checklist_completions").use { cursor ->
+                check(cursor.moveToFirst())
+                check(cursor.getInt(0) == 1)
+            }
+        }
+    }
+
     private companion object {
         const val TEST_DATABASE = "sehti-schema-test"
         const val MIGRATION_DATABASE = "sehti-migration-1-2-test"
         const val MIGRATION_TWO_THREE_DATABASE = "sehti-migration-2-3-test"
         const val MIGRATION_THREE_FOUR_DATABASE = "sehti-migration-3-4-test"
+        const val MIGRATION_FOUR_FIVE_DATABASE = "sehti-migration-4-5-test"
     }
 }

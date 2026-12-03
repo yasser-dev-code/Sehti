@@ -17,6 +17,9 @@ import com.yasserdev.sehti.domain.model.MedicationReminder
 import com.yasserdev.sehti.domain.model.WaterGlassPreset
 import com.yasserdev.sehti.domain.model.WaterIntakeEntry
 import com.yasserdev.sehti.domain.model.WaterReminder
+import com.yasserdev.sehti.domain.model.ChecklistCompletion
+import com.yasserdev.sehti.domain.model.ChecklistTask
+import java.time.LocalDate
 import kotlinx.coroutines.flow.SharingStarted
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.map
@@ -33,6 +36,7 @@ class SehtiViewModel(application: Application) : AndroidViewModel(application) {
     private val healthRepository = (application as SehtiApplication).healthRepository
     private val reminderRepository = (application as SehtiApplication).reminderRepository
     private val waterRepository = (application as SehtiApplication).waterRepository
+    private val checklistRepository = (application as SehtiApplication).checklistRepository
 
     val uiState: StateFlow<AppUiState> = repository.settings
         .map { AppUiState(isLoading = false, settings = it) }
@@ -100,6 +104,20 @@ class SehtiViewModel(application: Application) : AndroidViewModel(application) {
 
     val waterReminders: StateFlow<List<WaterReminder>> =
         waterRepository.reminders.stateIn(
+            scope = viewModelScope,
+            started = SharingStarted.WhileSubscribed(5_000),
+            initialValue = emptyList(),
+        )
+
+    val checklistTasks: StateFlow<List<ChecklistTask>> =
+        checklistRepository.tasks.stateIn(
+            scope = viewModelScope,
+            started = SharingStarted.WhileSubscribed(5_000),
+            initialValue = emptyList(),
+        )
+
+    val checklistCompletions: StateFlow<List<ChecklistCompletion>> =
+        checklistRepository.completions.stateIn(
             scope = viewModelScope,
             started = SharingStarted.WhileSubscribed(5_000),
             initialValue = emptyList(),
@@ -219,6 +237,26 @@ class SehtiViewModel(application: Application) : AndroidViewModel(application) {
 
     fun deleteWaterReminder(reminder: WaterReminder) = viewModelScope.launch {
         waterRepository.deleteReminder(reminder)
+    }
+
+    fun addChecklistTask(task: ChecklistTask) = viewModelScope.launch {
+        checklistRepository.addTask(task)
+    }
+
+    fun updateChecklistTask(task: ChecklistTask) = viewModelScope.launch {
+        checklistRepository.updateTask(task)
+    }
+
+    fun deleteChecklistTask(task: ChecklistTask) = viewModelScope.launch {
+        checklistRepository.deleteTask(task)
+    }
+
+    fun setChecklistTaskCompleted(
+        task: ChecklistTask,
+        date: LocalDate,
+        completed: Boolean,
+    ) = viewModelScope.launch {
+        checklistRepository.setCompleted(task, date, completed)
     }
 
     fun deleteAllHealthData(onComplete: () -> Unit = {}) = viewModelScope.launch {

@@ -25,6 +25,7 @@ import com.yasserdev.sehti.ui.screens.OnboardingScreen
 import com.yasserdev.sehti.ui.screens.SettingsScreen
 import com.yasserdev.sehti.ui.screens.RemindersScreen
 import com.yasserdev.sehti.ui.screens.WaterTrackerScreen
+import com.yasserdev.sehti.ui.screens.DailyChecklistScreen
 import com.yasserdev.sehti.ui.theme.SehtiTheme
 
 private const val HOME = "home"
@@ -34,6 +35,7 @@ private const val GOUT_JOURNAL = "gout_journal"
 private const val EMERGENCY = "emergency"
 private const val REMINDERS = "reminders"
 private const val WATER = "water"
+private const val CHECKLIST = "checklist"
 
 @Composable
 fun SehtiApp(viewModel: SehtiViewModel) {
@@ -77,6 +79,7 @@ fun SehtiApp(viewModel: SehtiViewModel) {
                             onOpenGoutJournal = { navController.navigate(GOUT_JOURNAL) },
                             onOpenReminders = { navController.navigate(REMINDERS) },
                             onOpenWater = { navController.navigate(WATER) },
+                            onOpenChecklist = { navController.navigate(CHECKLIST) },
                             onOpenEmergency = { navController.navigate(EMERGENCY) },
                         )
                     }
@@ -156,6 +159,19 @@ fun SehtiApp(viewModel: SehtiViewModel) {
                             onAddReminder = viewModel::addWaterReminder,
                             onUpdateReminder = viewModel::updateWaterReminder,
                             onDeleteReminder = viewModel::deleteWaterReminder,
+                            onBack = { navController.popBackStack() },
+                        )
+                    }
+                    composable(CHECKLIST) {
+                        DailyChecklistScreen(
+                            language = settings.language,
+                            tasks = viewModel.checklistTasks.collectAsStateWithLifecycle().value,
+                            completions = viewModel.checklistCompletions
+                                .collectAsStateWithLifecycle().value,
+                            onAddTask = viewModel::addChecklistTask,
+                            onUpdateTask = viewModel::updateChecklistTask,
+                            onDeleteTask = viewModel::deleteChecklistTask,
+                            onSetCompleted = viewModel::setChecklistTaskCompleted,
                             onBack = { navController.popBackStack() },
                         )
                     }

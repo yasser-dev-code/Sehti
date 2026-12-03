@@ -13,6 +13,9 @@ import com.yasserdev.sehti.data.local.WaterDao
 import com.yasserdev.sehti.data.local.WaterGlassPresetEntity
 import com.yasserdev.sehti.data.local.WaterIntakeEntity
 import com.yasserdev.sehti.data.local.WaterReminderEntity
+import com.yasserdev.sehti.data.local.ChecklistDao
+import com.yasserdev.sehti.data.local.ChecklistTaskEntity
+import com.yasserdev.sehti.data.local.ChecklistCompletionEntity
 import com.yasserdev.sehti.domain.model.BloodGlucoseEntry
 import com.yasserdev.sehti.domain.model.MeasurementContext
 import kotlinx.coroutines.flow.Flow
@@ -60,7 +63,8 @@ class HealthRepositoryTest {
         )
         val reminderDao = FakeClearOnlyReminderDao()
         val waterDao = FakeClearOnlyWaterDao()
-        val repository = HealthRepository(dao, goutDao, reminderDao, waterDao)
+        val checklistDao = FakeClearOnlyChecklistDao()
+        val repository = HealthRepository(dao, goutDao, reminderDao, waterDao, checklistDao)
 
         repository.deleteAllHealthData()
 
@@ -76,7 +80,24 @@ class HealthRepositoryTest {
         assertEquals(1, waterDao.deleteAllIntakeCalls)
         assertEquals(1, waterDao.deleteAllGlassCalls)
         assertEquals(1, waterDao.deleteAllReminderCalls)
+        assertEquals(1, checklistDao.deleteAllTaskCalls)
+        assertEquals(1, checklistDao.deleteAllCompletionCalls)
     }
+}
+
+private class FakeClearOnlyChecklistDao : ChecklistDao {
+    var deleteAllTaskCalls = 0
+    var deleteAllCompletionCalls = 0
+    override fun observeTasks(): Flow<List<ChecklistTaskEntity>> = flowOf(emptyList())
+    override fun observeCompletions(): Flow<List<ChecklistCompletionEntity>> = flowOf(emptyList())
+    override suspend fun insertTask(task: ChecklistTaskEntity): Long = error("unused")
+    override suspend fun updateTask(task: ChecklistTaskEntity) = error("unused")
+    override suspend fun deleteTask(task: ChecklistTaskEntity) = error("unused")
+    override suspend fun insertCompletion(completion: ChecklistCompletionEntity): Long = error("unused")
+    override suspend fun deleteCompletion(taskId: Long, epochDay: Long) = error("unused")
+    override suspend fun deleteCompletionsForTask(taskId: Long) = error("unused")
+    override suspend fun deleteAllTasks() { deleteAllTaskCalls += 1 }
+    override suspend fun deleteAllCompletions() { deleteAllCompletionCalls += 1 }
 }
 
 private class FakeClearOnlyWaterDao : WaterDao {

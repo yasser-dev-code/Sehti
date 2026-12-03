@@ -12,7 +12,7 @@ This file is the authoritative handoff record for continuing Sehti development i
 - **Application ID:** `com.yasserdev.sehti`
 - **Minimum Android version:** Android 8.0 / API 26
 - **Primary device target:** Samsung Galaxy A03s (SM-A037F/DS)
-- **Latest implementation commit:** `3ce5ec3` — `test: stabilize on-device instrumentation`
+- **Latest implementation commit:** `e173b97` — `feat: add offline gout and uric-acid journal`
 
 ## Completed features and tasks
 
@@ -120,6 +120,17 @@ This file is the authoritative handoff record for continuing Sehti development i
 - Verified the empty glucose journal, disabled export state, period controls, unset-target card, and target safety dialog remain readable and reachable at French/small and Darija/large extremes.
 - Found no blocking clipping or unreachable actions in this compact-device matrix. Full TalkBack/semantics review and physical Galaxy A03s performance testing remain separate P2 work.
 
+### Milestone 9 — offline gout and uric-acid journal plus Room v2 migration (2026-12-02)
+
+- Added separate normalized Room tables for gout flares and uric-acid readings, with reactive histories and full add/edit/delete DAO, repository, ViewModel, and Compose paths.
+- Made the gout dashboard card open a dedicated trilingual journal. The screen records affected joint, 0–10 pain severity, swelling, notes, and uric-acid laboratory results, and presents an explicit no-diagnosis/no-result-interpretation safety boundary.
+- Added mg/dL and µmol/L input/display for uric acid while storing one normalized mg/dL value. The conversion is derived from NIST's 168.1103 g/mol molecular weight, is unit-tested, and supplies no application-defined normal range or treatment target.
+- Advanced Room from schema version 1 to 2, exported schema 2 (`64ede546c6c1e02264bb43bb90c6a458`), and registered an explicit `MIGRATION_1_2` that creates both new tables without changing the glucose table.
+- Extended the centralized delete-all-health-data operation to erase both gout tables as well as glucose while preserving language, theme, font size, and disclaimer preferences.
+- Added JVM validation/conversion tests, repository deletion coverage for every current table, real-Room gout CRUD/order/delete-all coverage, v1→v2 migration validation with retained glucose data, trilingual string checks, and a compact Compose journal test.
+- Preserved and restored the emulator's existing private app data while replacing an incompatible temporary debug signature. A stable local-only debug key now lives outside the repository under the Codex workspace so future device APKs can update in place; no release signing material was created or committed.
+- Created implementation checkpoint commit `e173b97`.
+
 ## Environment audit
 
 | Component | Observed state | Notes |
@@ -154,6 +165,9 @@ The current Compose 1.13 artifacts require compile SDK 37.1 or newer. Platform 3
 - `compileSdk` is Android 37.1 because the pinned Compose 1.13 artifacts require it. `targetSdk` remains 37 because compile API access and runtime-behavior opt-in are separate decisions. Android Studio Rabbit 2 supports AGP through 9.5, and AGP 9.5 requires Gradle 9.6.
 - AGP 9 built-in Kotlin is used; applying the Compose compiler plugin at 2.4.21 aligns the Kotlin Gradle plugin version without the legacy `kotlin-android` plugin.
 - Health measurement values are normalized for storage. Blood glucose is stored as mg/dL and converted for display using glucose's molar factor (18.0182 mg/dL per mmol/L); conversions must remain covered by unit tests.
+- Gout flares and uric-acid laboratory results use separate Room tables because they have different fields, validation, timelines, and future analytics/export needs. A flare records joint, 0–10 pain severity, swelling, notes, and start time; a uric-acid row records normalized value, notes, and measurement time.
+- Uric acid is stored as mg/dL and may be entered or displayed as mg/dL or µmol/L. The conversion is derived from NIST's molecular weight of 168.1103 g/mol (`1 mg/dL = 10,000 / 168.1103 µmol/L`). This is a unit conversion only; the app does not define a normal range, interpret a result, or recommend a treatment target.
+- Room schema version 2 is the first real migration. `MIGRATION_1_2` only creates the two gout-related tables and is covered by an on-device test that validates the exported schema and proves an existing glucose row survives unchanged. Destructive fallback migrations remain prohibited for private health data.
 - Emergency actions open the system dialer through `ACTION_DIAL`; the app does not request direct-call permission.
 - Health-data CSV exports use the system document picker instead of broad storage permission, show a privacy warning before export, and neutralize spreadsheet-formula prefixes in user-entered notes.
 - The delete-all operation is scoped to private health records and deliberately preserves accessibility/language preferences. Every future health-record DAO must be added to this centralized repository operation before its feature is considered complete.
@@ -162,6 +176,7 @@ The current Compose 1.13 artifacts require compile SDK 37.1 or newer. Platform 3
 - The packaged APK may retain WorkManager's local scheduling permissions (`WAKE_LOCK`, `ACCESS_NETWORK_STATE`, `RECEIVE_BOOT_COMPLETED`, and `FOREGROUND_SERVICE`). `ACCESS_NETWORK_STATE` only observes connectivity; the APK deliberately omits `INTERNET`, so it cannot open network sockets through normal Android APIs.
 - Codex build verification uses a fresh `%TEMP%` project mirror, a persistent read-mostly dependency cache, `--no-build-cache`, and a mirror-local `ANDROID_USER_HOME`. The authoritative source remains `C:\Users\yasse\Desktop\Sehti`.
 - AndroidTest resolves dependencies consistently with the debug target. The debug and AndroidTest configurations therefore align `kotlinx.serialization` to 1.8.1, the version requested by Room 2.8.5's migration helper, instead of accepting Lifecycle's older 1.7.3 runtime.
+- Device APKs built in disposable mirrors must reuse the local-only debug keystore at `C:\Users\yasse\Documents\Codex\2026-12-01\create-and-regularly-update-a-progress\work\sehti-stable-debug\debug.keystore` by copying it into the mirror's `ANDROID_USER_HOME`. This avoids signature churn during emulator updates. The key is not part of the project, is not release material, and must never be committed.
 - In the Codex sandbox, Gradle's Java child cannot execute the SDK `adb.exe` even though direct ADB commands are permitted. Device validation therefore builds both APKs with Gradle, then installs them and invokes `AndroidJUnitRunner` directly through ADB. This is an environment workaround, not an application behavior change.
 
 ## Test and verification results
@@ -214,11 +229,17 @@ The current Compose 1.13 artifacts require compile SDK 37.1 or newer. Platform 3
 - User-confirmed delete-all device test: passed. Two fictional Room rows and the fictional target were removed, the localized completion message appeared, and the journal/target/export UI returned to the correct empty state.
 - Post-deletion preservation test: passed across a cold 5.084s launch. Darija, dark theme, large text, and disclaimer acceptance persisted; the external CSV remained byte-for-byte unchanged at the recorded SHA-256.
 - Compact responsive matrix: passed for French/light/small, Arabic/light/normal, and Darija/dark/large across Settings/dashboard plus representative glucose/target/trend screens.
+- Gout/uric-acid regression gate: `testDebugUnitTest lintDebug assembleDebug assembleDebugAndroidTest` passed in 2m 57s with 89 actionable tasks executed. This includes joint/pain validation, finite-positive uric-acid validation, NIST-derived mg/dL↔µmol/L round trips, trilingual safety copy, and repository deletion across all three health tables.
+- Room schema 2 JSON parse: passed; version 2 contains `blood_glucose_entries`, `gout_flare_entries`, and `uric_acid_entries` with identity hash `64ede546c6c1e02264bb43bb90c6a458`.
+- Real app-data migration launch: passed after backing up and restoring the emulator's existing version-1 private data. The updated app cold-launched successfully in 4.051s with the restored preferences/data and without a destructive migration.
+- Expanded API 37.1 device suite: passed. `AndroidJUnitRunner` reported `OK (7 tests)` in 22.702 seconds: glucose DAO, gout DAO, version-1 schema, v1→v2 preservation migration, glucose UI, gout UI, and privacy/deletion UI.
+- The first gout Compose device run exposed a compact-viewport test assumption: a lazy-list item below the fold was not materialized. The test now scrolls the lazy container to both journal sections; the complete suite passes without weakening visibility assertions.
+- Pre-signature-replacement emulator data backup: completed and restored from the local-only artifact `work/sehti-gout-device/pre-gout-app-data.tar`, SHA-256 `53D1180D8B7E710465CECC6C7CFEDFF40D9E3343400941D3A419E90D157AE719`. This artifact is outside Git and contains emulator-only app state.
 
 ### Not yet run
 
 - Release build/signing verification.
-- TalkBack/semantics and physical low-end performance validation remain. The complete fictional glucose workflow—including responsive font/localization extremes, Darija, edit-and-save, two-point 24-hour statistics, target save/remove, real CSV content, user-confirmed delete-all, preference preservation, restart persistence, emergency dialer, and airplane mode—is verified on the compact API 37.1 AVD.
+- TalkBack/semantics and physical low-end performance validation remain. The complete fictional glucose workflow—including responsive font/localization extremes, Darija, edit-and-save, two-point 24-hour statistics, target save/remove, real CSV content, user-confirmed delete-all, preference preservation, restart persistence, emergency dialer, and airplane mode—is verified on the compact API 37.1 AVD. Gout currently has automated CRUD/migration/UI coverage but not yet a complete manual fictional-data workflow.
 - Accessibility, performance, and low-memory validation.
 - Dependency/license/security audits.
 
@@ -242,7 +263,7 @@ There are currently no known source-compilation, unit-test, lint, or debug-assem
 - [x] Create the Gradle/Android project and confirm a debug build with unit tests and lint.
 - [x] Implement the initial design system, app shell, navigation, localization framework, Arabic default, RTL/LTR switching, theme modes, and font scaling.
 - [x] Implement onboarding and the medical disclaimer in Arabic, natural Moroccan Darija, and French.
-- [ ] Design Room entities/DAOs and DataStore preferences with migrations and backup exclusions. (Version-1 schema export and baseline schema test are complete; no real migration exists until the schema advances to version 2.)
+- [x] Design Room entities/DAOs and DataStore preferences with migrations and backup exclusions. (Room schema 2 and an explicit, device-tested 1→2 data-preserving migration are now committed; every future schema change still requires its own exported schema and migration test.)
 - [x] Add privacy controls and confirmed deletion for every current health-record table; preserve non-health accessibility/language preferences.
 - [x] Establish medical-source methodology, content inventory, review statuses, and per-claim references before broad content authoring.
 - [x] Implement the first emergency guidance screen after verifying Morocco-specific numbers through authoritative sources. (Independent clinical/translation review and user-configured contacts remain.)
@@ -250,7 +271,7 @@ There are currently no known source-compilation, unit-test, lint, or debug-assem
 ### P1 — core health records and reminders
 
 - [x] Blood glucose journal, validated unit conversions, charts, edit/delete, targets, and CSV export. (Source, unit/lint/build gates, all four API 37.1 tests, the full fictional-data workflow, SAF export content, delete-all preservation, and the compact three-language/font/theme matrix pass. TalkBack and physical-device performance remain cross-cutting P2 work.)
-- [ ] Gout flare/uric-acid journal, history, calendar, charts, and export.
+- [ ] Gout flare/uric-acid journal, history, calendar, charts, and export. (Trilingual offline CRUD/history, validated mg/dL and µmol/L input/display, Room v2 migration, centralized deletion, and automated device coverage are complete. Calendar, trends, CSV export, and a full manual fictional-data workflow remain.)
 - [ ] Medication, appointment, and laboratory reminders with local notifications and history.
 - [ ] Water intake tracker with user-defined goals and cautions.
 - [ ] Customizable daily health checklist with non-judgmental progress/history.
@@ -281,10 +302,11 @@ There are currently no known source-compilation, unit-test, lint, or debug-assem
 
 ## Exact next steps
 
-1. Begin the gout flare/uric-acid journal using the verified Room/MVVM pattern and add its DAO to the centralized delete-all operation.
-2. Advance Room to schema version 2 for the new gout/uric-acid entities, implement an explicit 1→2 migration that preserves glucose data, export the schema, and test migration/data preservation on device.
-3. Add gout history/calendar/trends/export plus tests, then run the complete JVM/lint/AndroidTest gate and the API 37.1 device suite.
-4. Continue source-verified diabetes/gout/nutrition content authoring only with per-claim citations and explicit review status.
+1. Add local gout analytics without diagnostic thresholds: flare counts and pain summaries for fixed retrospective periods, plus uric-acid min/average/max trends using the selected display unit.
+2. Add a compact calendar/history view that clearly distinguishes flare days from laboratory-result days and remains usable in Arabic/Darija RTL, French LTR, and large text.
+3. Add a combined gout CSV exporter with the existing Storage Access Framework privacy warning and spreadsheet-formula mitigation, covering both record types and normalized values.
+4. Add domain/export/Compose tests, rerun the full JVM/lint/AndroidTest gate and API 37.1 suite, then manually verify a fictional flare plus both uric-acid units, edit/delete, export contents, and centralized delete-all preference preservation.
+5. Continue source-verified diabetes/gout/nutrition content authoring only with per-claim citations and explicit review status.
 
 ## Session continuation procedure
 
@@ -312,3 +334,4 @@ Before ending a session:
 | 2026-12-01 | Confirmed local health-data deletion, exported Room schema, and DAO/schema test packaging | `6b1386e` | Completed; 74-task gate passed |
 | 2026-12-01 | Optional clinician-defined glucose targets, offline trend charts, and Compose test coverage | `1ca7052` | Completed; 74-task gate passed |
 | 2026-12-01 | API 37.1 AVD validation and stabilized on-device Room/Compose tests | `3ce5ec3` | Completed; all 4 device tests and 74-task regression gate passed |
+| 2026-12-02 | Offline gout/uric-acid CRUD journal, Room schema 2, and data-preserving 1→2 migration | `e173b97` | Completed; 89-task regression gate and all 7 API 37.1 device tests passed |

@@ -5,11 +5,16 @@ import com.yasserdev.sehti.data.local.BloodGlucoseEntity
 import com.yasserdev.sehti.data.local.GoutDao
 import com.yasserdev.sehti.data.local.GoutFlareEntity
 import com.yasserdev.sehti.data.local.UricAcidEntity
+import com.yasserdev.sehti.data.local.CareEventReminderEntity
+import com.yasserdev.sehti.data.local.MedicationIntakeEntity
+import com.yasserdev.sehti.data.local.MedicationReminderEntity
+import com.yasserdev.sehti.data.local.ReminderDao
 import com.yasserdev.sehti.domain.model.BloodGlucoseEntry
 import com.yasserdev.sehti.domain.model.MeasurementContext
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.first
+import kotlinx.coroutines.flow.flowOf
 import kotlinx.coroutines.test.runTest
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertTrue
@@ -49,7 +54,8 @@ class HealthRepositoryTest {
                 ),
             ),
         )
-        val repository = HealthRepository(dao, goutDao)
+        val reminderDao = FakeClearOnlyReminderDao()
+        val repository = HealthRepository(dao, goutDao, reminderDao)
 
         repository.deleteAllHealthData()
 
@@ -59,7 +65,32 @@ class HealthRepositoryTest {
         assertEquals(1, dao.deleteAllCalls)
         assertEquals(1, goutDao.deleteAllFlaresCalls)
         assertEquals(1, goutDao.deleteAllUricAcidCalls)
+        assertEquals(1, reminderDao.deleteAllMedicationCalls)
+        assertEquals(1, reminderDao.deleteAllHistoryCalls)
+        assertEquals(1, reminderDao.deleteAllCareCalls)
     }
+}
+
+private class FakeClearOnlyReminderDao : ReminderDao {
+    var deleteAllMedicationCalls = 0
+    var deleteAllHistoryCalls = 0
+    var deleteAllCareCalls = 0
+
+    override fun observeMedicationReminders(): Flow<List<MedicationReminderEntity>> = flowOf(emptyList())
+    override fun observeMedicationHistory(): Flow<List<MedicationIntakeEntity>> = flowOf(emptyList())
+    override fun observeCareEvents(): Flow<List<CareEventReminderEntity>> = flowOf(emptyList())
+    override suspend fun medicationReminderById(id: Long): MedicationReminderEntity? = null
+    override suspend fun careEventById(id: Long): CareEventReminderEntity? = null
+    override suspend fun insertMedicationReminder(entry: MedicationReminderEntity): Long = error("unused")
+    override suspend fun updateMedicationReminder(entry: MedicationReminderEntity) = error("unused")
+    override suspend fun deleteMedicationReminder(entry: MedicationReminderEntity) = error("unused")
+    override suspend fun insertMedicationIntake(entry: MedicationIntakeEntity): Long = error("unused")
+    override suspend fun insertCareEvent(entry: CareEventReminderEntity): Long = error("unused")
+    override suspend fun updateCareEvent(entry: CareEventReminderEntity) = error("unused")
+    override suspend fun deleteCareEvent(entry: CareEventReminderEntity) = error("unused")
+    override suspend fun deleteAllMedicationReminders() { deleteAllMedicationCalls += 1 }
+    override suspend fun deleteAllMedicationHistory() { deleteAllHistoryCalls += 1 }
+    override suspend fun deleteAllCareEvents() { deleteAllCareCalls += 1 }
 }
 
 private class FakeGoutDao(

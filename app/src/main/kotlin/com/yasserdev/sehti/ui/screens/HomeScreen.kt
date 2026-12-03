@@ -40,6 +40,7 @@ fun HomeScreen(
     onOpenSettings: () -> Unit,
     onOpenGlucoseJournal: () -> Unit,
     onOpenGoutJournal: () -> Unit,
+    onOpenReminders: () -> Unit,
     onOpenEmergency: () -> Unit,
 ) {
     val strings = LocalAppStrings.current
@@ -60,7 +61,13 @@ fun HomeScreen(
             Color(0xFFC56A15),
             onOpenGlucoseJournal,
         ),
-        DashboardItem("د", strings.medications, strings.medicationsSummary, Color(0xFF4263EB)),
+        DashboardItem(
+            "د",
+            strings.medications,
+            strings.medicationsSummary,
+            Color(0xFF4263EB),
+            onOpenReminders,
+        ),
         DashboardItem(
             "!",
             strings.emergency,

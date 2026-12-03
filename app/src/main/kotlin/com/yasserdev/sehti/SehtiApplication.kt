@@ -5,6 +5,8 @@ import androidx.room.Room
 import com.yasserdev.sehti.data.local.SehtiDatabase
 import com.yasserdev.sehti.data.repository.HealthRepository
 import com.yasserdev.sehti.data.preferences.PreferencesRepository
+import com.yasserdev.sehti.data.repository.ReminderRepository
+import com.yasserdev.sehti.reminders.WorkManagerReminderScheduler
 
 class SehtiApplication : Application() {
     val preferencesRepository by lazy { PreferencesRepository(applicationContext) }
@@ -14,13 +16,21 @@ class SehtiApplication : Application() {
             SehtiDatabase::class.java,
             "sehti.db",
         )
-            .addMigrations(SehtiDatabase.MIGRATION_1_2)
+            .addMigrations(SehtiDatabase.MIGRATION_1_2, SehtiDatabase.MIGRATION_2_3)
             .build()
+    }
+    private val reminderScheduler by lazy { WorkManagerReminderScheduler(applicationContext) }
+    val reminderRepository by lazy {
+        ReminderRepository(
+            dao = database.reminderDao(),
+            scheduler = reminderScheduler,
+        )
     }
     val healthRepository by lazy {
         HealthRepository(
             bloodGlucoseDao = database.bloodGlucoseDao(),
             goutDao = database.goutDao(),
+            reminderDao = database.reminderDao(),
         )
     }
 }

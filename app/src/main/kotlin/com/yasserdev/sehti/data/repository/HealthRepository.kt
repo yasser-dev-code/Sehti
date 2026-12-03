@@ -3,6 +3,7 @@ package com.yasserdev.sehti.data.repository
 import com.yasserdev.sehti.data.local.BloodGlucoseDao
 import com.yasserdev.sehti.data.local.BloodGlucoseEntity
 import com.yasserdev.sehti.data.local.GoutDao
+import com.yasserdev.sehti.data.local.ReminderDao
 import com.yasserdev.sehti.data.local.GoutFlareEntity
 import com.yasserdev.sehti.data.local.UricAcidEntity
 import com.yasserdev.sehti.domain.model.BloodGlucoseEntry
@@ -15,6 +16,7 @@ import kotlinx.coroutines.flow.map
 class HealthRepository(
     private val bloodGlucoseDao: BloodGlucoseDao,
     private val goutDao: GoutDao,
+    private val reminderDao: ReminderDao? = null,
 ) {
     val bloodGlucoseEntries: Flow<List<BloodGlucoseEntry>> = bloodGlucoseDao.observeAll()
         .map { entries -> entries.map(BloodGlucoseEntity::toDomain) }
@@ -67,6 +69,7 @@ class HealthRepository(
     suspend fun deleteAllHealthData() {
         bloodGlucoseDao.deleteAll()
         goutDao.deleteAll()
+        reminderDao?.deleteAll()
     }
 }
 

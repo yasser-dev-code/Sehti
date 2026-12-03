@@ -87,8 +87,72 @@ class SehtiDatabaseSchemaTest {
         }
     }
 
+    @Test
+    fun migrationFromTwoToThreePreservesJournalsAndCreatesReminderTables() {
+        migrationHelper.createDatabase(MIGRATION_TWO_THREE_DATABASE, 2).use { database ->
+            database.execSQL(
+                """
+                INSERT INTO gout_flare_entries
+                    (id, startedAt, affectedJoint, painSeverity, hasSwelling, notes)
+                VALUES
+                    (9, 7000, 'Knee', 6, 0, 'preserve flare')
+                """.trimIndent(),
+            )
+        }
+
+        migrationHelper.runMigrationsAndValidate(
+            MIGRATION_TWO_THREE_DATABASE,
+            3,
+            true,
+            SehtiDatabase.MIGRATION_2_3,
+        ).use { database ->
+            database.query("SELECT notes FROM gout_flare_entries WHERE id = 9").use { cursor ->
+                check(cursor.moveToFirst())
+                check(cursor.getString(0) == "preserve flare")
+            }
+            database.execSQL(
+                """
+                INSERT INTO medication_reminders
+                    (id, medicationName, prescribedDose, minuteOfDay, daysOfWeekMask,
+                     isActive, createdAt)
+                VALUES
+                    (1, 'Medicine', 'Prescribed dose', 480, 127, 1, 8000)
+                """.trimIndent(),
+            )
+            database.execSQL(
+                """
+                INSERT INTO medication_intake_history
+                    (id, reminderId, medicationName, prescribedDose, scheduledAt, takenAt)
+                VALUES
+                    (1, 1, 'Medicine', 'Prescribed dose', 9000, 9100)
+                """.trimIndent(),
+            )
+            database.execSQL(
+                """
+                INSERT INTO care_event_reminders
+                    (id, eventType, title, scheduledAt, notes, isActive, createdAt)
+                VALUES
+                    (1, 'LAB_TEST', 'Blood test', 10000, '', 1, 8000)
+                """.trimIndent(),
+            )
+            database.query("SELECT COUNT(*) FROM medication_reminders").use { cursor ->
+                check(cursor.moveToFirst())
+                check(cursor.getInt(0) == 1)
+            }
+            database.query("SELECT COUNT(*) FROM medication_intake_history").use { cursor ->
+                check(cursor.moveToFirst())
+                check(cursor.getInt(0) == 1)
+            }
+            database.query("SELECT COUNT(*) FROM care_event_reminders").use { cursor ->
+                check(cursor.moveToFirst())
+                check(cursor.getInt(0) == 1)
+            }
+        }
+    }
+
     private companion object {
         const val TEST_DATABASE = "sehti-schema-test"
         const val MIGRATION_DATABASE = "sehti-migration-1-2-test"
+        const val MIGRATION_TWO_THREE_DATABASE = "sehti-migration-2-3-test"
     }
 }

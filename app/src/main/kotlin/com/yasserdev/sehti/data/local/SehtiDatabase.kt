@@ -10,13 +10,17 @@ import androidx.sqlite.db.SupportSQLiteDatabase
         BloodGlucoseEntity::class,
         GoutFlareEntity::class,
         UricAcidEntity::class,
+        MedicationReminderEntity::class,
+        MedicationIntakeEntity::class,
+        CareEventReminderEntity::class,
     ],
-    version = 2,
+    version = 3,
     exportSchema = true,
 )
 abstract class SehtiDatabase : RoomDatabase() {
     abstract fun bloodGlucoseDao(): BloodGlucoseDao
     abstract fun goutDao(): GoutDao
+    abstract fun reminderDao(): ReminderDao
 
     companion object {
         val MIGRATION_1_2 = object : Migration(1, 2) {
@@ -42,6 +46,69 @@ abstract class SehtiDatabase : RoomDatabase() {
                         `notes` TEXT NOT NULL
                     )
                     """.trimIndent(),
+                )
+            }
+        }
+
+        val MIGRATION_2_3 = object : Migration(2, 3) {
+            override fun migrate(db: SupportSQLiteDatabase) {
+                db.execSQL(
+                    """
+                    CREATE TABLE IF NOT EXISTS `medication_reminders` (
+                        `id` INTEGER PRIMARY KEY AUTOINCREMENT NOT NULL,
+                        `medicationName` TEXT NOT NULL,
+                        `prescribedDose` TEXT NOT NULL,
+                        `minuteOfDay` INTEGER NOT NULL,
+                        `daysOfWeekMask` INTEGER NOT NULL,
+                        `isActive` INTEGER NOT NULL,
+                        `createdAt` INTEGER NOT NULL
+                    )
+                    """.trimIndent(),
+                )
+                db.execSQL(
+                    "CREATE INDEX IF NOT EXISTS `index_medication_reminders_isActive` " +
+                        "ON `medication_reminders` (`isActive`)",
+                )
+                db.execSQL(
+                    """
+                    CREATE TABLE IF NOT EXISTS `medication_intake_history` (
+                        `id` INTEGER PRIMARY KEY AUTOINCREMENT NOT NULL,
+                        `reminderId` INTEGER NOT NULL,
+                        `medicationName` TEXT NOT NULL,
+                        `prescribedDose` TEXT NOT NULL,
+                        `scheduledAt` INTEGER NOT NULL,
+                        `takenAt` INTEGER NOT NULL
+                    )
+                    """.trimIndent(),
+                )
+                db.execSQL(
+                    "CREATE INDEX IF NOT EXISTS `index_medication_intake_history_reminderId` " +
+                        "ON `medication_intake_history` (`reminderId`)",
+                )
+                db.execSQL(
+                    "CREATE INDEX IF NOT EXISTS `index_medication_intake_history_takenAt` " +
+                        "ON `medication_intake_history` (`takenAt`)",
+                )
+                db.execSQL(
+                    """
+                    CREATE TABLE IF NOT EXISTS `care_event_reminders` (
+                        `id` INTEGER PRIMARY KEY AUTOINCREMENT NOT NULL,
+                        `eventType` TEXT NOT NULL,
+                        `title` TEXT NOT NULL,
+                        `scheduledAt` INTEGER NOT NULL,
+                        `notes` TEXT NOT NULL,
+                        `isActive` INTEGER NOT NULL,
+                        `createdAt` INTEGER NOT NULL
+                    )
+                    """.trimIndent(),
+                )
+                db.execSQL(
+                    "CREATE INDEX IF NOT EXISTS `index_care_event_reminders_scheduledAt` " +
+                        "ON `care_event_reminders` (`scheduledAt`)",
+                )
+                db.execSQL(
+                    "CREATE INDEX IF NOT EXISTS `index_care_event_reminders_isActive` " +
+                        "ON `care_event_reminders` (`isActive`)",
                 )
             }
         }

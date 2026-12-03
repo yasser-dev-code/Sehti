@@ -23,6 +23,7 @@ import com.yasserdev.sehti.ui.screens.GoutJournalScreen
 import com.yasserdev.sehti.ui.screens.EmergencyScreen
 import com.yasserdev.sehti.ui.screens.OnboardingScreen
 import com.yasserdev.sehti.ui.screens.SettingsScreen
+import com.yasserdev.sehti.ui.screens.RemindersScreen
 import com.yasserdev.sehti.ui.theme.SehtiTheme
 
 private const val HOME = "home"
@@ -30,6 +31,7 @@ private const val SETTINGS = "settings"
 private const val GLUCOSE_JOURNAL = "glucose_journal"
 private const val GOUT_JOURNAL = "gout_journal"
 private const val EMERGENCY = "emergency"
+private const val REMINDERS = "reminders"
 
 @Composable
 fun SehtiApp(viewModel: SehtiViewModel) {
@@ -71,6 +73,7 @@ fun SehtiApp(viewModel: SehtiViewModel) {
                             onOpenSettings = { navController.navigate(SETTINGS) },
                             onOpenGlucoseJournal = { navController.navigate(GLUCOSE_JOURNAL) },
                             onOpenGoutJournal = { navController.navigate(GOUT_JOURNAL) },
+                            onOpenReminders = { navController.navigate(REMINDERS) },
                             onOpenEmergency = { navController.navigate(EMERGENCY) },
                         )
                     }
@@ -113,6 +116,24 @@ fun SehtiApp(viewModel: SehtiViewModel) {
                     }
                     composable(EMERGENCY) {
                         EmergencyScreen(onBack = { navController.popBackStack() })
+                    }
+                    composable(REMINDERS) {
+                        RemindersScreen(
+                            language = settings.language,
+                            medicationReminders = viewModel.medicationReminders
+                                .collectAsStateWithLifecycle().value,
+                            medicationHistory = viewModel.medicationHistory
+                                .collectAsStateWithLifecycle().value,
+                            careEvents = viewModel.careEvents.collectAsStateWithLifecycle().value,
+                            onAddMedication = viewModel::addMedicationReminder,
+                            onUpdateMedication = viewModel::updateMedicationReminder,
+                            onDeleteMedication = viewModel::deleteMedicationReminder,
+                            onMarkMedicationTaken = viewModel::markMedicationTaken,
+                            onAddCareEvent = viewModel::addCareEvent,
+                            onUpdateCareEvent = viewModel::updateCareEvent,
+                            onDeleteCareEvent = viewModel::deleteCareEvent,
+                            onBack = { navController.popBackStack() },
+                        )
                     }
                 }
             }

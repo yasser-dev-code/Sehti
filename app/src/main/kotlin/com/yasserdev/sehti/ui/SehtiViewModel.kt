@@ -11,6 +11,9 @@ import com.yasserdev.sehti.domain.model.GoutFlareEntry
 import com.yasserdev.sehti.domain.model.ThemeMode
 import com.yasserdev.sehti.domain.model.UricAcidEntry
 import com.yasserdev.sehti.domain.model.UserSettings
+import com.yasserdev.sehti.domain.model.CareEventReminder
+import com.yasserdev.sehti.domain.model.MedicationIntake
+import com.yasserdev.sehti.domain.model.MedicationReminder
 import kotlinx.coroutines.flow.SharingStarted
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.map
@@ -25,6 +28,7 @@ data class AppUiState(
 class SehtiViewModel(application: Application) : AndroidViewModel(application) {
     private val repository = (application as SehtiApplication).preferencesRepository
     private val healthRepository = (application as SehtiApplication).healthRepository
+    private val reminderRepository = (application as SehtiApplication).reminderRepository
 
     val uiState: StateFlow<AppUiState> = repository.settings
         .map { AppUiState(isLoading = false, settings = it) }
@@ -50,6 +54,27 @@ class SehtiViewModel(application: Application) : AndroidViewModel(application) {
 
     val uricAcidReadings: StateFlow<List<UricAcidEntry>> =
         healthRepository.uricAcidReadings.stateIn(
+            scope = viewModelScope,
+            started = SharingStarted.WhileSubscribed(5_000),
+            initialValue = emptyList(),
+        )
+
+    val medicationReminders: StateFlow<List<MedicationReminder>> =
+        reminderRepository.medicationReminders.stateIn(
+            scope = viewModelScope,
+            started = SharingStarted.WhileSubscribed(5_000),
+            initialValue = emptyList(),
+        )
+
+    val medicationHistory: StateFlow<List<MedicationIntake>> =
+        reminderRepository.medicationHistory.stateIn(
+            scope = viewModelScope,
+            started = SharingStarted.WhileSubscribed(5_000),
+            initialValue = emptyList(),
+        )
+
+    val careEvents: StateFlow<List<CareEventReminder>> =
+        reminderRepository.careEvents.stateIn(
             scope = viewModelScope,
             started = SharingStarted.WhileSubscribed(5_000),
             initialValue = emptyList(),
@@ -107,8 +132,37 @@ class SehtiViewModel(application: Application) : AndroidViewModel(application) {
         healthRepository.deleteUricAcidEntry(entry)
     }
 
+    fun addMedicationReminder(reminder: MedicationReminder) = viewModelScope.launch {
+        reminderRepository.addMedicationReminder(reminder)
+    }
+
+    fun updateMedicationReminder(reminder: MedicationReminder) = viewModelScope.launch {
+        reminderRepository.updateMedicationReminder(reminder)
+    }
+
+    fun deleteMedicationReminder(reminder: MedicationReminder) = viewModelScope.launch {
+        reminderRepository.deleteMedicationReminder(reminder)
+    }
+
+    fun markMedicationTaken(reminderId: Long) = viewModelScope.launch {
+        reminderRepository.markMedicationTaken(reminderId)
+    }
+
+    fun addCareEvent(event: CareEventReminder) = viewModelScope.launch {
+        reminderRepository.addCareEvent(event)
+    }
+
+    fun updateCareEvent(event: CareEventReminder) = viewModelScope.launch {
+        reminderRepository.updateCareEvent(event)
+    }
+
+    fun deleteCareEvent(event: CareEventReminder) = viewModelScope.launch {
+        reminderRepository.deleteCareEvent(event)
+    }
+
     fun deleteAllHealthData(onComplete: () -> Unit = {}) = viewModelScope.launch {
         healthRepository.deleteAllHealthData()
+        reminderRepository.cancelAllScheduledReminders()
         repository.clearHealthPreferences()
         onComplete()
     }

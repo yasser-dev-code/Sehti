@@ -4,10 +4,10 @@ This file is the authoritative handoff record for continuing Sehti development i
 
 ## Current snapshot
 
-- **Last updated:** 2026-12-02 (Africa/Casablanca)
+- **Last updated:** 2026-12-03 (Africa/Casablanca)
 - **Project path:** `C:\Users\yasse\Desktop\Sehti`
-- **Current phase:** Phase 2 — verified core foundation and journal expansion
-- **Overall status:** In progress
+- **Current phase:** Phase 2 — verified core foundation and journal expansion; manual gout milestone complete
+- **Overall status:** Paused at the user's request; repository is saved and safe to resume from this file
 - **Application version target:** 1.0.0 (`versionCode` 1)
 - **Application ID:** `com.yasserdev.sehti`
 - **Minimum Android version:** Android 8.0 / API 26
@@ -141,6 +141,18 @@ This file is the authoritative handoff record for continuing Sehti development i
 - Expanded the gout Compose test to cover trend/calendar reachability on the compact lazy list, disabled export with no data, and the mandatory export warning when records exist.
 - Created implementation checkpoint commit `f6f4e79`.
 
+### Milestone 11 — manual gout workflow, real SAF export, and delete-all validation (2026-12-03)
+
+- Cold-launched the compact API 37.1 emulator into the persisted Arabic app state in 3.165 seconds without repeating onboarding.
+- Created a fictional swollen big-toe flare at pain 8/10, edited it to 6/10, and created a fictional uric-acid result of 357 µmol/L. Verified history, the one-flare/6-average summaries, chart/calendar markers, and the equivalent rounded 6 mg/dL display after unit switching.
+- Checked the populated workflow in Arabic RTL, natural Moroccan Darija RTL, and French LTR. Safety copy remained localized and the fictional records persisted across language changes.
+- Completed the real Android Storage Access Framework export to Android Downloads as `sehti-gout-2026-12-03.csv`. The file is 211 bytes, starts with a UTF-8 BOM, contains the expected combined header plus one `GOUT_FLARE` and one `URIC_ACID` row, stores UTC timestamps, and normalizes the laboratory result to `6.00153771` mg/dL. SHA-256: `FD2195087D130E285E052B721B0CB59F403C8E8779085A4EEECBE609AC2B453A`.
+- Switched to French, dark theme, and large text before deletion, opened the centralized irreversible dialog, obtained explicit action-time user confirmation, and executed delete-all.
+- Verified the gout export became disabled, summaries reset to zero/empty, the 28-day calendar had no markers, and both flare and uric-acid histories were empty. The earlier glucose milestone already verified glucose-row and clinician-target removal through the same centralized path; automated repository/device coverage verifies every current Room table.
+- Force-stopped and cold-restarted Sehti after deletion in 4.255 seconds. Disclaimer acceptance plus French/dark/large preferences persisted and onboarding did not reappear.
+- Verified both external exports remained outside app deletion: the earlier 156-byte glucose CSV and the 211-byte gout CSV. The gout CSV remained byte-for-byte identical at the recorded SHA-256.
+- No application source changed during this milestone.
+
 ## Environment audit
 
 | Component | Observed state | Notes |
@@ -252,11 +264,15 @@ The current Compose 1.13 artifacts require compile SDK 37.1 or newer. Platform 3
 - Updated debug app and AndroidTest APK build: `assembleDebug assembleDebugAndroidTest` passed in 2m 24s with 69 tasks.
 - Expanded API 37.1 device suite after analytics/export: passed. `AndroidJUnitRunner` reported `OK (8 tests)` in 41.456 seconds, including the new recorded-data export-warning test.
 - The first expanded compact-screen run correctly found that the older empty-flare assertion no longer scrolled past the new trend/calendar cards. The test now scrolls the lazy container to every asserted section; all eight tests pass.
+- Manual fictional gout workflow: passed for flare add/edit, swelling and joint fields, 357 µmol/L laboratory input, 6 mg/dL unit display, descriptive summaries, chart/calendar/history, and Arabic/Darija/French layouts.
+- Real gout SAF export: passed. `sehti-gout-2026-12-03.csv` is 211 bytes with UTF-8 BOM, correct combined rows/UTC timestamps/normalized mg/dL value, and SHA-256 `FD2195087D130E285E052B721B0CB59F403C8E8779085A4EEECBE609AC2B453A`.
+- User-confirmed centralized delete-all follow-up: passed for the populated gout tables. Empty summaries/calendar/histories and disabled export were verified after a 4.255-second cold restart; French/dark/large/disclaimer preferences and both external CSVs were preserved.
+- A fresh 2026-12-03 regression rerun was attempted without source changes. The Codex sandbox made persistent checkout directories read-only to Gradle's Java child; a disposable mirror reached Kotlin compilation and debug signing, then failed because the default `.android` directory was also Java-read-only. A final attempt to redirect `ANDROID_USER_HOME` was stopped after the interactive PowerShell host itself hit a console-buffer access error. This is recorded as an environment-only incomplete rerun, not a passing test and not an application regression; the latest complete automated gates above remain the authoritative results for commit `f6f4e79`.
 
 ### Not yet run
 
 - Release build/signing verification.
-- TalkBack/semantics and physical low-end performance validation remain. The complete fictional glucose workflow—including responsive font/localization extremes, Darija, edit-and-save, two-point 24-hour statistics, target save/remove, real CSV content, user-confirmed delete-all, preference preservation, restart persistence, emergency dialer, and airplane mode—is verified on the compact API 37.1 AVD. Gout now has automated CRUD, migration, unit-conversion, analytics, calendar, export, and UI coverage but not yet a complete manual fictional-data/real-SAF-export workflow.
+- TalkBack/semantics and physical low-end performance validation remain. The complete fictional glucose workflow—including responsive font/localization extremes, Darija, edit-and-save, two-point 24-hour statistics, target save/remove, real CSV content, user-confirmed delete-all, preference preservation, restart persistence, emergency dialer, and airplane mode—is verified on the compact API 37.1 AVD. The complete fictional gout workflow, real SAF export inspection, and confirmed delete-all follow-up are also verified on that AVD.
 - Accessibility, performance, and low-memory validation.
 - Dependency/license/security audits.
 
@@ -268,6 +284,7 @@ No unexecuted test is considered passing.
 2. **Codex emulator/ADB sandbox boundary:** the configured AVD boots when started from Android Studio, but direct shell launch cannot access Windows Hypervisor Platform, and Gradle's sandboxed Java child cannot execute `adb.exe`. Direct ADB install/instrument commands are verified as a working test path. Normal local Android Studio execution should not have this restriction.
 3. **Release signing credentials:** no release keystore/password has been provided. Do not create or commit signing secrets without a secure user-approved flow. This blocks only the final signed release.
 4. **Independent medical review:** content may be researched and source-verified, but it must not be described as clinically reviewed until a qualified healthcare professional completes that review.
+5. **Codex Java-write sandbox for fresh Gradle reruns:** Gradle's Java child currently sees persistent checkouts and the default `.android` directory as non-writable even when shell access is granted. Disposable `%TEMP%` mirrors work through compilation; the next session should copy the stable local debug keystore into a transient `ANDROID_USER_HOME` in one non-interactive command before running the gate. This does not affect normal Android Studio builds and no source failure was observed.
 
 There are currently no known source-compilation, unit-test, lint, or debug-assembly blockers.
 
@@ -288,7 +305,7 @@ There are currently no known source-compilation, unit-test, lint, or debug-assem
 ### P1 — core health records and reminders
 
 - [x] Blood glucose journal, validated unit conversions, charts, edit/delete, targets, and CSV export. (Source, unit/lint/build gates, all four API 37.1 tests, the full fictional-data workflow, SAF export content, delete-all preservation, and the compact three-language/font/theme matrix pass. TalkBack and physical-device performance remain cross-cutting P2 work.)
-- [ ] Gout flare/uric-acid journal, history, calendar, charts, and export. (All source features and automated coverage are complete: trilingual CRUD/history, units, Room v2 migration, centralized deletion, descriptive trends/chart, rolling calendar, and privacy-safe combined CSV. A full manual fictional-data workflow with real SAF file inspection remains before marking this complete.)
+- [x] Gout flare/uric-acid journal, history, calendar, charts, and export. (Trilingual CRUD/history, units, Room v2 migration, centralized deletion, descriptive trends/chart, rolling calendar, privacy-safe combined CSV, full fictional-data workflow, real SAF inspection, and post-wipe preservation checks pass on the compact API 37.1 AVD. TalkBack and physical-device performance remain cross-cutting P2 work.)
 - [ ] Medication, appointment, and laboratory reminders with local notifications and history.
 - [ ] Water intake tracker with user-defined goals and cautions.
 - [ ] Customizable daily health checklist with non-judgmental progress/history.
@@ -319,11 +336,11 @@ There are currently no known source-compilation, unit-test, lint, or debug-assem
 
 ## Exact next steps
 
-1. On the compact API 37.1 emulator, manually create fictional flare and uric-acid records (including a µmol/L input), verify unit toggling, edit/delete, period summaries, chart, calendar markers/counts, and all three localized layouts.
-2. Use the real Storage Access Framework flow to export the fictional gout data, inspect the saved CSV bytes/rows/UTC timestamps/normalized mg/dL values, and record its filename, size, and SHA-256.
-3. Verify centralized delete-all removes glucose, flare, uric-acid, and clinician-target health data while preserving language/theme/font/disclaimer preferences and leaving the external CSV untouched. Obtain explicit action-time confirmation before the final destructive press.
-4. After the manual workflow passes, mark the gout journal complete and begin the medication/appointment/laboratory reminder vertical slice using local notifications and history.
-5. Continue source-verified diabetes/gout/nutrition content authoring only with per-claim citations and explicit review status.
+1. Do not resume development until the user explicitly asks to continue. At that point, read this file and inspect Git status/log before changing anything.
+2. Begin the medication/appointment/laboratory reminder vertical slice using local-only scheduling and notification history. Store only user-entered prescribed dose/instructions; Sehti must never recommend or infer a dose.
+3. Add the required explicit Room migration/exported schema and extend centralized delete-all for reminder history before considering the reminder milestone complete.
+4. Run focused JVM tests, build both debug APKs in one disposable `%TEMP%` mirror with `ANDROID_HOME`, a transient `GRADLE_USER_HOME`, and a transient `ANDROID_USER_HOME` containing a copy of the existing local-only stable debug keystore; then install/run instrumentation directly through ADB if Gradle cannot invoke it.
+5. After reminders are verified and committed, continue with the water tracker and daily checklist. Continue medical/nutrition content only with per-claim citations and explicit review status.
 
 ## Session continuation procedure
 
@@ -353,3 +370,4 @@ Before ending a session:
 | 2026-12-01 | API 37.1 AVD validation and stabilized on-device Room/Compose tests | `3ce5ec3` | Completed; all 4 device tests and 74-task regression gate passed |
 | 2026-12-02 | Offline gout/uric-acid CRUD journal, Room schema 2, and data-preserving 1→2 migration | `e173b97` | Completed; 89-task regression gate and all 7 API 37.1 device tests passed |
 | 2026-12-02 | Threshold-free gout analytics/chart, rolling calendar, and combined SAF CSV export | `f6f4e79` | Implemented; 74-task regression gate and all 8 API 37.1 device tests passed |
+| 2026-12-03 | Manual fictional gout workflow, real SAF export inspection, and confirmed delete-all preservation | `f6f4e79` + progress checkpoint | Completed; all manual checks passed, fresh automated rerun environment-blocked after compilation began |

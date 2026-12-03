@@ -6,13 +6,13 @@ This file is the authoritative handoff record for continuing Sehti development i
 
 - **Last updated:** 2026-12-03 (Africa/Casablanca)
 - **Project path:** `C:\Users\yasse\Desktop\Sehti`
-- **Current phase:** Phase 3 — source-linked offline educational content and discovery; all five Moroccan food-catalog batches and the 120-entry target are complete
-- **Overall status:** Active development; core journals/reminders/trackers, 10 source-verified trilingual articles, a 120-entry source-verified Moroccan food guide, cross-catalog offline search, and executable content/source integrity checks are complete; the next content priority is the remaining diabetes, gout, and combined-condition encyclopedia coverage
+- **Current phase:** Phase 3 — source-linked offline educational content and discovery; the 120-entry Moroccan food target and the third health-encyclopedia batch are complete
+- **Overall status:** Active development; core journals/reminders/trackers, 16 source-verified trilingual articles, a 120-entry source-verified Moroccan food guide, cross-catalog offline search, and executable content/source integrity checks are complete; the next content priority is the remaining diabetes, gout, combined-condition, meal-planning, and Ramadan coverage
 - **Application version target:** 1.0.0 (`versionCode` 1)
 - **Application ID:** `com.yasserdev.sehti`
 - **Minimum Android version:** Android 8.0 / API 26
 - **Primary device target:** Samsung Galaxy A03s (SM-A037F/DS)
-- **Latest implementation commit:** `d040361` — `feat: complete 120-entry Moroccan food guide`
+- **Latest implementation commit:** `bbcc2e8` — `feat: expand source-verified health encyclopedia`
 
 ## Completed features and tasks
 
@@ -276,6 +276,18 @@ This file is the authoritative handoff record for continuing Sehti development i
 - Manually set airplane mode on, disabled Wi-Fi, and cold-launched the retained French/dark/large app state in 2.467 seconds. Sehti visibly reported `Hors ligne`; search `tfaya` rendered the new `Couscous tfaya` result, its orange written qualification, composite-dish and portion context, and packaged source metadata. The Windows emulator input bridge did not forward typed text, so only text entry used the emulator's Android input channel; the rendered workflow was visually inspected. Airplane mode was restored to off and Wi-Fi reconnected to `AndroidWifi` with a usable connection.
 - Created implementation checkpoint commit `d040361`.
 
+### Milestone 22 — third source-verified health-encyclopedia batch (2026-12-03)
+
+- Added six trilingual, source-verified offline articles: diabetes eye/kidney/heart follow-up; diabetes medicines and sick-day planning; gout diagnosis and urate-result boundaries; gout kidney stones, joint protection, and misconceptions; safe activity with diabetes and gout; and medicine safety when the conditions coexist.
+- Registered six newly verified official NIDDK/NIAMS sources for diabetic eye, kidney, and cardiovascular disease, diabetes medicines, gout diagnosis/treatment, and kidney stones. The content reuses earlier NIDDK, CDC, NICE, and ACR sources only within their documented scope.
+- Preserved the medical boundary throughout: Sehti supplies no diagnosis, universal screening schedule, glucose/HbA1c/urate target, medicine/dose choice, missed-dose or sick-day adjustment, universal exercise prescription, or kidney/heart-unsafe fluid advice. Sudden vision/heart/stroke, infected-joint, kidney-stone, DKA, and severe medicine-reaction red flags direct the user to urgent professional care without substituting for an emergency plan.
+- Increased the readable library from 10 to 16 articles and the runtime registry from 11 to 17 exact sources. The structured medical inventory now contains 20 records with 20 unique IDs: 16 readable articles plus the 4 existing emergency/self-management feature records. All three translations remain `translation_review_pending` and every article retains the visible independent-review boundary.
+- Corrected cross-language article ranking after the expanded catalog exposed an ambiguity: a broad exact keyword in a related article could outrank the dedicated article whose title matched in another language. Deterministic title exact/prefix/substring matches across all translations now outrank supporting keywords, while selected-language titles still win equivalent title matches.
+- The corrected focused `testDebugUnitTest compileDebugAndroidTestKotlin` gate passed in 1m 43s with 39 tasks. The clean full `testDebugUnitTest lintDebug assembleDebug assembleDebugAndroidTest` gate passed in 4m 44s with all 89 tasks executed. The stable-key API 37.1 suite passed all 25 tests in 50.343 seconds.
+- Final debug APK: 15,692,947 bytes, SHA-256 `F7413E855FD754F1D2EE2127FB2D0D14FE37833DAC9F340ECFEC84D52F1E4D59`. AndroidTest APK: 1,228,948 bytes, SHA-256 `D89EFF872A69EF8FDDA80491C88B681C9A623FEE5509E72DD77990AB9A7FD1EE`.
+- Manually set airplane mode on, disabled Wi-Fi, and cold-launched the retained French/dark/large state. Sehti visibly reported `Hors ligne`; accent-folded search `activite` found `Activité sûre avec diabète et goutte`; the complete packaged guidance, honest review boundary, source title/publisher, publication date, verification date, and optional external-source notice were reachable offline. Airplane mode was restored to off and Wi-Fi reconnected to usable `AndroidWifi`.
+- Created implementation checkpoint commit `bbcc2e8`.
+
 ## Environment audit
 
 | Component | Observed state | Notes |
@@ -306,7 +318,7 @@ The current Compose 1.13 artifacts require compile SDK 37.1 or newer. Platform 3
 - Private health data remains on-device, is excluded from Android cloud backup, is never logged, and requires explicit warnings before local export.
 - The medical content will be labeled as educational and not independently clinician-reviewed until a qualified reviewer actually signs it off.
 - Offline educational articles use stable source IDs that resolve through one packaged registry. A source-verified status means the cited official source was checked and bounded the copy; it never implies independent clinical or translation review.
-- Search is deliberately local and deterministic: all three translations are indexed at runtime, Arabic orthographic variants and diacritics plus French accents are normalized, selected-language matches rank first, and no query or reading history leaves the device.
+- Search is deliberately local and deterministic: all three translations are indexed at runtime, Arabic orthographic variants and diacritics plus French accents are normalized, exact/prefix/substring title matches outrank broader supporting keywords or body mentions across languages, selected-language titles win equivalent title matches, and no query or reading history leaves the device.
 - Article favorites and the 10 most recent article IDs are DataStore content preferences. They are not health measurements, so centralized health-data deletion preserves them; the UI never infers a condition from either list.
 - External reference URLs are optional user-initiated browser actions. Complete article text and citation metadata remain packaged in the APK, and Sehti continues to omit Android's `INTERNET` permission.
 - Every readable article must have an exact inventory record whose source-ID set matches runtime content. The build rejects missing/unresolvable/orphan citations, duplicate IDs/content, incomplete translations, unsupported source hosts, and false clinical-review states.
@@ -467,6 +479,12 @@ The current Compose 1.13 artifacts require compile SDK 37.1 or newer. Platform 3
 - Final food-batch API 37.1 suite: passed. `AndroidJUnitRunner` reported `OK (25 tests)` in 49.606 seconds.
 - Final 120-food debug APK: 15,676,563 bytes; SHA-256 `55EFA45F405C5EA518CF515B289CE90BFC8C2186C94152700F134A384DD0B37B`. AndroidTest APK: 1,228,948 bytes; SHA-256 `D89EFF872A69EF8FDDA80491C88B681C9A623FEE5509E72DD77990AB9A7FD1EE`.
 - Manual final-batch offline check: passed in retained French/dark/large state with airplane mode on and Wi-Fi disabled. Sehti showed `Hors ligne`; `tfaya` found `Couscous tfaya`, and the detail exposed its written orange qualification, portion context, and packaged sources. Airplane mode was restored to off and Wi-Fi reconnected to usable `AndroidWifi`.
+- Third encyclopedia-batch preflight: passed with 16 runtime articles, 17 exact runtime sources, 20 structured medical-inventory records, 20 unique inventory IDs, six third-batch articles, and clean `git diff --check` apart from expected Windows line-ending notices.
+- Two focused runs exposed the same central-topic ranking defect for Arabic `هبوط السكر`: broad exact keywords in new related articles outranked the dedicated hypoglycemia article whose Darija title starts with the query. The final ranking correction prioritizes titles across every packaged language before supporting keywords; the corrected focused gate passed in 1m 43s with all 39 tasks executed.
+- Third encyclopedia-batch full regression gate: `testDebugUnitTest lintDebug assembleDebug assembleDebugAndroidTest` passed in 4m 44s with all 89 tasks executed, including 54 JVM tests, lint, debug APK assembly, and AndroidTest APK assembly.
+- Third encyclopedia-batch API 37.1 suite: passed. `AndroidJUnitRunner` reported `OK (25 tests)` in 50.343 seconds.
+- Final third-encyclopedia-batch debug APK: 15,692,947 bytes; SHA-256 `F7413E855FD754F1D2EE2127FB2D0D14FE37833DAC9F340ECFEC84D52F1E4D59`. AndroidTest APK: 1,228,948 bytes; SHA-256 `D89EFF872A69EF8FDDA80491C88B681C9A623FEE5509E72DD77990AB9A7FD1EE`.
+- Manual third encyclopedia-batch offline check: passed in retained French/dark/large state. With airplane mode on and Wi-Fi disabled, Sehti displayed `Hors ligne`; normalized `activite` returned the dedicated new combined-condition article; its complete safety copy, independent-review boundary, NIDDK source metadata, publication/verification dates, and optional external-link notice rendered offline. Connectivity was restored to airplane off and usable `AndroidWifi` afterward.
 
 ### Not yet run
 
@@ -509,9 +527,9 @@ There are currently no known source-compilation, unit-test, lint, or debug-assem
 
 ### P1 — educational content and discovery
 
-- [ ] Diabetes encyclopedia with article-level citations and review status. (Overview, hypoglycemia, foot care, monitoring/HbA1c, and hyperglycemia/DKA are complete; broader eye/kidney/cardiovascular complications, prevention, activity, medication, Ramadan, and routine-exam coverage remains.)
-- [ ] Gout encyclopedia with article-level citations and review status. (Overview, flare/red flags, and long-term prescribed treatment/follow-up are complete; broader diagnosis, urate measurements, kidney stones, joint protection, prevention, and misconception coverage remains.)
-- [ ] Combined diabetes/gout guidance with kidney-health qualifications. (Individualized kidney/hydration and balanced-eating articles are complete; broader activity, weight, meal planning, protein/dairy, extreme-diet, and fasting guidance remains.)
+- [ ] Diabetes encyclopedia with article-level citations and review status. (Overview, hypoglycemia, foot care, monitoring/HbA1c, hyperglycemia/DKA, eye/kidney/heart follow-up, medicines, sick-day planning, and qualified activity coverage are complete; broader prevention/weight and Ramadan/fasting coverage remains.)
+- [ ] Gout encyclopedia with article-level citations and review status. (Overview, flare/red flags, long-term prescribed treatment/follow-up, diagnosis, urate measurements, kidney stones, joint protection, misconceptions, activity, and medicine-safety boundaries are complete; broader prevention/weight, diet nuance, and Ramadan/fasting coverage remains.)
+- [ ] Combined diabetes/gout guidance with kidney-health qualifications. (Individualized kidney/hydration, balanced eating, activity, and prescribed-medicine safety articles are complete; broader weight, meal planning, protein/dairy, extreme-diet, and fasting guidance remains.)
 - [x] Moroccan food encyclopedia (120/120 source-verified entries complete with trilingual identity, exact citations, qualitative diabetes/gout/kidney guidance, filters, favorites, recent items, offline detail UI, executable integrity checks, full regression/device gates, and real airplane-mode discovery. Independent clinical and translation review remain release-quality requirements and no content is labeled clinically reviewed.)
 - [ ] Moroccan meal ideas, healthier recipes, sample seven-day plan, shopping guidance, and Ramadan precautions.
 - [x] Global trilingual offline search with Arabic normalization, article/food results, favorites, filters, alphabetical browsing, and recent items. (Cross-language JVM coverage, compact 25-test device suite, and manual airplane-mode food/article persistence checks pass.)
@@ -533,8 +551,8 @@ There are currently no known source-compilation, unit-test, lint, or debug-assem
 
 ## Exact next steps
 
-1. Add the next source-verified encyclopedia batch: diabetes eye/kidney/cardiovascular complications and routine examinations; gout diagnosis, urate measurements, kidney stones, joint protection, and common misconceptions; combined prevention/activity and prescribed-medicine safety boundaries.
-2. Add the remaining activity, weight, meal-planning, protein/dairy, extreme-diet, and Ramadan/fasting articles with kidney-health and medication qualifications, then rerun exact inventory/source/translation/review-status checks plus full/device/offline discovery gates.
+1. Add the remaining source-verified weight/prevention, meal-planning, protein/dairy, extreme-diet, and Ramadan/fasting articles with explicit medicine, hypoglycemia, dehydration, kidney, heart, pregnancy, and clinician-plan qualifications.
+2. Rerun the exact inventory/source/translation/review-status checks plus the full 89-task regression gate, 25-test API 37.1 suite, and real airplane-mode trilingual discovery/source workflow for that batch.
 3. Implement source-linked Moroccan meal ideas, healthier recipe adaptations, shopping guidance, a clearly non-prescriptive seven-day example, and Ramadan precautions without universal meal plans, numeric treatment targets, or kidney-unsafe assumptions.
 4. Complete TalkBack/semantics, compact/large-text/RTL coverage, physical or equivalent low-memory/performance checks, dependency/license/security audits, and at least 20 fictional-data screenshots.
 5. Finish the trilingual README/privacy/security/contribution/change-log/license/third-party documentation and secret-free CI; then re-authenticate GitHub, complete a secure user-approved release-signing flow, verify/install the signed offline APK, publish `v1.0.0`, and export `C:\Users\yasse\Desktop\Sehti-v1.0.0.apk`.
@@ -578,3 +596,4 @@ Before ending a session:
 | 2026-12-03 | Third source-verified Moroccan food batch | `91fcf92` | Completed; 72 foods, 89-task gate, all 25 API 37.1 tests, and manual offline starchy-side guidance passed |
 | 2026-12-03 | Fourth source-verified Moroccan food batch and exact-name search ranking correction | `9cc8d40` | Completed; 96 foods, 89-task gate, all 25 API 37.1 tests, and manual offline salty-condiment guidance passed |
 | 2026-12-03 | Final source-verified Moroccan food batch and 120-entry catalog target | `d040361` | Completed; 120 foods, 89-task gate, all 25 API 37.1 tests, and manual offline couscous-tfaya workflow passed |
+| 2026-12-03 | Third source-verified health-encyclopedia batch and cross-language title-priority search correction | `bbcc2e8` | Completed; 16 articles, 17 sources, 89-task gate, all 25 API 37.1 tests, and manual offline activity/source workflow passed |

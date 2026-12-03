@@ -6,13 +6,13 @@ This file is the authoritative handoff record for continuing Sehti development i
 
 - **Last updated:** 2026-12-03 (Africa/Casablanca)
 - **Project path:** `C:\Users\yasse\Desktop\Sehti`
-- **Current phase:** Phase 2 — core health records and daily self-management; offline water milestone complete
-- **Overall status:** Active development; water tracking and compact-device validation are complete, with the customizable daily checklist next
+- **Current phase:** Phase 3 — source-linked offline educational content and discovery; daily checklist milestone complete
+- **Overall status:** Active development; core journals, reminders, water tracking, and the customizable daily checklist are complete, with the educational-content foundation and global trilingual search next
 - **Application version target:** 1.0.0 (`versionCode` 1)
 - **Application ID:** `com.yasserdev.sehti`
 - **Minimum Android version:** Android 8.0 / API 26
 - **Primary device target:** Samsung Galaxy A03s (SM-A037F/DS)
-- **Latest implementation commit:** `d55d6c1` — `feat: add offline water tracking and reminders`
+- **Latest implementation commit:** `b7e2c30` — `feat: add customizable daily health checklist`
 
 ## Completed features and tasks
 
@@ -181,6 +181,18 @@ This file is the authoritative handoff record for continuing Sehti development i
 - Central delete-all removed the goal, both entries, custom glass, and water reminder; the WorkManager job disappeared and every water section returned to its empty state while French/dark/large preferences remained.
 - Created implementation checkpoint commit `d55d6c1`.
 
+### Milestone 14 — customizable daily health checklist (2026-12-03)
+
+- Added a trilingual, offline daily checklist with user-created task add/edit/delete, per-local-day completion state, neutral progress, and local completion history.
+- Added eight explicitly opt-in examples in Arabic, natural Moroccan Darija, and French. Medication, glucose, hydration, activity, and foot-care wording tells the user to follow only their prescribed or care-team-advised plan; Sehti supplies no medical frequency or treatment plan.
+- Kept the experience non-judgmental: there are no default tasks, penalties, streaks, lost-streak language, automatic notifications, or failure colors. The UI explicitly says an incomplete task carries no reproach.
+- Advanced Room from schema 4 to 5 with `checklist_tasks` and date-unique `checklist_completions`, explicit `MIGRATION_4_5`, exported schema 5, and on-device proof that existing water data survives.
+- Extended centralized delete-all to erase checklist tasks and completion history while preserving disclaimer acceptance, language, theme, and font size. Deleting one task also deletes its own history.
+- Added checklist analytics, repository, localization, DAO, migration, centralized-deletion, and compact Compose tests. The complete 89-task JVM/lint/debug/debug-AndroidTest gate passed, and the API 37.1 device suite passed all 20 tests.
+- Manually created `Tache fictive du matin`, opted into `Boire selon mes consignes médicales`, verified `0 / 2`, completed the fictional task, verified `1 / 2`, and edited its current title to `Tache fictive du soir` without losing its checked state. History correctly retained the title as it was when completion was recorded.
+- Force-stopped and cold-launched the app; both tasks, the edited title, the completion, and `1 / 2` progress persisted offline. Centralized delete-all then removed both tasks and the completion history, restored the checklist empty states, and preserved French/dark/large preferences.
+- Created implementation checkpoint commit `b7e2c30`.
+
 ## Environment audit
 
 | Component | Observed state | Notes |
@@ -220,6 +232,7 @@ The current Compose 1.13 artifacts require compile SDK 37.1 or newer. Platform 3
 - Room schema version 2 is the first real migration. `MIGRATION_1_2` only creates the two gout-related tables and is covered by an on-device test that validates the exported schema and proves an existing glucose row survives unchanged. Destructive fallback migrations remain prohibited for private health data.
 - Room schema version 3 adds medication reminders, medication intake history, and appointment/laboratory reminders. `MIGRATION_2_3` creates only these tables and indexes, is validated against exported schema 3 on-device, and preserves existing data. Destructive fallback migrations remain prohibited.
 - Room schema version 4 adds separate tables for water intake, reusable glass presets, and optional reminder times. `MIGRATION_3_4` creates only those tables/indexes and is validated on-device against exported schema 4 while preserving existing reminder data.
+- Room schema version 5 adds user-created checklist tasks and per-day completion rows with a unique task/date index. `MIGRATION_4_5` creates only those tables/indexes, is validated on-device against exported schema 5, and preserves existing water data.
 - Gout analytics use only locally recorded data and the same fixed retrospective periods as glucose (24 hours, 7 days, and 30 days). They report descriptive counts/averages/extrema only; no application threshold, normal range, diagnostic color, or treatment advice is applied.
 - The gout calendar is a rolling 28-day local-date view rather than a diagnostic heat map. It distinguishes flare and laboratory events with localized markers/counts and exposes full per-day counts through semantics.
 - Gout export uses one combined CSV with an explicit `record_type` column so chronology is preserved across flares and laboratory results. Uric acid exports in normalized mg/dL, while user-entered text receives the same formula-injection mitigation as glucose export.
@@ -233,6 +246,7 @@ The current Compose 1.13 artifacts require compile SDK 37.1 or newer. Platform 3
 - Reminder notifications use `VISIBILITY_PRIVATE` plus a generic localized public version so medication name/dose are hidden on a privacy-restricted lock screen. Notification data and action history remain local in Room.
 - Water goals are optional user data, not application recommendations. They live in DataStore for reactive UI state but are included in centralized health-data deletion; glass sizes and intake/reminder history live in Room. Progress never labels an incomplete day as failure.
 - Water reminders are user-selected daily times implemented through the same uniquely named one-time WorkManager chain as medication recurrence. They are optional, use neutral language, and never instruct a user to exceed a clinician-prescribed fluid plan.
+- Checklist examples are opt-in templates, never defaults. Completion history stores the task title as it was when checked, so later task-title edits do not rewrite the historical record; deleting a task deliberately removes that task's history. There are no checklist reminders or streak mechanics.
 - Codex build verification uses a fresh `%TEMP%` project mirror, a persistent read-mostly dependency cache, `--no-build-cache`, and a mirror-local `ANDROID_USER_HOME`. The authoritative source remains `C:\Users\yasse\Desktop\Sehti`.
 - In disposable virtualized build mirrors, AAPT2 must be pointed at the verified cached executable with `-Pandroid.aapt2FromMavenOverride=...\aapt2-9.5.0-16666295-windows\aapt2.exe`; otherwise Windows denies execution from the virtualized transform copy. This is a Codex sandbox workaround, not a project change.
 - AndroidTest resolves dependencies consistently with the debug target. The debug and AndroidTest configurations therefore align `kotlinx.serialization` to 1.8.1, the version requested by Room 2.8.5's migration helper, instead of accepting Lifecycle's older 1.7.3 runtime.
@@ -315,6 +329,12 @@ The current Compose 1.13 artifacts require compile SDK 37.1 or newer. Platform 3
 - The first expanded device run passed all four new water/migration tests but exposed a touch-injection flake in the existing medication action inside a horizontal scroll row. The test now calls the button's Compose `SemanticsActions.OnClick` directly; application code was unchanged.
 - Final expanded API 37.1 suite: passed. `AndroidJUnitRunner` reported `OK (16 tests)` in 27.996 seconds.
 - Manual fictional water workflow: passed for optional clinician-supplied goal, custom glass, one-tap and manual intake, progress/history, optional reminder scheduling, 1.745-second cold-restart persistence, centralized deletion/job cancellation, and preference preservation.
+- Checklist focused gate: `testDebugUnitTest compileDebugAndroidTestKotlin` passed in 1m 34s with 39 tasks executed and generated exported Room schema 5 (identity hash `d452c755814aa7dcea0edc72b88fa111`).
+- The first checklist Android-test compile found one invalid standalone `onNode` import; the rule exposes `onNode` as a member. Removing that import fixed compilation without changing test behavior. An earlier Gradle attempt also stopped before compilation because the shared build-cache directory was read-only; `--no-build-cache` is now used consistently in disposable mirrors.
+- Checklist full regression gate: `testDebugUnitTest lintDebug assembleDebug assembleDebugAndroidTest` passed in 3m 21s with 89 tasks executed. Coverage includes neutral analytics/history, repository CRUD/completion behavior, all three localizations and eight opt-in examples, centralized deletion, real Room DAO behavior, schema 4→5 migration, and compact checklist reachability/actions.
+- Final stable-key checklist debug APK: 15,463,571 bytes; SHA-256 `D1784E5179710538E7AAA6C4F0F43A773AFF686BD04373EBEF81341E39824B15`. AndroidTest APK: 1,219,196 bytes; SHA-256 `93F66492D6F8F1048BE315F2DF5C9D6E1ACD32F08032CB3BD9B28C3EA75E1745`. Both use the established local debug certificate SHA-256 `28b9a934c882ccdfd8da8602c508c78a0554bbff995ed6e3ec94063c18dfd776`.
+- Expanded API 37.1 device suite: passed. `AndroidJUnitRunner` reported `OK (20 tests)` in 34.277 seconds, including checklist DAO/UI tests and the real schema 4→5 migration.
+- Manual fictional checklist workflow: passed for custom task creation, one opt-in medically bounded example, `0 / 2` to `1 / 2` progress, completion history, edit-with-completion preservation, offline cold-start persistence, centralized task/history deletion, and French/dark/large preference preservation.
 
 ### Not yet run
 
@@ -342,7 +362,7 @@ There are currently no known source-compilation, unit-test, lint, or debug-assem
 - [x] Create the Gradle/Android project and confirm a debug build with unit tests and lint.
 - [x] Implement the initial design system, app shell, navigation, localization framework, Arabic default, RTL/LTR switching, theme modes, and font scaling.
 - [x] Implement onboarding and the medical disclaimer in Arabic, natural Moroccan Darija, and French.
-- [x] Design Room entities/DAOs and DataStore preferences with migrations and backup exclusions. (Room schema 4 and explicit, device-tested 1→2, 2→3, and 3→4 data-preserving migrations are committed; every future schema change still requires its own exported schema and migration test.)
+- [x] Design Room entities/DAOs and DataStore preferences with migrations and backup exclusions. (Room schema 5 and explicit, device-tested 1→2, 2→3, 3→4, and 4→5 data-preserving migrations are committed; every future schema change still requires its own exported schema and migration test.)
 - [x] Add privacy controls and confirmed deletion for every current health-record table; preserve non-health accessibility/language preferences.
 - [x] Establish medical-source methodology, content inventory, review statuses, and per-claim references before broad content authoring.
 - [x] Implement the first emergency guidance screen after verifying Morocco-specific numbers through authoritative sources. (Independent clinical/translation review and user-configured contacts remain.)
@@ -353,7 +373,7 @@ There are currently no known source-compilation, unit-test, lint, or debug-assem
 - [x] Gout flare/uric-acid journal, history, calendar, charts, and export. (Trilingual CRUD/history, units, Room v2 migration, centralized deletion, descriptive trends/chart, rolling calendar, privacy-safe combined CSV, full fictional-data workflow, real SAF inspection, and post-wipe preservation checks pass on the compact API 37.1 AVD. TalkBack and physical-device performance remain cross-cutting P2 work.)
 - [x] Medication, appointment, and laboratory reminders with local notifications and history. (Trilingual CRUD, prescription-only safety boundary, WorkManager recurrence/reboot persistence, private notification surface, mark-taken history, Room v3 migration, compact UI/device tests, manual reboot delivery, and centralized cancellation/deletion all pass.)
 - [x] Water intake tracker with user-defined goals and cautions. (Trilingual manual CRUD, custom glass sizes, daily totals/history/progress, optional daily reminders, Room v4 migration, NIDDK/NICE safety boundary, compact automated/device tests, cold-restart persistence, and centralized deletion all pass.)
-- [ ] Customizable daily health checklist with non-judgmental progress/history.
+- [x] Customizable daily health checklist with non-judgmental progress/history. (Trilingual user-created and opt-in example tasks, per-day completion/history, neutral progress, Room v5 migration, centralized deletion, automated/device tests, persistence, and manual delete-all validation pass.)
 
 ### P1 — educational content and discovery
 
@@ -381,11 +401,11 @@ There are currently no known source-compilation, unit-test, lint, or debug-assem
 
 ## Exact next steps
 
-1. Implement the customizable offline daily health checklist with user-created tasks, optional neutral built-in examples, per-day completion state, non-judgmental progress, and local history.
-2. Do not automatically enable anxiety-inducing notifications, penalties, streak-loss language, or medical-frequency recommendations. Any medication/glucose task must say to follow the user's prescribed/advised plan.
-3. Add the required Room schema migration/export and extend centralized delete-all before declaring the checklist milestone complete.
-4. Add focused domain/repository/localization/Room/Compose coverage, run the full disposable-mirror regression gate, and validate a fictional workflow on the compact AVD.
-5. After the checklist is committed, begin the source-linked offline educational-content foundation and global trilingual search. Continue medical/nutrition content only with per-claim citations and explicit review status.
+1. Begin the source-linked offline educational-content foundation: define the article/section/source/review-status model, package content locally, and render citations plus explicit not-clinically-reviewed labels without requesting internet permission.
+2. Implement global trilingual offline search over titles, keywords, and content with Arabic normalization, Arabic/Darija/French language handling, alphabetical browsing, filters, favorites, and recent items.
+3. Start with a small, fully sourced diabetes/gout/kidney-safety article set and automated integrity tests before scaling content volume. Do not author unsupported diagnosis, treatment, target, or diet claims.
+4. Add focused search-normalization/ranking, localization-completeness, citation-integrity, duplicate-content, UI/navigation, and offline-permission coverage; rerun the full disposable-mirror and API 37.1 gates.
+5. Then expand the diabetes, gout, combined-condition, Moroccan food, meal/recipe, shopping, seven-day-plan, and Ramadan content in evidence-reviewed batches, keeping every claim traceable and review status explicit.
 
 ## Session continuation procedure
 
@@ -418,3 +438,4 @@ Before ending a session:
 | 2026-12-03 | Manual fictional gout workflow, real SAF export inspection, and confirmed delete-all preservation | `f6f4e79` + progress checkpoint | Completed; all manual checks passed, fresh automated rerun environment-blocked after compilation began |
 | 2026-12-03 | Offline medication/appointment/laboratory reminders, Room v3, reboot delivery, notification action, and centralized deletion | `f1193b0` | Completed; 89-task gate and all 12 API 37.1 tests passed; manual reboot/action/delete-all workflow passed |
 | 2026-12-03 | Offline water tracking, custom glasses, optional goals/reminders, Room v4, and centralized deletion | `d55d6c1` | Completed; 89-task gate and all 16 API 37.1 tests passed; manual persistence/delete-all workflow passed |
+| 2026-12-03 | Customizable daily health checklist, neutral progress/history, Room v5, and centralized deletion | `b7e2c30` | Completed; 89-task gate and all 20 API 37.1 tests passed; manual persistence/delete-all workflow passed |

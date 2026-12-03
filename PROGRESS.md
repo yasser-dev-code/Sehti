@@ -6,13 +6,13 @@ This file is the authoritative handoff record for continuing Sehti development i
 
 - **Last updated:** 2026-12-03 (Africa/Casablanca)
 - **Project path:** `C:\Users\yasse\Desktop\Sehti`
-- **Current phase:** Phase 3 — source-linked offline educational content and discovery; initial trilingual library/search milestone complete
-- **Overall status:** Active development; core journals/reminders/trackers plus the first source-verified offline education batch and global trilingual search are complete, with encyclopedia scale-up and the Moroccan food catalog next
+- **Current phase:** Phase 3 — source-linked offline educational content and discovery; second encyclopedia batch and article-integrity gate complete
+- **Overall status:** Active development; core journals/reminders/trackers, 10 source-verified trilingual articles, global offline search, and executable article/source integrity checks are complete, with the Moroccan food catalog foundation next
 - **Application version target:** 1.0.0 (`versionCode` 1)
 - **Application ID:** `com.yasserdev.sehti`
 - **Minimum Android version:** Android 8.0 / API 26
 - **Primary device target:** Samsung Galaxy A03s (SM-A037F/DS)
-- **Latest implementation commit:** `4ce6023` — `feat: add offline health library and trilingual search`
+- **Latest implementation commit:** `22be9b4` — `feat: expand source-verified health encyclopedia`
 
 ## Completed features and tasks
 
@@ -206,6 +206,18 @@ This file is the authoritative handoff record for continuing Sehti development i
 - Manually verified the French/dark/large UI offline with airplane mode recorded as on and Wi-Fi disabled: search found and opened `Hypoglycémie`, the complete safety copy and offline NIDDK citation rendered, and the optional external-source control remained explicit. After favoriting, force-stop, and cold restart, both `Consultés récemment` and `Retirer des favoris` proved recent/favorite persistence. Connectivity was restored afterward.
 - Created implementation checkpoint commit `4ce6023`.
 
+### Milestone 16 — second encyclopedia batch and executable medical-content integrity (2026-12-03)
+
+- Added four trilingual, source-verified offline articles: glucose monitoring/HbA1c, hyperglycemia/diabetic ketoacidosis red flags, long-term gout treatment/follow-up, and balanced eating when living with both diabetes and gout.
+- Verified and registered current official NIDDK and CDC pages for HbA1c, glucose monitoring, DKA, and healthy living with diabetes; reused the verified NICE gout and NIDDK kidney-fluid sources only within their supported scope.
+- Preserved the safety boundary throughout: no default glucose/HbA1c/urate target, no diagnosis, no medicine or dose changes, no U.S. emergency number, no universal food bans, no claim that one gout diet prevents flares, and explicit qualifications for diabetes type, insulin/other medicines, pregnancy, kidneys, heart disease, and prescribed fluid plans.
+- Increased the readable library from 6 to 10 articles and its runtime source registry from 7 to 11 exact sources. The structured inventory now has 14 total records: the 10 readable articles plus 4 existing feature/emergency safety records.
+- Corrected the first six inventory records so each implemented article lists exactly the citations used by its packaged runtime content instead of additional planned references.
+- Expanded the catalog tests into an executable integrity gate covering exact inventory-to-runtime citations, resolvable/no-orphan source IDs, HTTPS and approved authoritative hosts, verification/publication date formats, honest review states, stable/unique IDs, non-placeholder translations, duplicate titles/article bodies, minimum readable content, and the manifest's no-`INTERNET`/no-cleartext constraints.
+- The focused 39-task compile/unit gate and full 89-task unit/lint/debug/debug-AndroidTest gate passed. The final API 37.1 suite passed all 22 tests after updating one UI assertion to accept multiple valid source-verified labels when two combined articles are visible.
+- Manually verified the new batch with airplane mode on and Wi-Fi off in French/dark/large: accent-insensitive searches found HbA1c, acidocétose, long-term gout treatment, and balanced-eating content. The HbA1c reader displayed both NIDDK and CDC offline citation metadata. Connectivity was restored afterward.
+- Created implementation checkpoint commit `22be9b4`.
+
 ## Environment audit
 
 | Component | Observed state | Notes |
@@ -239,6 +251,8 @@ The current Compose 1.13 artifacts require compile SDK 37.1 or newer. Platform 3
 - Search is deliberately local and deterministic: all three translations are indexed at runtime, Arabic orthographic variants and diacritics plus French accents are normalized, selected-language matches rank first, and no query or reading history leaves the device.
 - Article favorites and the 10 most recent article IDs are DataStore content preferences. They are not health measurements, so centralized health-data deletion preserves them; the UI never infers a condition from either list.
 - External reference URLs are optional user-initiated browser actions. Complete article text and citation metadata remain packaged in the APK, and Sehti continues to omit Android's `INTERNET` permission.
+- Every readable article must have an exact inventory record whose source-ID set matches runtime content. The build rejects missing/unresolvable/orphan citations, duplicate IDs/content, incomplete translations, unsupported source hosts, and false clinical-review states.
+- Source-verified content is added in reviewable batch files rather than one ever-growing catalog file. `EducationCatalog` merges those immutable batches into the single local search/browse surface without adding runtime I/O.
 - GPL-3.0-only is the project-code license, with separate commercial licensing information and contributor/relicensing safeguards documented explicitly.
 - Build stack pinned after official-source verification on 2026-12-01: Android Gradle Plugin 9.5.0, Gradle 9.6.0, Kotlin/Compose compiler 2.4.21, Compose BOM 2026.11.01, KSP 2.3.14, Navigation 2.10.2, DataStore 1.2.1, Room 2.8.5, and WorkManager 2.12.0.
 - `compileSdk` is Android 37.1 because the pinned Compose 1.13 artifacts require it. `targetSdk` remains 37 because compile API access and runtime-behavior opt-in are separate decisions. Android Studio Rabbit 2 supports AGP through 9.5, and AGP 9.5 requires Gradle 9.6.
@@ -358,6 +372,12 @@ The current Compose 1.13 artifacts require compile SDK 37.1 or newer. Platform 3
 - Final expanded API 37.1 suite: passed. `AndroidJUnitRunner` reported `OK (22 tests)` in 38.461 seconds, including the new offline library/review-boundary and article/source/recent callback tests.
 - Final stable-key education debug APK: 15,545,491 bytes; SHA-256 `252489776B5DAB86DD1060D9A2C8B7D3612A8F869D84320B82A48F82CEF1BD5F`. AndroidTest APK: 1,223,644 bytes; SHA-256 `A85E0C81CA684AA9A0B3A007046063377058A9789010FE0B3C1BD808ED1BCFBB`. The established local debug certificate remains SHA-256 `28b9a934c882ccdfd8da8602c508c78a0554bbff995ed6e3ec94063c18dfd776`.
 - Manual offline education workflow: passed in retained French/dark/large state. With airplane mode on and Wi-Fi off, search returned `Hypoglycémie`, the full source-linked article opened, the favorite state changed to `Retirer des favoris`, and after force-stop/cold restart the library showed both `Consultés récemment` and the retained favorite state. Airplane mode was returned to off and Wi-Fi to on.
+- Second encyclopedia batch focused gate: `testDebugUnitTest compileDebugAndroidTestKotlin` passed in 1m 37s with 39 tasks. A nullable Java-property warning in the new project-file locator was removed before the full gate.
+- Second encyclopedia batch full regression gate: `testDebugUnitTest lintDebug assembleDebug assembleDebugAndroidTest` passed cleanly in 4m 2s with 89 tasks. This executes the new exact inventory/source, duplicate-content, translation, review-status, authoritative-host, and offline-manifest checks.
+- The first device run passed 21/22 tests in 37.806s. The only failure was an obsolete uniqueness assumption: the expanded combined library correctly rendered two visible `Sources vérifiées` labels. The assertion now checks a concrete matching label; `testDebugUnitTest assembleDebugAndroidTest` passed in 1m 52s with 65 tasks.
+- Final second-batch API 37.1 suite: passed. `AndroidJUnitRunner` reported `OK (22 tests)` in 38.219 seconds.
+- Final stable-key second-batch debug APK: 15,545,491 bytes; SHA-256 `8FF99E780D47E545688E7A49AFF0CA3003193B024DEBCF44F03C622CF2D4F9D3`. AndroidTest APK: 1,223,660 bytes; SHA-256 `A64C2692E4A0CCBB6FCC2CD45AF6E1E52E11889A06D1CE59EA94D4C145B4240D`.
+- Manual second-batch offline check: passed with airplane mode on/Wi-Fi off. French searches `HbA1c`, `acidocetose`, `traitement`, and accent-folded `equilibre` returned the four new articles; the HbA1c detail exposed both NIDDK and CDC offline source metadata. Connectivity was restored to airplane off/Wi-Fi on.
 
 ### Not yet run
 
@@ -400,9 +420,9 @@ There are currently no known source-compilation, unit-test, lint, or debug-assem
 
 ### P1 — educational content and discovery
 
-- [ ] Diabetes encyclopedia with article-level citations and review status. (The source-linked model plus overview, hypoglycemia, and foot-care articles are complete; broader complications, prevention, monitoring, and crisis coverage remains.)
-- [ ] Gout encyclopedia with article-level citations and review status. (The overview and flare/red-flag articles are complete; broader diagnosis, prescribed-treatment, prevention, and comorbidity coverage remains.)
-- [ ] Combined diabetes/gout guidance with kidney-health qualifications. (The first individualized kidney/hydration article is complete; broader coexistence guidance remains.)
+- [ ] Diabetes encyclopedia with article-level citations and review status. (Overview, hypoglycemia, foot care, monitoring/HbA1c, and hyperglycemia/DKA are complete; broader eye/kidney/cardiovascular complications, prevention, activity, medication, Ramadan, and routine-exam coverage remains.)
+- [ ] Gout encyclopedia with article-level citations and review status. (Overview, flare/red flags, and long-term prescribed treatment/follow-up are complete; broader diagnosis, urate measurements, kidney stones, joint protection, prevention, and misconception coverage remains.)
+- [ ] Combined diabetes/gout guidance with kidney-health qualifications. (Individualized kidney/hydration and balanced-eating articles are complete; broader activity, weight, meal planning, protein/dairy, extreme-diet, and fasting guidance remains.)
 - [ ] Moroccan food encyclopedia (target at least 120 evidence-supported entries; omit or mark claims that cannot be verified).
 - [ ] Moroccan meal ideas, healthier recipes, sample seven-day plan, shopping guidance, and Ramadan precautions.
 - [x] Global trilingual offline search with Arabic normalization, favorites, filters, alphabetical browsing, and recent items. (Cross-language JVM coverage, compact device UI tests, and manual airplane-mode persistence checks pass.)
@@ -411,7 +431,7 @@ There are currently no known source-compilation, unit-test, lint, or debug-assem
 
 - [ ] Automated test suite for domain logic, storage, search, localization, reminders, journals, exports, deletion, UI/navigation, and offline constraints.
 - [ ] Translation completeness and RTL/LTR validation.
-- [ ] Medical-reference integrity, missing-citation, and duplicate-content validation.
+- [ ] Medical-reference integrity, missing-citation, and duplicate-content validation. (Executable checks now cover all readable articles and exact inventory citations; extend the same contract to foods, recipes, screenshots, and release documentation.)
 - [ ] Accessibility and low-end performance checks.
 - [x] Create/configure a compact API-compatible AVD and run the current Room/Compose instrumentation suite.
 - [ ] Capture at least 20 real application screenshots in `docs/screenshots/` using fictional data.
@@ -424,11 +444,11 @@ There are currently no known source-compilation, unit-test, lint, or debug-assem
 
 ## Exact next steps
 
-1. Expand the diabetes, gout, and combined-condition encyclopedia in small source-verified batches: prioritize diabetes types/symptoms/complications/prevention, gout diagnosis/prescribed-treatment/prevention, and coexistence/kidney red flags. Keep every claim traceable and all review labels honest.
-2. Add automated medical-content integrity checks for missing source IDs, verification dates, incomplete translations, duplicate stable IDs/content, unsupported review states, and accidental external-link-only articles.
-3. Design and implement the Moroccan food catalog model and first evidence-supported batch toward the required minimum 120 entries. Each entry needs Arabic/Darija/French names, practical serving guidance, diabetes/gout/kidney qualifications where supportable, citations, explicit review state, and searchable/filterable offline metadata; omit or clearly mark unsupported claims.
-4. Build Moroccan meal ideas, healthier recipes, shopping guidance, a sample seven-day plan, and Ramadan precautions only after their medical/nutrition sources are registered. Do not prescribe individualized targets or medication changes.
-5. After each content batch, rerun the focused integrity/search/localization tests, the full disposable-mirror JVM/lint/APK gate, the API 37.1 suite, and a compact Arabic/Darija/French offline UI pass before committing and updating this file.
+1. Define the Moroccan food domain model and evidence contract: stable ID, Arabic/Darija/French names, category, common ingredients/variation warning, practical portion context, qualitative diabetes/gout/kidney considerations, source IDs, verification/review status, favorites, and local search terms. Never invent exact carbohydrate, purine, calorie, or serving values.
+2. Verify authoritative nutrition/diabetes/gout sources and implement the first culturally representative food batch (including staple bread/grain, soup/legume, vegetable, fruit, dairy, protein, drink, and traditional-dish examples). Add each source and food to the inventory before exposing it in the UI.
+3. Extend global offline normalized search, organized browsing, filters, favorites, and recent-item handling to foods; add a trilingual compact food library/detail UI that states recipe and portion variability and never labels a food universally safe or forbidden.
+4. Add food-specific integrity tests for exact citations, unique multilingual names/IDs, non-empty categories, unsupported numeric claims, review status, and source completeness; then scale toward at least 120 entries in small verified batches.
+5. Continue the remaining diabetes/gout/combined articles and only then build source-linked meals, recipes, shopping guidance, seven-day examples, and Ramadan precautions. Run focused/full/device/offline UI gates and checkpoint `PROGRESS.md` after every batch.
 
 ## Session continuation procedure
 
@@ -463,3 +483,4 @@ Before ending a session:
 | 2026-12-03 | Offline water tracking, custom glasses, optional goals/reminders, Room v4, and centralized deletion | `d55d6c1` | Completed; 89-task gate and all 16 API 37.1 tests passed; manual persistence/delete-all workflow passed |
 | 2026-12-03 | Customizable daily health checklist, neutral progress/history, Room v5, and centralized deletion | `b7e2c30` | Completed; 89-task gate and all 20 API 37.1 tests passed; manual persistence/delete-all workflow passed |
 | 2026-12-03 | Source-verified offline health library, trilingual normalized search, favorites, and recent items | `4ce6023` | Completed; 89-task gate and all 22 API 37.1 tests passed; manual airplane-mode favorite/recent persistence passed |
+| 2026-12-03 | Second source-verified encyclopedia batch and executable article/source integrity gate | `22be9b4` | Completed; 10 articles, 89-task gate, all 22 API 37.1 tests, and manual offline discovery/source checks passed |

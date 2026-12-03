@@ -276,7 +276,7 @@ object MoroccanFoodCatalog {
             fr = identity("Fruits à coque non salés", "Amandes, noix ou pistaches sans sel ni sucre ajouté ; nutritifs mais concentrés en énergie.", "amandes", "noix", "pistaches"),
         ),
     ) + MoroccanFoodCatalogBatch2.foods + MoroccanFoodCatalogBatch3.foods +
-        MoroccanFoodCatalogBatch4.foods
+        MoroccanFoodCatalogBatch4.foods + MoroccanFoodCatalogBatch5.foods
 
     fun food(id: String): MoroccanFood? = foods.firstOrNull { it.id == id }
 

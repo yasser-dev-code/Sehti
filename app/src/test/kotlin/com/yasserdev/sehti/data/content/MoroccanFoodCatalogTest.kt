@@ -16,10 +16,10 @@ import org.junit.Test
 
 class MoroccanFoodCatalogTest {
     @Test
-    fun catalogHasNinetySixCompleteTrilingualFoodsAndAllGuidanceFields() {
+    fun catalogHasOneHundredTwentyCompleteTrilingualFoodsAndAllGuidanceFields() {
         val foods = MoroccanFoodCatalog.foods
 
-        assertEquals(96, foods.size)
+        assertEquals(120, foods.size)
         assertEquals(foods.size, foods.map { it.id }.distinct().size)
         assertEquals(FoodCategory.entries.toSet(), foods.map { it.category }.toSet())
         assertEquals(FoodGuidanceLevel.entries.toSet(), foods.map { it.guidanceLevel }.toSet())

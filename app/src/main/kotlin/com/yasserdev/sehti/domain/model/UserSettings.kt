@@ -21,4 +21,6 @@ data class UserSettings(
     val waterGoalMl: Int? = null,
     val favoriteArticleIds: Set<String> = emptySet(),
     val recentArticleIds: List<String> = emptyList(),
+    val favoriteFoodIds: Set<String> = emptySet(),
+    val recentFoodIds: List<String> = emptyList(),
 )

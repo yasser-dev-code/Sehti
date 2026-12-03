@@ -31,6 +31,8 @@ class PreferencesRepository(private val context: Context) {
         val waterGoalMl = intPreferencesKey("water_goal_ml")
         val favoriteArticleIds = stringSetPreferencesKey("favorite_article_ids")
         val recentArticleIds = stringPreferencesKey("recent_article_ids")
+        val favoriteFoodIds = stringSetPreferencesKey("favorite_food_ids")
+        val recentFoodIds = stringPreferencesKey("recent_food_ids")
     }
 
     val settings: Flow<UserSettings> = context.sehtiDataStore.data
@@ -61,6 +63,14 @@ class PreferencesRepository(private val context: Context) {
                     .filter(String::isNotBlank)
                     .distinct()
                     .take(MAX_RECENT_ARTICLES)
+                    .toList(),
+                favoriteFoodIds = preferences[Keys.favoriteFoodIds].orEmpty(),
+                recentFoodIds = preferences[Keys.recentFoodIds]
+                    .orEmpty()
+                    .lineSequence()
+                    .filter(String::isNotBlank)
+                    .distinct()
+                    .take(MAX_RECENT_FOODS)
                     .toList(),
             )
         }
@@ -124,6 +134,29 @@ class PreferencesRepository(private val context: Context) {
         }
     }
 
+    suspend fun toggleFavoriteFood(foodId: String) {
+        require(foodId.isNotBlank() && '\n' !in foodId)
+        context.sehtiDataStore.edit { preferences ->
+            val updated = preferences[Keys.favoriteFoodIds].orEmpty().toMutableSet()
+            if (!updated.add(foodId)) updated.remove(foodId)
+            preferences[Keys.favoriteFoodIds] = updated
+        }
+    }
+
+    suspend fun recordFoodViewed(foodId: String) {
+        require(foodId.isNotBlank() && '\n' !in foodId)
+        context.sehtiDataStore.edit { preferences ->
+            val existing = preferences[Keys.recentFoodIds]
+                .orEmpty()
+                .lineSequence()
+                .filter(String::isNotBlank)
+                .filterNot { it == foodId }
+                .toList()
+            preferences[Keys.recentFoodIds] =
+                (listOf(foodId) + existing).take(MAX_RECENT_FOODS).joinToString("\n")
+        }
+    }
+
     suspend fun clearHealthPreferences() {
         context.sehtiDataStore.edit { preferences ->
             preferences.remove(Keys.glucoseTargetLowerMgDl)
@@ -134,5 +167,6 @@ class PreferencesRepository(private val context: Context) {
 
     private companion object {
         const val MAX_RECENT_ARTICLES = 10
+        const val MAX_RECENT_FOODS = 10
     }
 }

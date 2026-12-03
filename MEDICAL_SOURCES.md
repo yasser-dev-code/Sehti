@@ -10,6 +10,8 @@ Last source verification: **2026-12-03**
 
 The offline library currently contains ten original, source-linked articles. The first batch covers diabetes overview, hypoglycemia, foot care, gout overview, gout-flare red flags, and combined diabetes/gout kidney-and-hydration considerations. The second batch adds glucose monitoring and HbA1c, hyperglycemia/DKA red flags, long-term gout treatment, and combined-condition balanced eating. The WHO, NIDDK, CDC, NICE, NHS, and ACR pages listed below were opened and checked on 2026-12-03 before the summaries were bundled. Every translation remains `translation_review_pending`, every article is visibly labeled as not independently clinically reviewed, and external source links are optional because the full summaries are packaged in the APK.
 
+The first food-catalog batch contains 24 Moroccan foods and dishes with trilingual identity, category, written green/orange/red explanation, diabetes and gout considerations, portion and preparation guidance, precautions, local search, filters, favorites, recent items, and source links. The color is never shown without its written meaning and is not a personalized allowed/forbidden label. No exact carbohydrate, purine, calorie, or serving values are asserted. All food translations remain `translation_review_pending` and the catalog has not been independently clinically reviewed.
+
 ## Editorial method
 
 1. Prefer current clinical guidelines, government health agencies, medical professional societies, and official patient-education material.
@@ -204,6 +206,38 @@ The offline library currently contains ten original, source-linked articles. The
 - **Verified:** 2026-12-03
 - **Use:** Supports warning that some people with chronic kidney disease may need an individualized liquid limit and should ask their healthcare professional or renal dietitian how much liquid to have each day.
 - **Limits:** Sehti does not infer kidney function, prescribe a limit, or treat a user-entered water goal as medical advice.
+
+### Moroccan food catalog and healthy-diet principles
+
+#### `HCP-MOROCCAN-FOODS-2026`
+
+- **Title:** Table marocaine de composition des aliments
+- **Publisher:** Haut-Commissariat au Plan du Maroc and Food and Agriculture Organization of the United Nations
+- **URL:** https://www.hcp.ma/attachment/2888169/
+- **Published:** 2026-06-30
+- **Verified:** 2026-12-03
+- **Use:** Moroccan food and recipe identity, including couscous, harira, zaalouk, taktouka, tagines, rfissa, breads, amlou, olive oil, sweet mint tea, fruits, vegetables, legumes, dairy, fish, meats and sweets.
+- **Limits:** Composition and recipe records document foods but do not create individualized diabetes or gout advice; household recipes and portions vary substantially.
+
+#### `WHO-HEALTHY-DIET-2026`
+
+- **Title:** Healthy diet
+- **Publisher:** World Health Organization
+- **URL:** https://www.who.int/news-room/fact-sheets/detail/healthy-diet
+- **Updated:** 2026-01-26
+- **Verified:** 2026-12-03
+- **Use:** Adequacy, balance, moderation and diversity; emphasis on whole grains, vegetables, fruits and pulses; limiting free sugars, salt and unhealthy fats; distinction between whole fruit and juice; context for unsaturated fats.
+- **Limits:** General population guidance must be adapted to culture, health conditions, medicines and professional care. It does not assign a universal portion to a named Moroccan dish.
+
+#### `ACR-GOUT-2020` — food-catalog use
+
+- **Title:** 2020 American College of Rheumatology Guideline for the Management of Gout
+- **Publisher:** American College of Rheumatology
+- **URL:** https://pmc.ncbi.nlm.nih.gov/articles/PMC10563586/
+- **Published:** 2020
+- **Verified:** 2026-12-03
+- **Use:** Conditional advice to limit alcohol, purine intake and high-fructose corn syrup, plus the important qualification that dietary changes usually produce only small changes in serum urate and must not replace urate-lowering treatment when indicated.
+- **Limits:** Lifestyle recommendations are conditional and evidence quality varies. Sehti does not assign purine numbers, blame the patient, diagnose gout, or imply that diet replaces prescribed treatment.
 
 #### `NICE-HF-NG106-FLUIDS`
 

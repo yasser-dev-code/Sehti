@@ -1,0 +1,56 @@
+package com.yasserdev.sehti.domain.food
+
+import com.yasserdev.sehti.data.content.MoroccanFoodCatalog
+import com.yasserdev.sehti.domain.model.AppLanguage
+import com.yasserdev.sehti.domain.model.FoodCategory
+import com.yasserdev.sehti.domain.model.FoodGuidanceLevel
+import org.junit.Assert.assertEquals
+import org.junit.Assert.assertTrue
+import org.junit.Test
+
+class OfflineFoodSearchTest {
+    @Test
+    fun searchMatchesNamesAndAliasesAcrossAllLanguages() {
+        val foods = MoroccanFoodCatalog.foods
+
+        assertEquals("amlou", searchFoods(foods, "أملو", AppLanguage.FRENCH).first().id)
+        assertEquals("sweet-mint-tea", searchFoods(foods, "atay", AppLanguage.ARABIC).first().id)
+        assertEquals("zaalouk", searchFoods(foods, "aubergine", AppLanguage.DARIJA).first().id)
+        assertEquals("fruit-juice", searchFoods(foods, "عصير الليمون", AppLanguage.FRENCH).first().id)
+    }
+
+    @Test
+    fun searchIsAccentInsensitiveAndSupportsCategoryLevelAndFavoritesFilters() {
+        val foods = MoroccanFoodCatalog.foods
+
+        assertEquals("eggs", searchFoods(foods, "oeufs", AppLanguage.FRENCH).first().id)
+        assertTrue(
+            searchFoods(
+                foods,
+                "",
+                AppLanguage.FRENCH,
+                category = FoodCategory.DRINK,
+                guidanceLevel = FoodGuidanceLevel.RED,
+            ).all { it.category == FoodCategory.DRINK && it.guidanceLevel == FoodGuidanceLevel.RED },
+        )
+        assertEquals(
+            listOf("amlou"),
+            searchFoods(
+                foods,
+                "",
+                AppLanguage.FRENCH,
+                favoriteIds = setOf("amlou"),
+                favoritesOnly = true,
+            ).map { it.id },
+        )
+    }
+
+    @Test
+    fun recentFoodsPreserveStoredOrderAndIgnoreUnknownIds() {
+        assertEquals(
+            listOf("harira", "amlou"),
+            recentFoods(MoroccanFoodCatalog.foods, listOf("harira", "missing", "amlou"))
+                .map { it.id },
+        )
+    }
+}

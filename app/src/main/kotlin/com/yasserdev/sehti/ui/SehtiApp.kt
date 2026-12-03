@@ -17,6 +17,7 @@ import androidx.navigation.compose.rememberNavController
 import androidx.navigation.NavType
 import androidx.navigation.navArgument
 import com.yasserdev.sehti.data.content.EducationCatalog
+import com.yasserdev.sehti.data.content.MoroccanFoodCatalog
 import com.yasserdev.sehti.domain.model.AppLanguage
 import com.yasserdev.sehti.domain.model.EducationTopic
 import com.yasserdev.sehti.localization.LocalAppStrings
@@ -32,6 +33,9 @@ import com.yasserdev.sehti.ui.screens.WaterTrackerScreen
 import com.yasserdev.sehti.ui.screens.DailyChecklistScreen
 import com.yasserdev.sehti.ui.screens.EducationArticleScreen
 import com.yasserdev.sehti.ui.screens.EducationLibraryScreen
+import com.yasserdev.sehti.ui.screens.FoodDetailScreen
+import com.yasserdev.sehti.ui.screens.FoodLibraryScreen
+import com.yasserdev.sehti.ui.screens.GlobalSearchScreen
 import com.yasserdev.sehti.ui.theme.SehtiTheme
 
 private const val HOME = "home"
@@ -44,6 +48,9 @@ private const val WATER = "water"
 private const val CHECKLIST = "checklist"
 private const val EDUCATION = "education/{topic}/{favoritesOnly}"
 private const val ARTICLE = "article/{articleId}"
+private const val FOODS = "foods/{favoritesOnly}"
+private const val FOOD = "food/{foodId}"
+private const val GLOBAL_SEARCH = "global_search"
 
 @Composable
 fun SehtiApp(viewModel: SehtiViewModel) {
@@ -90,6 +97,9 @@ fun SehtiApp(viewModel: SehtiViewModel) {
                             onOpenSavedArticles = {
                                 navController.navigate("education/all/true")
                             },
+                            onOpenFoods = { navController.navigate("foods/false") },
+                            onOpenSavedFoods = { navController.navigate("foods/true") },
+                            onOpenGlobalSearch = { navController.navigate(GLOBAL_SEARCH) },
                             onOpenGlucoseJournal = { navController.navigate(GLUCOSE_JOURNAL) },
                             onOpenGoutJournal = { navController.navigate(GOUT_JOURNAL) },
                             onOpenReminders = { navController.navigate(REMINDERS) },
@@ -235,6 +245,55 @@ fun SehtiApp(viewModel: SehtiViewModel) {
                                 onBack = { navController.popBackStack() },
                             )
                         }
+                    }
+                    composable(
+                        route = FOODS,
+                        arguments = listOf(
+                            navArgument("favoritesOnly") { type = NavType.BoolType },
+                        ),
+                    ) { backStackEntry ->
+                        val favoritesOnly = backStackEntry.arguments
+                            ?.getBoolean("favoritesOnly")
+                            ?: false
+                        FoodLibraryScreen(
+                            language = settings.language,
+                            favoriteIds = settings.favoriteFoodIds,
+                            recentIds = settings.recentFoodIds,
+                            initialFavoritesOnly = favoritesOnly,
+                            onToggleFavorite = viewModel::toggleFavoriteFood,
+                            onOpenFood = { foodId -> navController.navigate("food/$foodId") },
+                            onBack = { navController.popBackStack() },
+                        )
+                    }
+                    composable(
+                        route = FOOD,
+                        arguments = listOf(
+                            navArgument("foodId") { type = NavType.StringType },
+                        ),
+                    ) { backStackEntry ->
+                        val foodId = backStackEntry.arguments?.getString("foodId")
+                        val food = foodId?.let(MoroccanFoodCatalog::food)
+                        if (food != null) {
+                            FoodDetailScreen(
+                                language = settings.language,
+                                food = food,
+                                isFavorite = food.id in settings.favoriteFoodIds,
+                                onToggleFavorite = viewModel::toggleFavoriteFood,
+                                onViewed = viewModel::recordFoodViewed,
+                                onBack = { navController.popBackStack() },
+                            )
+                        }
+                    }
+                    composable(GLOBAL_SEARCH) {
+                        GlobalSearchScreen(
+                            language = settings.language,
+                            favoriteArticleIds = settings.favoriteArticleIds,
+                            favoriteFoodIds = settings.favoriteFoodIds,
+                            onToggleFavoriteFood = viewModel::toggleFavoriteFood,
+                            onOpenArticle = { articleId -> navController.navigate("article/$articleId") },
+                            onOpenFood = { foodId -> navController.navigate("food/$foodId") },
+                            onBack = { navController.popBackStack() },
+                        )
                     }
                 }
             }

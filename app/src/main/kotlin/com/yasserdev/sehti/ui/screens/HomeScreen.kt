@@ -29,6 +29,7 @@ import com.yasserdev.sehti.domain.model.AppLanguage
 import com.yasserdev.sehti.domain.model.EducationTopic
 import com.yasserdev.sehti.localization.LocalAppStrings
 import com.yasserdev.sehti.localization.educationStringsFor
+import com.yasserdev.sehti.localization.foodStringsFor
 
 private data class DashboardItem(
     val marker: String,
@@ -44,6 +45,9 @@ fun HomeScreen(
     onOpenSettings: () -> Unit,
     onOpenEducation: (EducationTopic) -> Unit,
     onOpenSavedArticles: () -> Unit,
+    onOpenFoods: () -> Unit,
+    onOpenSavedFoods: () -> Unit,
+    onOpenGlobalSearch: () -> Unit,
     onOpenGlucoseJournal: () -> Unit,
     onOpenGoutJournal: () -> Unit,
     onOpenReminders: () -> Unit,
@@ -53,6 +57,7 @@ fun HomeScreen(
 ) {
     val strings = LocalAppStrings.current
     val educationStrings = educationStringsFor(language)
+    val foodStrings = foodStringsFor(language)
     val cards = listOf(
         DashboardItem(
             "س",
@@ -78,6 +83,27 @@ fun HomeScreen(
             educationStrings.savedSummary,
             Color(0xFF9C6B00),
             onOpenSavedArticles,
+        ),
+        DashboardItem(
+            "ط",
+            foodStrings.libraryTitle,
+            foodStrings.librarySummary,
+            Color(0xFF2B8A3E),
+            onOpenFoods,
+        ),
+        DashboardItem(
+            "★ط",
+            foodStrings.savedFoodTitle,
+            foodStrings.savedFoodSummary,
+            Color(0xFF5C7C2F),
+            onOpenSavedFoods,
+        ),
+        DashboardItem(
+            "⌕",
+            foodStrings.globalSearchTitle,
+            foodStrings.globalSearchSummary,
+            Color(0xFF1971C2),
+            onOpenGlobalSearch,
         ),
         DashboardItem(
             "م",

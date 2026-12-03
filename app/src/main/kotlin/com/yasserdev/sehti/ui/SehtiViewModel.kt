@@ -281,4 +281,12 @@ class SehtiViewModel(application: Application) : AndroidViewModel(application) {
     fun recordArticleViewed(articleId: String) = viewModelScope.launch {
         repository.recordArticleViewed(articleId)
     }
+
+    fun toggleFavoriteFood(foodId: String) = viewModelScope.launch {
+        repository.toggleFavoriteFood(foodId)
+    }
+
+    fun recordFoodViewed(foodId: String) = viewModelScope.launch {
+        repository.recordFoodViewed(foodId)
+    }
 }

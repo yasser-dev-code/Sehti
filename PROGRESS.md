@@ -6,13 +6,13 @@ This file is the authoritative handoff record for continuing Sehti development i
 
 - **Last updated:** 2026-12-03 (Africa/Casablanca)
 - **Project path:** `C:\Users\yasse\Desktop\Sehti`
-- **Current phase:** Phase 3 — source-linked offline educational content and discovery; daily checklist milestone complete
-- **Overall status:** Active development; core journals, reminders, water tracking, and the customizable daily checklist are complete, with the educational-content foundation and global trilingual search next
+- **Current phase:** Phase 3 — source-linked offline educational content and discovery; initial trilingual library/search milestone complete
+- **Overall status:** Active development; core journals/reminders/trackers plus the first source-verified offline education batch and global trilingual search are complete, with encyclopedia scale-up and the Moroccan food catalog next
 - **Application version target:** 1.0.0 (`versionCode` 1)
 - **Application ID:** `com.yasserdev.sehti`
 - **Minimum Android version:** Android 8.0 / API 26
 - **Primary device target:** Samsung Galaxy A03s (SM-A037F/DS)
-- **Latest implementation commit:** `b7e2c30` — `feat: add customizable daily health checklist`
+- **Latest implementation commit:** `4ce6023` — `feat: add offline health library and trilingual search`
 
 ## Completed features and tasks
 
@@ -193,6 +193,19 @@ This file is the authoritative handoff record for continuing Sehti development i
 - Force-stopped and cold-launched the app; both tasks, the edited title, the completion, and `1 / 2` progress persisted offline. Centralized delete-all then removed both tasks and the completion history, restored the checklist empty states, and preserved French/dark/large preferences.
 - Created implementation checkpoint commit `b7e2c30`.
 
+### Milestone 15 — source-verified offline health library and trilingual search (2026-12-03)
+
+- Added a fully local educational-content model with stable article/source IDs, topic classification, Arabic/Darija/French translations, structured sections, keywords, per-article citations, verification dates, and explicit source/review status.
+- Shipped six readable source-verified articles covering diabetes overview, hypoglycemia, diabetes foot care, gout overview, gout flare/red flags, and combined diabetes/gout/kidney/hydration safety. The packaged registry resolves seven official WHO, NIDDK, NICE, NHS, and ACR sources without needing a network connection.
+- Every article is labeled as general education rather than diagnosis or prescription. Source verification is shown separately from the truthful `not yet independently clinically reviewed` boundary; medication, target, kidney, and fluid advice remains individualized to the user's clinician/care team.
+- Added an offline library and article reader with topic filters, alphabetical browsing, favorite-only filtering, recent items, saved-article dashboard access, offline source metadata, and optional explicit external-browser links. The manifest still omits `INTERNET`.
+- Added global search over titles, summaries, keywords, and section content in all three translations. Matching is cross-language and folds Arabic diacritics/tatweel/alef/hamza/ta-marbuta variants plus French accents; selected-language matches rank first.
+- Persisted favorite and recently viewed article IDs in DataStore. They survive force-stop/cold restart and the health-record delete-all operation because they are content preferences rather than private medical measurements.
+- Updated the medical inventory and source registry on 2026-12-03; all 10 planned inventory entries now have source-verified status, while only the six implemented articles are presented as readable content and all translations remain review-pending.
+- Added catalog-integrity, normalization/ranking, localization, library UI, article-source, recent-item, and favorite-filter tests. The complete JVM/lint/debug/debug-AndroidTest gate passed, and the expanded API 37.1 device suite passed all 22 tests.
+- Manually verified the French/dark/large UI offline with airplane mode recorded as on and Wi-Fi disabled: search found and opened `Hypoglycémie`, the complete safety copy and offline NIDDK citation rendered, and the optional external-source control remained explicit. After favoriting, force-stop, and cold restart, both `Consultés récemment` and `Retirer des favoris` proved recent/favorite persistence. Connectivity was restored afterward.
+- Created implementation checkpoint commit `4ce6023`.
+
 ## Environment audit
 
 | Component | Observed state | Notes |
@@ -222,6 +235,10 @@ The current Compose 1.13 artifacts require compile SDK 37.1 or newer. Platform 3
 - Runtime behavior is offline-first and must not request the Android internet permission. Medical reference URLs may only open in an external browser following an explicit user action.
 - Private health data remains on-device, is excluded from Android cloud backup, is never logged, and requires explicit warnings before local export.
 - The medical content will be labeled as educational and not independently clinician-reviewed until a qualified reviewer actually signs it off.
+- Offline educational articles use stable source IDs that resolve through one packaged registry. A source-verified status means the cited official source was checked and bounded the copy; it never implies independent clinical or translation review.
+- Search is deliberately local and deterministic: all three translations are indexed at runtime, Arabic orthographic variants and diacritics plus French accents are normalized, selected-language matches rank first, and no query or reading history leaves the device.
+- Article favorites and the 10 most recent article IDs are DataStore content preferences. They are not health measurements, so centralized health-data deletion preserves them; the UI never infers a condition from either list.
+- External reference URLs are optional user-initiated browser actions. Complete article text and citation metadata remain packaged in the APK, and Sehti continues to omit Android's `INTERNET` permission.
 - GPL-3.0-only is the project-code license, with separate commercial licensing information and contributor/relicensing safeguards documented explicitly.
 - Build stack pinned after official-source verification on 2026-12-01: Android Gradle Plugin 9.5.0, Gradle 9.6.0, Kotlin/Compose compiler 2.4.21, Compose BOM 2026.11.01, KSP 2.3.14, Navigation 2.10.2, DataStore 1.2.1, Room 2.8.5, and WorkManager 2.12.0.
 - `compileSdk` is Android 37.1 because the pinned Compose 1.13 artifacts require it. `targetSdk` remains 37 because compile API access and runtime-behavior opt-in are separate decisions. Android Studio Rabbit 2 supports AGP through 9.5, and AGP 9.5 requires Gradle 9.6.
@@ -335,6 +352,12 @@ The current Compose 1.13 artifacts require compile SDK 37.1 or newer. Platform 3
 - Final stable-key checklist debug APK: 15,463,571 bytes; SHA-256 `D1784E5179710538E7AAA6C4F0F43A773AFF686BD04373EBEF81341E39824B15`. AndroidTest APK: 1,219,196 bytes; SHA-256 `93F66492D6F8F1048BE315F2DF5C9D6E1ACD32F08032CB3BD9B28C3EA75E1745`. Both use the established local debug certificate SHA-256 `28b9a934c882ccdfd8da8602c508c78a0554bbff995ed6e3ec94063c18dfd776`.
 - Expanded API 37.1 device suite: passed. `AndroidJUnitRunner` reported `OK (20 tests)` in 34.277 seconds, including checklist DAO/UI tests and the real schema 4→5 migration.
 - Manual fictional checklist workflow: passed for custom task creation, one opt-in medically bounded example, `0 / 2` to `1 / 2` progress, completion history, edit-with-completion preservation, offline cold-start persistence, centralized task/history deletion, and French/dark/large preference preservation.
+- Education/search focused gate: `testDebugUnitTest compileDebugAndroidTestKotlin` passed in 1m 33s with 39 tasks executed. Coverage includes the six-article/three-language catalog contract, source resolution, honest review labeling, Arabic/French normalization, cross-language ranking, topic/favorite filtering, recent ordering, and education localization.
+- Education/search full regression gate: `testDebugUnitTest lintDebug assembleDebug assembleDebugAndroidTest` passed in 4m 4s with 89 tasks executed. The initial launch of this gate failed before project execution only because its prior disposable `%TEMP%` mirror had expired; the immediately recreated single-process mirror completed successfully.
+- The first expanded device run passed 21/22 tests and exposed only an ambiguous Compose test selector: both the vertical article list and horizontal filter row supported indexed scrolling. The library list now has a stable test tag; corrected `testDebugUnitTest assembleDebug assembleDebugAndroidTest` passed in 2m 6s with 80 tasks.
+- Final expanded API 37.1 suite: passed. `AndroidJUnitRunner` reported `OK (22 tests)` in 38.461 seconds, including the new offline library/review-boundary and article/source/recent callback tests.
+- Final stable-key education debug APK: 15,545,491 bytes; SHA-256 `252489776B5DAB86DD1060D9A2C8B7D3612A8F869D84320B82A48F82CEF1BD5F`. AndroidTest APK: 1,223,644 bytes; SHA-256 `A85E0C81CA684AA9A0B3A007046063377058A9789010FE0B3C1BD808ED1BCFBB`. The established local debug certificate remains SHA-256 `28b9a934c882ccdfd8da8602c508c78a0554bbff995ed6e3ec94063c18dfd776`.
+- Manual offline education workflow: passed in retained French/dark/large state. With airplane mode on and Wi-Fi off, search returned `Hypoglycémie`, the full source-linked article opened, the favorite state changed to `Retirer des favoris`, and after force-stop/cold restart the library showed both `Consultés récemment` and the retained favorite state. Airplane mode was returned to off and Wi-Fi to on.
 
 ### Not yet run
 
@@ -377,12 +400,12 @@ There are currently no known source-compilation, unit-test, lint, or debug-assem
 
 ### P1 — educational content and discovery
 
-- [ ] Diabetes encyclopedia with article-level citations and review status.
-- [ ] Gout encyclopedia with article-level citations and review status.
-- [ ] Combined diabetes/gout guidance with kidney-health qualifications.
+- [ ] Diabetes encyclopedia with article-level citations and review status. (The source-linked model plus overview, hypoglycemia, and foot-care articles are complete; broader complications, prevention, monitoring, and crisis coverage remains.)
+- [ ] Gout encyclopedia with article-level citations and review status. (The overview and flare/red-flag articles are complete; broader diagnosis, prescribed-treatment, prevention, and comorbidity coverage remains.)
+- [ ] Combined diabetes/gout guidance with kidney-health qualifications. (The first individualized kidney/hydration article is complete; broader coexistence guidance remains.)
 - [ ] Moroccan food encyclopedia (target at least 120 evidence-supported entries; omit or mark claims that cannot be verified).
 - [ ] Moroccan meal ideas, healthier recipes, sample seven-day plan, shopping guidance, and Ramadan precautions.
-- [ ] Global trilingual offline search with Arabic normalization, favorites, filters, alphabetical browsing, and recent items.
+- [x] Global trilingual offline search with Arabic normalization, favorites, filters, alphabetical browsing, and recent items. (Cross-language JVM coverage, compact device UI tests, and manual airplane-mode persistence checks pass.)
 
 ### P2 — quality, documentation, and delivery
 
@@ -401,11 +424,11 @@ There are currently no known source-compilation, unit-test, lint, or debug-assem
 
 ## Exact next steps
 
-1. Begin the source-linked offline educational-content foundation: define the article/section/source/review-status model, package content locally, and render citations plus explicit not-clinically-reviewed labels without requesting internet permission.
-2. Implement global trilingual offline search over titles, keywords, and content with Arabic normalization, Arabic/Darija/French language handling, alphabetical browsing, filters, favorites, and recent items.
-3. Start with a small, fully sourced diabetes/gout/kidney-safety article set and automated integrity tests before scaling content volume. Do not author unsupported diagnosis, treatment, target, or diet claims.
-4. Add focused search-normalization/ranking, localization-completeness, citation-integrity, duplicate-content, UI/navigation, and offline-permission coverage; rerun the full disposable-mirror and API 37.1 gates.
-5. Then expand the diabetes, gout, combined-condition, Moroccan food, meal/recipe, shopping, seven-day-plan, and Ramadan content in evidence-reviewed batches, keeping every claim traceable and review status explicit.
+1. Expand the diabetes, gout, and combined-condition encyclopedia in small source-verified batches: prioritize diabetes types/symptoms/complications/prevention, gout diagnosis/prescribed-treatment/prevention, and coexistence/kidney red flags. Keep every claim traceable and all review labels honest.
+2. Add automated medical-content integrity checks for missing source IDs, verification dates, incomplete translations, duplicate stable IDs/content, unsupported review states, and accidental external-link-only articles.
+3. Design and implement the Moroccan food catalog model and first evidence-supported batch toward the required minimum 120 entries. Each entry needs Arabic/Darija/French names, practical serving guidance, diabetes/gout/kidney qualifications where supportable, citations, explicit review state, and searchable/filterable offline metadata; omit or clearly mark unsupported claims.
+4. Build Moroccan meal ideas, healthier recipes, shopping guidance, a sample seven-day plan, and Ramadan precautions only after their medical/nutrition sources are registered. Do not prescribe individualized targets or medication changes.
+5. After each content batch, rerun the focused integrity/search/localization tests, the full disposable-mirror JVM/lint/APK gate, the API 37.1 suite, and a compact Arabic/Darija/French offline UI pass before committing and updating this file.
 
 ## Session continuation procedure
 
@@ -439,3 +462,4 @@ Before ending a session:
 | 2026-12-03 | Offline medication/appointment/laboratory reminders, Room v3, reboot delivery, notification action, and centralized deletion | `f1193b0` | Completed; 89-task gate and all 12 API 37.1 tests passed; manual reboot/action/delete-all workflow passed |
 | 2026-12-03 | Offline water tracking, custom glasses, optional goals/reminders, Room v4, and centralized deletion | `d55d6c1` | Completed; 89-task gate and all 16 API 37.1 tests passed; manual persistence/delete-all workflow passed |
 | 2026-12-03 | Customizable daily health checklist, neutral progress/history, Room v5, and centralized deletion | `b7e2c30` | Completed; 89-task gate and all 20 API 37.1 tests passed; manual persistence/delete-all workflow passed |
+| 2026-12-03 | Source-verified offline health library, trilingual normalized search, favorites, and recent items | `4ce6023` | Completed; 89-task gate and all 22 API 37.1 tests passed; manual airplane-mode favorite/recent persistence passed |

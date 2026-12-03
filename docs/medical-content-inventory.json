@@ -372,10 +372,130 @@
       "id": "unsweetened-mint-tea", "status": "source_verified",
       "sourceIds": ["HCP-MOROCCAN-FOODS-2026", "WHO-HEALTHY-DIET-2026", "NIDDK-DIAB-HEALTHY-LIVING", "NICE-GOUT-NG219", "ACR-GOUT-2020", "NIDDK-CKD-LIQUIDS"],
       "languages": {"ar": "translation_review_pending", "ary": "translation_review_pending", "fr": "translation_review_pending"}
+    },
+    {
+      "id": "mackerel", "status": "source_verified",
+      "sourceIds": ["HCP-MOROCCAN-FOODS-2026", "WHO-HEALTHY-DIET-2026", "NIDDK-DIAB-HEALTHY-LIVING", "NICE-GOUT-NG219", "ACR-GOUT-2020", "NIDDK-CKD-LIQUIDS"],
+      "languages": {"ar": "translation_review_pending", "ary": "translation_review_pending", "fr": "translation_review_pending"}
+    },
+    {
+      "id": "anchovies", "status": "source_verified",
+      "sourceIds": ["HCP-MOROCCAN-FOODS-2026", "WHO-HEALTHY-DIET-2026", "NIDDK-DIAB-HEALTHY-LIVING", "NICE-GOUT-NG219", "ACR-GOUT-2020", "NIDDK-CKD-LIQUIDS"],
+      "languages": {"ar": "translation_review_pending", "ary": "translation_review_pending", "fr": "translation_review_pending"}
+    },
+    {
+      "id": "tuna", "status": "source_verified",
+      "sourceIds": ["HCP-MOROCCAN-FOODS-2026", "WHO-HEALTHY-DIET-2026", "NIDDK-DIAB-HEALTHY-LIVING", "NICE-GOUT-NG219", "ACR-GOUT-2020", "NIDDK-CKD-LIQUIDS"],
+      "languages": {"ar": "translation_review_pending", "ary": "translation_review_pending", "fr": "translation_review_pending"}
+    },
+    {
+      "id": "shrimp", "status": "source_verified",
+      "sourceIds": ["HCP-MOROCCAN-FOODS-2026", "WHO-HEALTHY-DIET-2026", "NIDDK-DIAB-HEALTHY-LIVING", "NICE-GOUT-NG219", "ACR-GOUT-2020", "NIDDK-CKD-LIQUIDS"],
+      "languages": {"ar": "translation_review_pending", "ary": "translation_review_pending", "fr": "translation_review_pending"}
+    },
+    {
+      "id": "chicken-preserved-lemon-tagine", "status": "source_verified",
+      "sourceIds": ["HCP-MOROCCAN-FOODS-2026", "WHO-HEALTHY-DIET-2026", "NIDDK-DIAB-HEALTHY-LIVING", "NICE-GOUT-NG219", "ACR-GOUT-2020", "NIDDK-CKD-LIQUIDS"],
+      "languages": {"ar": "translation_review_pending", "ary": "translation_review_pending", "fr": "translation_review_pending"}
+    },
+    {
+      "id": "turkey", "status": "source_verified",
+      "sourceIds": ["HCP-MOROCCAN-FOODS-2026", "WHO-HEALTHY-DIET-2026", "NIDDK-DIAB-HEALTHY-LIVING", "NICE-GOUT-NG219", "ACR-GOUT-2020", "NIDDK-CKD-LIQUIDS"],
+      "languages": {"ar": "translation_review_pending", "ary": "translation_review_pending", "fr": "translation_review_pending"}
+    },
+    {
+      "id": "potatoes", "status": "source_verified",
+      "sourceIds": ["HCP-MOROCCAN-FOODS-2026", "WHO-HEALTHY-DIET-2026", "NIDDK-DIAB-HEALTHY-LIVING", "NICE-GOUT-NG219", "ACR-GOUT-2020", "NIDDK-CKD-LIQUIDS"],
+      "languages": {"ar": "translation_review_pending", "ary": "translation_review_pending", "fr": "translation_review_pending"}
+    },
+    {
+      "id": "sweet-potatoes", "status": "source_verified",
+      "sourceIds": ["HCP-MOROCCAN-FOODS-2026", "WHO-HEALTHY-DIET-2026", "NIDDK-DIAB-HEALTHY-LIVING", "NICE-GOUT-NG219", "ACR-GOUT-2020", "NIDDK-CKD-LIQUIDS"],
+      "languages": {"ar": "translation_review_pending", "ary": "translation_review_pending", "fr": "translation_review_pending"}
+    },
+    {
+      "id": "pumpkin", "status": "source_verified",
+      "sourceIds": ["HCP-MOROCCAN-FOODS-2026", "WHO-HEALTHY-DIET-2026", "NIDDK-DIAB-HEALTHY-LIVING", "NICE-GOUT-NG219", "ACR-GOUT-2020", "NIDDK-CKD-LIQUIDS"],
+      "languages": {"ar": "translation_review_pending", "ary": "translation_review_pending", "fr": "translation_review_pending"}
+    },
+    {
+      "id": "cauliflower", "status": "source_verified",
+      "sourceIds": ["HCP-MOROCCAN-FOODS-2026", "WHO-HEALTHY-DIET-2026", "NIDDK-DIAB-HEALTHY-LIVING", "NICE-GOUT-NG219", "ACR-GOUT-2020", "NIDDK-CKD-LIQUIDS"],
+      "languages": {"ar": "translation_review_pending", "ary": "translation_review_pending", "fr": "translation_review_pending"}
+    },
+    {
+      "id": "cabbage", "status": "source_verified",
+      "sourceIds": ["HCP-MOROCCAN-FOODS-2026", "WHO-HEALTHY-DIET-2026", "NIDDK-DIAB-HEALTHY-LIVING", "NICE-GOUT-NG219", "ACR-GOUT-2020", "NIDDK-CKD-LIQUIDS"],
+      "languages": {"ar": "translation_review_pending", "ary": "translation_review_pending", "fr": "translation_review_pending"}
+    },
+    {
+      "id": "zucchini", "status": "source_verified",
+      "sourceIds": ["HCP-MOROCCAN-FOODS-2026", "WHO-HEALTHY-DIET-2026", "NIDDK-DIAB-HEALTHY-LIVING", "NICE-GOUT-NG219", "ACR-GOUT-2020", "NIDDK-CKD-LIQUIDS"],
+      "languages": {"ar": "translation_review_pending", "ary": "translation_review_pending", "fr": "translation_review_pending"}
+    },
+    {
+      "id": "green-beans", "status": "source_verified",
+      "sourceIds": ["HCP-MOROCCAN-FOODS-2026", "WHO-HEALTHY-DIET-2026", "NIDDK-DIAB-HEALTHY-LIVING", "NICE-GOUT-NG219", "ACR-GOUT-2020", "NIDDK-CKD-LIQUIDS"],
+      "languages": {"ar": "translation_review_pending", "ary": "translation_review_pending", "fr": "translation_review_pending"}
+    },
+    {
+      "id": "onions", "status": "source_verified",
+      "sourceIds": ["HCP-MOROCCAN-FOODS-2026", "WHO-HEALTHY-DIET-2026", "NIDDK-DIAB-HEALTHY-LIVING", "NICE-GOUT-NG219", "ACR-GOUT-2020", "NIDDK-CKD-LIQUIDS"],
+      "languages": {"ar": "translation_review_pending", "ary": "translation_review_pending", "fr": "translation_review_pending"}
+    },
+    {
+      "id": "bananas", "status": "source_verified",
+      "sourceIds": ["HCP-MOROCCAN-FOODS-2026", "WHO-HEALTHY-DIET-2026", "NIDDK-DIAB-HEALTHY-LIVING", "NICE-GOUT-NG219", "ACR-GOUT-2020", "NIDDK-CKD-LIQUIDS"],
+      "languages": {"ar": "translation_review_pending", "ary": "translation_review_pending", "fr": "translation_review_pending"}
+    },
+    {
+      "id": "grapes", "status": "source_verified",
+      "sourceIds": ["HCP-MOROCCAN-FOODS-2026", "WHO-HEALTHY-DIET-2026", "NIDDK-DIAB-HEALTHY-LIVING", "NICE-GOUT-NG219", "ACR-GOUT-2020", "NIDDK-CKD-LIQUIDS"],
+      "languages": {"ar": "translation_review_pending", "ary": "translation_review_pending", "fr": "translation_review_pending"}
+    },
+    {
+      "id": "pears", "status": "source_verified",
+      "sourceIds": ["HCP-MOROCCAN-FOODS-2026", "WHO-HEALTHY-DIET-2026", "NIDDK-DIAB-HEALTHY-LIVING", "NICE-GOUT-NG219", "ACR-GOUT-2020", "NIDDK-CKD-LIQUIDS"],
+      "languages": {"ar": "translation_review_pending", "ary": "translation_review_pending", "fr": "translation_review_pending"}
+    },
+    {
+      "id": "peaches", "status": "source_verified",
+      "sourceIds": ["HCP-MOROCCAN-FOODS-2026", "WHO-HEALTHY-DIET-2026", "NIDDK-DIAB-HEALTHY-LIVING", "NICE-GOUT-NG219", "ACR-GOUT-2020", "NIDDK-CKD-LIQUIDS"],
+      "languages": {"ar": "translation_review_pending", "ary": "translation_review_pending", "fr": "translation_review_pending"}
+    },
+    {
+      "id": "pomegranate", "status": "source_verified",
+      "sourceIds": ["HCP-MOROCCAN-FOODS-2026", "WHO-HEALTHY-DIET-2026", "NIDDK-DIAB-HEALTHY-LIVING", "NICE-GOUT-NG219", "ACR-GOUT-2020", "NIDDK-CKD-LIQUIDS"],
+      "languages": {"ar": "translation_review_pending", "ary": "translation_review_pending", "fr": "translation_review_pending"}
+    },
+    {
+      "id": "melon", "status": "source_verified",
+      "sourceIds": ["HCP-MOROCCAN-FOODS-2026", "WHO-HEALTHY-DIET-2026", "NIDDK-DIAB-HEALTHY-LIVING", "NICE-GOUT-NG219", "ACR-GOUT-2020", "NIDDK-CKD-LIQUIDS"],
+      "languages": {"ar": "translation_review_pending", "ary": "translation_review_pending", "fr": "translation_review_pending"}
+    },
+    {
+      "id": "dried-figs", "status": "source_verified",
+      "sourceIds": ["HCP-MOROCCAN-FOODS-2026", "WHO-HEALTHY-DIET-2026", "NIDDK-DIAB-HEALTHY-LIVING", "NICE-GOUT-NG219", "ACR-GOUT-2020", "NIDDK-CKD-LIQUIDS"],
+      "languages": {"ar": "translation_review_pending", "ary": "translation_review_pending", "fr": "translation_review_pending"}
+    },
+    {
+      "id": "unsweetened-coffee", "status": "source_verified",
+      "sourceIds": ["HCP-MOROCCAN-FOODS-2026", "WHO-HEALTHY-DIET-2026", "NIDDK-DIAB-HEALTHY-LIVING", "NICE-GOUT-NG219", "ACR-GOUT-2020", "NIDDK-CKD-LIQUIDS"],
+      "languages": {"ar": "translation_review_pending", "ary": "translation_review_pending", "fr": "translation_review_pending"}
+    },
+    {
+      "id": "tanjia-marrakchia", "status": "source_verified",
+      "sourceIds": ["HCP-MOROCCAN-FOODS-2026", "WHO-HEALTHY-DIET-2026", "NIDDK-DIAB-HEALTHY-LIVING", "NICE-GOUT-NG219", "ACR-GOUT-2020", "NIDDK-CKD-LIQUIDS"],
+      "languages": {"ar": "translation_review_pending", "ary": "translation_review_pending", "fr": "translation_review_pending"}
+    },
+    {
+      "id": "pastilla", "status": "source_verified",
+      "sourceIds": ["HCP-MOROCCAN-FOODS-2026", "WHO-HEALTHY-DIET-2026", "NIDDK-DIAB-HEALTHY-LIVING", "NICE-GOUT-NG219", "ACR-GOUT-2020", "NIDDK-CKD-LIQUIDS"],
+      "languages": {"ar": "translation_review_pending", "ary": "translation_review_pending", "fr": "translation_review_pending"}
     }
   ],
   "notes": [
-    "The first two food-catalog batches contain 48 source-verified entries with non-diagnostic, trilingual explanations.",
+    "The first three food-catalog batches contain 72 source-verified entries with non-diagnostic, trilingual explanations.",
     "Food colors are explanatory categories, never individualized prescriptions or universal forbidden/allowed labels.",
     "No item currently has clinically_reviewed status."
   ]

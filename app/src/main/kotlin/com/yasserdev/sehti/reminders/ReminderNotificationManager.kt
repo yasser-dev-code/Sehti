@@ -20,6 +20,7 @@ import com.yasserdev.sehti.domain.model.CareEventReminder
 import com.yasserdev.sehti.domain.model.CareEventType
 import com.yasserdev.sehti.domain.model.MedicationReminder
 import com.yasserdev.sehti.localization.reminderStringsFor
+import com.yasserdev.sehti.localization.waterStringsFor
 
 class ReminderNotificationManager(private val context: Context) {
     fun showMedication(
@@ -60,6 +61,16 @@ class ReminderNotificationManager(private val context: Context) {
             .setContentText(event.title)
             .build()
         notify(careNotificationId(event.id), notification)
+    }
+
+    fun showWater(reminderId: Long, language: AppLanguage) {
+        if (!canNotify()) return
+        val strings = waterStringsFor(language)
+        val notification = baseBuilder(language)
+            .setContentTitle(strings.notificationTitle)
+            .setContentText(strings.notificationBody)
+            .build()
+        notify(waterNotificationId(reminderId), notification)
     }
 
     private fun baseBuilder(language: AppLanguage): NotificationCompat.Builder {
@@ -104,7 +115,7 @@ class ReminderNotificationManager(private val context: Context) {
                 "Sehti reminders",
                 NotificationManager.IMPORTANCE_HIGH,
             ).apply {
-                description = "Local medication, appointment, and laboratory reminders"
+                description = "Local medication, appointment, laboratory, and water reminders"
                 lockscreenVisibility = Notification.VISIBILITY_PRIVATE
             },
         )
@@ -114,6 +125,7 @@ class ReminderNotificationManager(private val context: Context) {
         private const val CHANNEL_ID = "sehti_reminders"
         fun medicationNotificationId(id: Long): Int = stableId(id, 100_000)
         fun careNotificationId(id: Long): Int = stableId(id, 200_000)
+        fun waterNotificationId(id: Long): Int = stableId(id, 300_000)
         private fun stableId(id: Long, offset: Int): Int =
             offset + ((id xor (id ushr 32)).toInt() and 0x0FFFFFFF)
     }

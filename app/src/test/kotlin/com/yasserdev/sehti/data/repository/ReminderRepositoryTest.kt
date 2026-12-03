@@ -104,6 +104,9 @@ private class FakeReminderScheduler : ReminderScheduler {
         cancelledCareId = eventId
     }
 
+    override fun scheduleWater(reminderId: Long, triggerAt: Long, replaceExisting: Boolean) = Unit
+    override fun cancelWater(reminderId: Long) = Unit
+
     override fun cancelAll() = Unit
 }
 

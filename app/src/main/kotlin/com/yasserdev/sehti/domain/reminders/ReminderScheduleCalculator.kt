@@ -4,6 +4,13 @@ import com.yasserdev.sehti.domain.model.MedicationReminder
 import java.time.ZonedDateTime
 
 object ReminderScheduleCalculator {
+    fun nextDailyOccurrence(now: ZonedDateTime, minuteOfDay: Int): ZonedDateTime =
+        nextMedicationOccurrence(
+            now = now,
+            minuteOfDay = minuteOfDay,
+            daysOfWeekMask = MedicationReminder.EVERY_DAY_MASK,
+        )
+
     fun nextMedicationOccurrence(
         now: ZonedDateTime,
         minuteOfDay: Int,

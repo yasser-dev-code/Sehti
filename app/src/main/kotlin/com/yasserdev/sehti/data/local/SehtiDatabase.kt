@@ -13,14 +13,18 @@ import androidx.sqlite.db.SupportSQLiteDatabase
         MedicationReminderEntity::class,
         MedicationIntakeEntity::class,
         CareEventReminderEntity::class,
+        WaterIntakeEntity::class,
+        WaterGlassPresetEntity::class,
+        WaterReminderEntity::class,
     ],
-    version = 3,
+    version = 4,
     exportSchema = true,
 )
 abstract class SehtiDatabase : RoomDatabase() {
     abstract fun bloodGlucoseDao(): BloodGlucoseDao
     abstract fun goutDao(): GoutDao
     abstract fun reminderDao(): ReminderDao
+    abstract fun waterDao(): WaterDao
 
     companion object {
         val MIGRATION_1_2 = object : Migration(1, 2) {
@@ -109,6 +113,49 @@ abstract class SehtiDatabase : RoomDatabase() {
                 db.execSQL(
                     "CREATE INDEX IF NOT EXISTS `index_care_event_reminders_isActive` " +
                         "ON `care_event_reminders` (`isActive`)",
+                )
+            }
+        }
+
+        val MIGRATION_3_4 = object : Migration(3, 4) {
+            override fun migrate(db: SupportSQLiteDatabase) {
+                db.execSQL(
+                    """
+                    CREATE TABLE IF NOT EXISTS `water_intake_entries` (
+                        `id` INTEGER PRIMARY KEY AUTOINCREMENT NOT NULL,
+                        `amountMl` INTEGER NOT NULL,
+                        `consumedAt` INTEGER NOT NULL,
+                        `createdAt` INTEGER NOT NULL
+                    )
+                    """.trimIndent(),
+                )
+                db.execSQL(
+                    "CREATE INDEX IF NOT EXISTS `index_water_intake_entries_consumedAt` " +
+                        "ON `water_intake_entries` (`consumedAt`)",
+                )
+                db.execSQL(
+                    """
+                    CREATE TABLE IF NOT EXISTS `water_glass_presets` (
+                        `id` INTEGER PRIMARY KEY AUTOINCREMENT NOT NULL,
+                        `label` TEXT NOT NULL,
+                        `amountMl` INTEGER NOT NULL,
+                        `createdAt` INTEGER NOT NULL
+                    )
+                    """.trimIndent(),
+                )
+                db.execSQL(
+                    """
+                    CREATE TABLE IF NOT EXISTS `water_reminders` (
+                        `id` INTEGER PRIMARY KEY AUTOINCREMENT NOT NULL,
+                        `minuteOfDay` INTEGER NOT NULL,
+                        `isActive` INTEGER NOT NULL,
+                        `createdAt` INTEGER NOT NULL
+                    )
+                    """.trimIndent(),
+                )
+                db.execSQL(
+                    "CREATE INDEX IF NOT EXISTS `index_water_reminders_isActive` " +
+                        "ON `water_reminders` (`isActive`)",
                 )
             }
         }

@@ -4,6 +4,7 @@ import com.yasserdev.sehti.data.local.BloodGlucoseDao
 import com.yasserdev.sehti.data.local.BloodGlucoseEntity
 import com.yasserdev.sehti.data.local.GoutDao
 import com.yasserdev.sehti.data.local.ReminderDao
+import com.yasserdev.sehti.data.local.WaterDao
 import com.yasserdev.sehti.data.local.GoutFlareEntity
 import com.yasserdev.sehti.data.local.UricAcidEntity
 import com.yasserdev.sehti.domain.model.BloodGlucoseEntry
@@ -17,6 +18,7 @@ class HealthRepository(
     private val bloodGlucoseDao: BloodGlucoseDao,
     private val goutDao: GoutDao,
     private val reminderDao: ReminderDao? = null,
+    private val waterDao: WaterDao? = null,
 ) {
     val bloodGlucoseEntries: Flow<List<BloodGlucoseEntry>> = bloodGlucoseDao.observeAll()
         .map { entries -> entries.map(BloodGlucoseEntity::toDomain) }
@@ -70,6 +72,7 @@ class HealthRepository(
         bloodGlucoseDao.deleteAll()
         goutDao.deleteAll()
         reminderDao?.deleteAll()
+        waterDao?.deleteAll()
     }
 }
 

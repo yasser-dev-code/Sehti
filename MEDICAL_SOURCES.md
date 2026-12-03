@@ -161,6 +161,27 @@ Last source verification: **2026-12-02**
 - **Use:** Molecular weight (168.1103 g/mol) used to derive the journal conversion between mg/dL and µmol/L. The app stores uric acid normalized as mg/dL; `1 mg/dL = 10,000 / 168.1103 µmol/L`.
 - **Limits:** This is a unit conversion only. It does not supply a normal range, treatment target, or interpretation of a laboratory result.
 
+### Hydration tracking
+
+#### `NIDDK-CKD-LIQUIDS`
+
+- **Title:** Healthy Eating for Adults with Chronic Kidney Disease — Liquids
+- **Publisher:** U.S. National Institute of Diabetes and Digestive and Kidney Diseases
+- **URL:** https://www.niddk.nih.gov/health-information/kidney-disease/chronic-kidney-disease-ckd/healthy-eating-adults-chronic-kidney-disease
+- **Verified:** 2026-12-03
+- **Use:** Supports warning that some people with chronic kidney disease may need an individualized liquid limit and should ask their healthcare professional or renal dietitian how much liquid to have each day.
+- **Limits:** Sehti does not infer kidney function, prescribe a limit, or treat a user-entered water goal as medical advice.
+
+#### `NICE-HF-NG106-FLUIDS`
+
+- **Title:** Chronic heart failure in adults: diagnosis and management — Recommendations (NG106)
+- **Publisher:** National Institute for Health and Care Excellence
+- **URL:** https://www.nice.org.uk/guidance/ng106/chapter/Recommendations
+- **Published:** 2018; recommendations amended through 2025
+- **Verified:** 2026-12-03
+- **Use:** Supports individualized fluid guidance in heart failure. NICE advises against routine universal fluid restriction and identifies specific circumstances in which a clinician may recommend restriction or reduction.
+- **Limits:** Sehti provides neither a universal hydration target nor a universal restriction. Users with heart disease or a prescribed fluid plan are told to follow their care team.
+
 ### Morocco emergency services
 
 #### `MA-DGPC-15`

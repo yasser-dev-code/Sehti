@@ -41,6 +41,7 @@ fun HomeScreen(
     onOpenGlucoseJournal: () -> Unit,
     onOpenGoutJournal: () -> Unit,
     onOpenReminders: () -> Unit,
+    onOpenWater: () -> Unit,
     onOpenEmergency: () -> Unit,
 ) {
     val strings = LocalAppStrings.current
@@ -67,6 +68,13 @@ fun HomeScreen(
             strings.medicationsSummary,
             Color(0xFF4263EB),
             onOpenReminders,
+        ),
+        DashboardItem(
+            "و",
+            strings.water,
+            strings.waterSummary,
+            Color(0xFF0B7285),
+            onOpenWater,
         ),
         DashboardItem(
             "!",

@@ -4,12 +4,14 @@ import android.content.Context
 import androidx.datastore.preferences.core.booleanPreferencesKey
 import androidx.datastore.preferences.core.edit
 import androidx.datastore.preferences.core.floatPreferencesKey
+import androidx.datastore.preferences.core.intPreferencesKey
 import androidx.datastore.preferences.core.stringPreferencesKey
 import androidx.datastore.preferences.preferencesDataStore
 import com.yasserdev.sehti.domain.model.AppLanguage
 import com.yasserdev.sehti.domain.model.GlucoseTargetRange
 import com.yasserdev.sehti.domain.model.ThemeMode
 import com.yasserdev.sehti.domain.model.UserSettings
+import com.yasserdev.sehti.domain.model.MAX_WATER_AMOUNT_ML
 import java.io.IOException
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.catch
@@ -25,6 +27,7 @@ class PreferencesRepository(private val context: Context) {
         val acceptedDisclaimer = booleanPreferencesKey("accepted_disclaimer")
         val glucoseTargetLowerMgDl = floatPreferencesKey("glucose_target_lower_mg_dl")
         val glucoseTargetUpperMgDl = floatPreferencesKey("glucose_target_upper_mg_dl")
+        val waterGoalMl = intPreferencesKey("water_goal_ml")
     }
 
     val settings: Flow<UserSettings> = context.sehtiDataStore.data
@@ -46,6 +49,8 @@ class PreferencesRepository(private val context: Context) {
                     preferences[Keys.glucoseTargetLowerMgDl]?.toDouble(),
                     preferences[Keys.glucoseTargetUpperMgDl]?.toDouble(),
                 ),
+                waterGoalMl = preferences[Keys.waterGoalMl]
+                    ?.takeIf { it in 1..MAX_WATER_AMOUNT_ML },
             )
         }
 
@@ -77,7 +82,19 @@ class PreferencesRepository(private val context: Context) {
         }
     }
 
+    suspend fun setWaterGoalMl(goalMl: Int?) {
+        require(goalMl == null || goalMl in 1..MAX_WATER_AMOUNT_ML)
+        context.sehtiDataStore.edit { preferences ->
+            if (goalMl == null) preferences.remove(Keys.waterGoalMl)
+            else preferences[Keys.waterGoalMl] = goalMl
+        }
+    }
+
     suspend fun clearHealthPreferences() {
-        setGlucoseTargetRange(null)
+        context.sehtiDataStore.edit { preferences ->
+            preferences.remove(Keys.glucoseTargetLowerMgDl)
+            preferences.remove(Keys.glucoseTargetUpperMgDl)
+            preferences.remove(Keys.waterGoalMl)
+        }
     }
 }

@@ -24,6 +24,7 @@ import com.yasserdev.sehti.ui.screens.EmergencyScreen
 import com.yasserdev.sehti.ui.screens.OnboardingScreen
 import com.yasserdev.sehti.ui.screens.SettingsScreen
 import com.yasserdev.sehti.ui.screens.RemindersScreen
+import com.yasserdev.sehti.ui.screens.WaterTrackerScreen
 import com.yasserdev.sehti.ui.theme.SehtiTheme
 
 private const val HOME = "home"
@@ -32,6 +33,7 @@ private const val GLUCOSE_JOURNAL = "glucose_journal"
 private const val GOUT_JOURNAL = "gout_journal"
 private const val EMERGENCY = "emergency"
 private const val REMINDERS = "reminders"
+private const val WATER = "water"
 
 @Composable
 fun SehtiApp(viewModel: SehtiViewModel) {
@@ -74,6 +76,7 @@ fun SehtiApp(viewModel: SehtiViewModel) {
                             onOpenGlucoseJournal = { navController.navigate(GLUCOSE_JOURNAL) },
                             onOpenGoutJournal = { navController.navigate(GOUT_JOURNAL) },
                             onOpenReminders = { navController.navigate(REMINDERS) },
+                            onOpenWater = { navController.navigate(WATER) },
                             onOpenEmergency = { navController.navigate(EMERGENCY) },
                         )
                     }
@@ -132,6 +135,27 @@ fun SehtiApp(viewModel: SehtiViewModel) {
                             onAddCareEvent = viewModel::addCareEvent,
                             onUpdateCareEvent = viewModel::updateCareEvent,
                             onDeleteCareEvent = viewModel::deleteCareEvent,
+                            onBack = { navController.popBackStack() },
+                        )
+                    }
+                    composable(WATER) {
+                        WaterTrackerScreen(
+                            language = settings.language,
+                            intakes = viewModel.waterIntakes.collectAsStateWithLifecycle().value,
+                            glassPresets = viewModel.waterGlassPresets
+                                .collectAsStateWithLifecycle().value,
+                            reminders = viewModel.waterReminders.collectAsStateWithLifecycle().value,
+                            goalMl = settings.waterGoalMl,
+                            onSetGoal = viewModel::setWaterGoal,
+                            onAddIntake = viewModel::addWaterIntake,
+                            onUpdateIntake = viewModel::updateWaterIntake,
+                            onDeleteIntake = viewModel::deleteWaterIntake,
+                            onAddGlass = viewModel::addWaterGlass,
+                            onUpdateGlass = viewModel::updateWaterGlass,
+                            onDeleteGlass = viewModel::deleteWaterGlass,
+                            onAddReminder = viewModel::addWaterReminder,
+                            onUpdateReminder = viewModel::updateWaterReminder,
+                            onDeleteReminder = viewModel::deleteWaterReminder,
                             onBack = { navController.popBackStack() },
                         )
                     }

@@ -46,3 +46,22 @@ class CareEventReminderWorker(
         return Result.success()
     }
 }
+
+class WaterReminderWorker(
+    appContext: Context,
+    params: WorkerParameters,
+) : CoroutineWorker(appContext, params) {
+    override suspend fun doWork(): Result {
+        val id = inputData.getLong(WorkManagerReminderScheduler.KEY_ID, 0)
+        if (id <= 0) return Result.failure()
+        val app = applicationContext as SehtiApplication
+        val reminder = app.waterRepository.reminderById(id) ?: return Result.success()
+        if (!reminder.isActive) return Result.success()
+
+        val language = app.preferencesRepository.settings.first().language
+        val deliveredAt = System.currentTimeMillis()
+        ReminderNotificationManager(applicationContext).showWater(id, language)
+        app.waterRepository.rescheduleAfterDelivery(id, deliveredAt)
+        return Result.success()
+    }
+}

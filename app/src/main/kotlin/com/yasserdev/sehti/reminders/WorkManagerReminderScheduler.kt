@@ -51,6 +51,28 @@ class WorkManagerReminderScheduler(context: Context) : ReminderScheduler {
         workManager.cancelUniqueWork(careWorkName(eventId))
     }
 
+    override fun scheduleWater(
+        reminderId: Long,
+        triggerAt: Long,
+        replaceExisting: Boolean,
+    ) {
+        val request = OneTimeWorkRequestBuilder<WaterReminderWorker>()
+            .setInputData(Data.Builder().putLong(KEY_ID, reminderId).build())
+            .setInitialDelay(delayUntil(triggerAt), TimeUnit.MILLISECONDS)
+            .addTag(REMINDER_TAG)
+            .build()
+        workManager.enqueueUniqueWork(
+            waterWorkName(reminderId),
+            if (replaceExisting) ExistingWorkPolicy.REPLACE
+            else ExistingWorkPolicy.APPEND_OR_REPLACE,
+            request,
+        )
+    }
+
+    override fun cancelWater(reminderId: Long) {
+        workManager.cancelUniqueWork(waterWorkName(reminderId))
+    }
+
     override fun cancelAll() {
         workManager.cancelAllWorkByTag(REMINDER_TAG)
     }
@@ -60,6 +82,7 @@ class WorkManagerReminderScheduler(context: Context) : ReminderScheduler {
 
     private fun medicationWorkName(id: Long) = "sehti_medication_$id"
     private fun careWorkName(id: Long) = "sehti_care_event_$id"
+    private fun waterWorkName(id: Long) = "sehti_water_$id"
 
     companion object {
         const val KEY_ID = "reminder_id"

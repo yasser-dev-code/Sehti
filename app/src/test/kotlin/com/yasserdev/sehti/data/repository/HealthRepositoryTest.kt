@@ -9,6 +9,10 @@ import com.yasserdev.sehti.data.local.CareEventReminderEntity
 import com.yasserdev.sehti.data.local.MedicationIntakeEntity
 import com.yasserdev.sehti.data.local.MedicationReminderEntity
 import com.yasserdev.sehti.data.local.ReminderDao
+import com.yasserdev.sehti.data.local.WaterDao
+import com.yasserdev.sehti.data.local.WaterGlassPresetEntity
+import com.yasserdev.sehti.data.local.WaterIntakeEntity
+import com.yasserdev.sehti.data.local.WaterReminderEntity
 import com.yasserdev.sehti.domain.model.BloodGlucoseEntry
 import com.yasserdev.sehti.domain.model.MeasurementContext
 import kotlinx.coroutines.flow.Flow
@@ -55,7 +59,8 @@ class HealthRepositoryTest {
             ),
         )
         val reminderDao = FakeClearOnlyReminderDao()
-        val repository = HealthRepository(dao, goutDao, reminderDao)
+        val waterDao = FakeClearOnlyWaterDao()
+        val repository = HealthRepository(dao, goutDao, reminderDao, waterDao)
 
         repository.deleteAllHealthData()
 
@@ -68,7 +73,33 @@ class HealthRepositoryTest {
         assertEquals(1, reminderDao.deleteAllMedicationCalls)
         assertEquals(1, reminderDao.deleteAllHistoryCalls)
         assertEquals(1, reminderDao.deleteAllCareCalls)
+        assertEquals(1, waterDao.deleteAllIntakeCalls)
+        assertEquals(1, waterDao.deleteAllGlassCalls)
+        assertEquals(1, waterDao.deleteAllReminderCalls)
     }
+}
+
+private class FakeClearOnlyWaterDao : WaterDao {
+    var deleteAllIntakeCalls = 0
+    var deleteAllGlassCalls = 0
+    var deleteAllReminderCalls = 0
+
+    override fun observeIntakes(): Flow<List<WaterIntakeEntity>> = flowOf(emptyList())
+    override fun observeGlassPresets(): Flow<List<WaterGlassPresetEntity>> = flowOf(emptyList())
+    override fun observeReminders(): Flow<List<WaterReminderEntity>> = flowOf(emptyList())
+    override suspend fun reminderById(id: Long): WaterReminderEntity? = null
+    override suspend fun insertIntake(entry: WaterIntakeEntity): Long = error("unused")
+    override suspend fun updateIntake(entry: WaterIntakeEntity) = error("unused")
+    override suspend fun deleteIntake(entry: WaterIntakeEntity) = error("unused")
+    override suspend fun insertGlassPreset(entry: WaterGlassPresetEntity): Long = error("unused")
+    override suspend fun updateGlassPreset(entry: WaterGlassPresetEntity) = error("unused")
+    override suspend fun deleteGlassPreset(entry: WaterGlassPresetEntity) = error("unused")
+    override suspend fun insertReminder(entry: WaterReminderEntity): Long = error("unused")
+    override suspend fun updateReminder(entry: WaterReminderEntity) = error("unused")
+    override suspend fun deleteReminder(entry: WaterReminderEntity) = error("unused")
+    override suspend fun deleteAllIntakes() { deleteAllIntakeCalls += 1 }
+    override suspend fun deleteAllGlassPresets() { deleteAllGlassCalls += 1 }
+    override suspend fun deleteAllReminders() { deleteAllReminderCalls += 1 }
 }
 
 private class FakeClearOnlyReminderDao : ReminderDao {

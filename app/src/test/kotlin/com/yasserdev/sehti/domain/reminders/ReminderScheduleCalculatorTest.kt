@@ -8,6 +8,16 @@ import org.junit.Assert.assertEquals
 import org.junit.Test
 
 class ReminderScheduleCalculatorTest {
+    @Test
+    fun dailyOccurrenceMovesToTomorrowAfterTodaysTime() {
+        val now = ZonedDateTime.of(2026, 12, 3, 18, 30, 0, 0, zone)
+
+        val next = ReminderScheduleCalculator.nextDailyOccurrence(now, 8 * 60)
+
+        assertEquals(now.toLocalDate().plusDays(1), next.toLocalDate())
+        assertEquals(8, next.hour)
+    }
+
     private val zone = ZoneId.of("Africa/Casablanca")
 
     @Test

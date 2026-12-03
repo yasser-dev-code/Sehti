@@ -2,11 +2,13 @@ package com.yasserdev.sehti.ui.screens
 
 import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.ui.test.assertIsDisplayed
+import androidx.compose.ui.test.hasClickAction
 import androidx.compose.ui.test.hasScrollToIndexAction
 import androidx.compose.ui.test.hasText
 import androidx.compose.ui.test.junit4.v2.createComposeRule
 import androidx.compose.ui.test.onNodeWithText
-import androidx.compose.ui.test.performClick
+import androidx.compose.ui.semantics.SemanticsActions
+import androidx.compose.ui.test.performSemanticsAction
 import androidx.compose.ui.test.performScrollToNode
 import com.yasserdev.sehti.domain.model.AppLanguage
 import com.yasserdev.sehti.domain.model.MedicationReminder
@@ -94,9 +96,10 @@ class RemindersScreenTest {
             }
         }
 
+        val markTakenButton = hasText(strings.markTaken) and hasClickAction()
         composeRule.onNode(hasScrollToIndexAction())
-            .performScrollToNode(hasText(strings.markTaken))
-        composeRule.onNodeWithText(strings.markTaken).performClick()
+            .performScrollToNode(markTakenButton)
+        composeRule.onNode(markTakenButton).performSemanticsAction(SemanticsActions.OnClick)
         composeRule.runOnIdle { assertEquals(42L, markedId) }
     }
 }

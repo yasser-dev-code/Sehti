@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "lastVerified": "2026-12-01",
+  "lastVerified": "2026-12-03",
   "allowedReviewStates": [
     "research_pending",
     "source_verified",
@@ -56,6 +56,13 @@
       "topic": "emergency",
       "status": "source_verified",
       "sourceIds": ["ADA-SEVERE-HYPO", "CDC-DKA-2024", "NICE-GOUT-NG219", "NHS-GOUT", "NIDDK-DIAB-FOOT"],
+      "languages": {"ar": "translation_review_pending", "ary": "translation_review_pending", "fr": "translation_review_pending"}
+    },
+    {
+      "id": "water-tracker-safety-boundary",
+      "topic": "hydration",
+      "status": "source_verified",
+      "sourceIds": ["NIDDK-CKD-LIQUIDS", "NICE-HF-NG106-FLUIDS"],
       "languages": {"ar": "translation_review_pending", "ary": "translation_review_pending", "fr": "translation_review_pending"}
     }
   ],

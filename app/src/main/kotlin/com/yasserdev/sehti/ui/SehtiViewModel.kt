@@ -14,6 +14,9 @@ import com.yasserdev.sehti.domain.model.UserSettings
 import com.yasserdev.sehti.domain.model.CareEventReminder
 import com.yasserdev.sehti.domain.model.MedicationIntake
 import com.yasserdev.sehti.domain.model.MedicationReminder
+import com.yasserdev.sehti.domain.model.WaterGlassPreset
+import com.yasserdev.sehti.domain.model.WaterIntakeEntry
+import com.yasserdev.sehti.domain.model.WaterReminder
 import kotlinx.coroutines.flow.SharingStarted
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.map
@@ -29,6 +32,7 @@ class SehtiViewModel(application: Application) : AndroidViewModel(application) {
     private val repository = (application as SehtiApplication).preferencesRepository
     private val healthRepository = (application as SehtiApplication).healthRepository
     private val reminderRepository = (application as SehtiApplication).reminderRepository
+    private val waterRepository = (application as SehtiApplication).waterRepository
 
     val uiState: StateFlow<AppUiState> = repository.settings
         .map { AppUiState(isLoading = false, settings = it) }
@@ -75,6 +79,27 @@ class SehtiViewModel(application: Application) : AndroidViewModel(application) {
 
     val careEvents: StateFlow<List<CareEventReminder>> =
         reminderRepository.careEvents.stateIn(
+            scope = viewModelScope,
+            started = SharingStarted.WhileSubscribed(5_000),
+            initialValue = emptyList(),
+        )
+
+    val waterIntakes: StateFlow<List<WaterIntakeEntry>> =
+        waterRepository.intakes.stateIn(
+            scope = viewModelScope,
+            started = SharingStarted.WhileSubscribed(5_000),
+            initialValue = emptyList(),
+        )
+
+    val waterGlassPresets: StateFlow<List<WaterGlassPreset>> =
+        waterRepository.glassPresets.stateIn(
+            scope = viewModelScope,
+            started = SharingStarted.WhileSubscribed(5_000),
+            initialValue = emptyList(),
+        )
+
+    val waterReminders: StateFlow<List<WaterReminder>> =
+        waterRepository.reminders.stateIn(
             scope = viewModelScope,
             started = SharingStarted.WhileSubscribed(5_000),
             initialValue = emptyList(),
@@ -160,6 +185,42 @@ class SehtiViewModel(application: Application) : AndroidViewModel(application) {
         reminderRepository.deleteCareEvent(event)
     }
 
+    fun addWaterIntake(entry: WaterIntakeEntry) = viewModelScope.launch {
+        waterRepository.addIntake(entry)
+    }
+
+    fun updateWaterIntake(entry: WaterIntakeEntry) = viewModelScope.launch {
+        waterRepository.updateIntake(entry)
+    }
+
+    fun deleteWaterIntake(entry: WaterIntakeEntry) = viewModelScope.launch {
+        waterRepository.deleteIntake(entry)
+    }
+
+    fun addWaterGlass(preset: WaterGlassPreset) = viewModelScope.launch {
+        waterRepository.addGlassPreset(preset)
+    }
+
+    fun updateWaterGlass(preset: WaterGlassPreset) = viewModelScope.launch {
+        waterRepository.updateGlassPreset(preset)
+    }
+
+    fun deleteWaterGlass(preset: WaterGlassPreset) = viewModelScope.launch {
+        waterRepository.deleteGlassPreset(preset)
+    }
+
+    fun addWaterReminder(reminder: WaterReminder) = viewModelScope.launch {
+        waterRepository.addReminder(reminder)
+    }
+
+    fun updateWaterReminder(reminder: WaterReminder) = viewModelScope.launch {
+        waterRepository.updateReminder(reminder)
+    }
+
+    fun deleteWaterReminder(reminder: WaterReminder) = viewModelScope.launch {
+        waterRepository.deleteReminder(reminder)
+    }
+
     fun deleteAllHealthData(onComplete: () -> Unit = {}) = viewModelScope.launch {
         healthRepository.deleteAllHealthData()
         reminderRepository.cancelAllScheduledReminders()
@@ -169,5 +230,9 @@ class SehtiViewModel(application: Application) : AndroidViewModel(application) {
 
     fun setGlucoseTargetRange(targetRange: GlucoseTargetRange?) = viewModelScope.launch {
         repository.setGlucoseTargetRange(targetRange)
+    }
+
+    fun setWaterGoal(goalMl: Int?) = viewModelScope.launch {
+        repository.setWaterGoalMl(goalMl)
     }
 }

@@ -18,4 +18,5 @@ data class UserSettings(
     val fontScale: Float = 1f,
     val acceptedDisclaimer: Boolean = false,
     val glucoseTargetRange: GlucoseTargetRange? = null,
+    val waterGoalMl: Int? = null,
 )

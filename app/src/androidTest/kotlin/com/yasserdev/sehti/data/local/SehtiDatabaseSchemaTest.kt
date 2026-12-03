@@ -150,9 +150,61 @@ class SehtiDatabaseSchemaTest {
         }
     }
 
+    @Test
+    fun migrationFromThreeToFourPreservesRemindersAndCreatesWaterTables() {
+        migrationHelper.createDatabase(MIGRATION_THREE_FOUR_DATABASE, 3).use { database ->
+            database.execSQL(
+                """
+                INSERT INTO medication_reminders
+                    (id, medicationName, prescribedDose, minuteOfDay, daysOfWeekMask,
+                     isActive, createdAt)
+                VALUES
+                    (8, 'Preserved medicine', 'Prescribed dose', 480, 127, 1, 11000)
+                """.trimIndent(),
+            )
+        }
+
+        migrationHelper.runMigrationsAndValidate(
+            MIGRATION_THREE_FOUR_DATABASE,
+            4,
+            true,
+            SehtiDatabase.MIGRATION_3_4,
+        ).use { database ->
+            database.query("SELECT medicationName FROM medication_reminders WHERE id = 8").use { cursor ->
+                check(cursor.moveToFirst())
+                check(cursor.getString(0) == "Preserved medicine")
+            }
+            database.execSQL(
+                """
+                INSERT INTO water_intake_entries (id, amountMl, consumedAt, createdAt)
+                VALUES (1, 250, 12000, 11000)
+                """.trimIndent(),
+            )
+            database.execSQL(
+                """
+                INSERT INTO water_glass_presets (id, label, amountMl, createdAt)
+                VALUES (1, 'Glass', 220, 11000)
+                """.trimIndent(),
+            )
+            database.execSQL(
+                """
+                INSERT INTO water_reminders (id, minuteOfDay, isActive, createdAt)
+                VALUES (1, 600, 1, 11000)
+                """.trimIndent(),
+            )
+            listOf("water_intake_entries", "water_glass_presets", "water_reminders").forEach { table ->
+                database.query("SELECT COUNT(*) FROM $table").use { cursor ->
+                    check(cursor.moveToFirst())
+                    check(cursor.getInt(0) == 1)
+                }
+            }
+        }
+    }
+
     private companion object {
         const val TEST_DATABASE = "sehti-schema-test"
         const val MIGRATION_DATABASE = "sehti-migration-1-2-test"
         const val MIGRATION_TWO_THREE_DATABASE = "sehti-migration-2-3-test"
+        const val MIGRATION_THREE_FOUR_DATABASE = "sehti-migration-3-4-test"
     }
 }

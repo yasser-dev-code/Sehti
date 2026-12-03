@@ -25,7 +25,10 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
+import com.yasserdev.sehti.domain.model.AppLanguage
+import com.yasserdev.sehti.domain.model.EducationTopic
 import com.yasserdev.sehti.localization.LocalAppStrings
+import com.yasserdev.sehti.localization.educationStringsFor
 
 private data class DashboardItem(
     val marker: String,
@@ -37,7 +40,10 @@ private data class DashboardItem(
 
 @Composable
 fun HomeScreen(
+    language: AppLanguage,
     onOpenSettings: () -> Unit,
+    onOpenEducation: (EducationTopic) -> Unit,
+    onOpenSavedArticles: () -> Unit,
     onOpenGlucoseJournal: () -> Unit,
     onOpenGoutJournal: () -> Unit,
     onOpenReminders: () -> Unit,
@@ -46,22 +52,46 @@ fun HomeScreen(
     onOpenEmergency: () -> Unit,
 ) {
     val strings = LocalAppStrings.current
+    val educationStrings = educationStringsFor(language)
     val cards = listOf(
-        DashboardItem("س", strings.diabetes, strings.diabetesSummary, Color(0xFF0B7285)),
+        DashboardItem(
+            "س",
+            strings.diabetes,
+            strings.diabetesSummary,
+            Color(0xFF0B7285),
+        ) { onOpenEducation(EducationTopic.DIABETES) },
         DashboardItem(
             "ن",
             strings.gout,
             strings.goutSummary,
             Color(0xFF7B61A8),
-            onOpenGoutJournal,
+        ) { onOpenEducation(EducationTopic.GOUT) },
+        DashboardItem(
+            "غ",
+            strings.nutrition,
+            strings.nutritionSummary,
+            Color(0xFF087F5B),
+        ) { onOpenEducation(EducationTopic.COMBINED) },
+        DashboardItem(
+            "★",
+            strings.saved,
+            educationStrings.savedSummary,
+            Color(0xFF9C6B00),
+            onOpenSavedArticles,
         ),
-        DashboardItem("غ", strings.nutrition, strings.nutritionSummary, Color(0xFF087F5B)),
         DashboardItem(
             "م",
             strings.tracking,
             strings.trackingSummary,
             Color(0xFFC56A15),
             onOpenGlucoseJournal,
+        ),
+        DashboardItem(
+            "ن+",
+            strings.goutJournal,
+            strings.goutJournalSubtitle,
+            Color(0xFF7048A8),
+            onOpenGoutJournal,
         ),
         DashboardItem(
             "د",

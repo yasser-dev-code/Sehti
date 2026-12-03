@@ -4,7 +4,11 @@
 
 Sehti is an educational health companion. Its content is **not clinically validated**, does not diagnose, and does not replace individualized care. Source verification is not the same as clinical review. Before any public claim of clinical reliability, all medical content and translations require independent review by appropriately qualified health professionals familiar with diabetes, gout, kidney disease, nutrition, emergency care, and Moroccan practice.
 
-Last source verification: **2026-12-02**
+Last source verification: **2026-12-03**
+
+## Bundled educational-content batch
+
+The first offline library batch contains six original, source-linked articles: diabetes overview, hypoglycemia, diabetes foot care, gout overview, gout-flare red flags, and combined diabetes/gout kidney-and-hydration considerations. The WHO, NIDDK, NICE, NHS, and ACR pages listed below were re-opened and checked on 2026-12-03 before the summaries were bundled. Every translation remains `translation_review_pending`, every article is visibly labeled as not independently clinically reviewed, and external source links are optional because the full summaries are packaged in the APK.
 
 ## Editorial method
 
@@ -38,7 +42,7 @@ Last source verification: **2026-12-02**
 - **Publisher:** World Health Organization
 - **URL:** https://www.who.int/news-room/fact-sheets/detail/diabetes/
 - **Updated:** 2026-11-11
-- **Verified:** 2026-12-01
+- **Verified:** 2026-12-03
 - **Use:** Overview, types, common symptoms, complications, prevention context for type 2 diabetes, diagnosis and treatment overview.
 - **Limits:** Global overview; not a substitute for individualized targets or national treatment pathways.
 
@@ -74,7 +78,7 @@ Last source verification: **2026-12-02**
 - **Title:** Low Blood Glucose (Hypoglycemia)
 - **Publisher:** U.S. National Institute of Diabetes and Digestive and Kidney Diseases
 - **URL:** https://www.niddk.nih.gov/health-information/diabetes/overview/preventing-problems/low-blood-glucose-hypoglycemia
-- **Verified:** 2026-12-01
+- **Verified:** 2026-12-03
 - **Use:** Causes, symptoms, risk factors, severe hypoglycemia, and the requirement to follow a personal treatment plan.
 - **Limits:** Thresholds and actions can differ by person; emergency instructions must be reconciled with the 2026 ADA standard and clinically reviewed.
 
@@ -83,7 +87,7 @@ Last source verification: **2026-12-02**
 - **Title:** Diabetes & Foot Problems
 - **Publisher:** U.S. National Institute of Diabetes and Digestive and Kidney Diseases
 - **URL:** https://www.niddk.nih.gov/health-information/diabetes/overview/preventing-problems/foot-problems
-- **Verified:** 2026-12-01
+- **Verified:** 2026-12-03
 - **Use:** Foot-risk explanation, daily care principles, and reasons to seek professional care.
 
 #### `CDC-DKA-2024`
@@ -113,7 +117,7 @@ Last source verification: **2026-12-02**
 - **Publisher:** National Institute for Health and Care Excellence
 - **URL:** https://www.nice.org.uk/guidance/ng219/chapter/Recommendations
 - **Published:** 2022-06-09
-- **Verified:** 2026-12-01
+- **Verified:** 2026-12-03
 - **Use:** Symptoms and differential diagnosis, septic-joint warning, flare management context, urate-lowering therapy as long-term care, treat-to-target context, comorbidity and referral qualifications.
 - **Limits:** UK care pathway and prescribing context; Sehti must not recommend starting, stopping, or dosing medicines.
 
@@ -132,7 +136,7 @@ Last source verification: **2026-12-02**
 - **Publisher:** American College of Rheumatology
 - **URL:** https://rheumatology.org/Portals/0/Files/Gout-Fact-Sheet.pdf
 - **Updated:** 2025-02
-- **Verified:** 2026-12-01
+- **Verified:** 2026-12-03
 - **Use:** Patient-facing overview and relationship with kidney/cardiovascular health.
 
 #### `EULAR-GOUT-LAY`
@@ -148,7 +152,7 @@ Last source verification: **2026-12-02**
 - **Title:** Gout
 - **Publisher:** UK National Health Service
 - **URL:** https://www.nhs.uk/conditions/gout/
-- **Verified:** 2026-12-01
+- **Verified:** 2026-12-03
 - **Use:** Plain-language symptoms, common triggers, flare self-care alongside prescribed treatment, and urgent warning for a hot swollen joint with fever/systemic illness.
 - **Limits:** UK emergency pathways/numbers must not be reproduced in the Moroccan app.
 

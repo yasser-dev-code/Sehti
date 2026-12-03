@@ -14,7 +14,11 @@ import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.navigation.compose.NavHost
 import androidx.navigation.compose.composable
 import androidx.navigation.compose.rememberNavController
+import androidx.navigation.NavType
+import androidx.navigation.navArgument
+import com.yasserdev.sehti.data.content.EducationCatalog
 import com.yasserdev.sehti.domain.model.AppLanguage
+import com.yasserdev.sehti.domain.model.EducationTopic
 import com.yasserdev.sehti.localization.LocalAppStrings
 import com.yasserdev.sehti.localization.stringsFor
 import com.yasserdev.sehti.ui.screens.HomeScreen
@@ -26,6 +30,8 @@ import com.yasserdev.sehti.ui.screens.SettingsScreen
 import com.yasserdev.sehti.ui.screens.RemindersScreen
 import com.yasserdev.sehti.ui.screens.WaterTrackerScreen
 import com.yasserdev.sehti.ui.screens.DailyChecklistScreen
+import com.yasserdev.sehti.ui.screens.EducationArticleScreen
+import com.yasserdev.sehti.ui.screens.EducationLibraryScreen
 import com.yasserdev.sehti.ui.theme.SehtiTheme
 
 private const val HOME = "home"
@@ -36,6 +42,8 @@ private const val EMERGENCY = "emergency"
 private const val REMINDERS = "reminders"
 private const val WATER = "water"
 private const val CHECKLIST = "checklist"
+private const val EDUCATION = "education/{topic}/{favoritesOnly}"
+private const val ARTICLE = "article/{articleId}"
 
 @Composable
 fun SehtiApp(viewModel: SehtiViewModel) {
@@ -74,7 +82,14 @@ fun SehtiApp(viewModel: SehtiViewModel) {
                 NavHost(navController = navController, startDestination = HOME) {
                     composable(HOME) {
                         HomeScreen(
+                            language = settings.language,
                             onOpenSettings = { navController.navigate(SETTINGS) },
+                            onOpenEducation = { topic ->
+                                navController.navigate("education/${topic.name}/false")
+                            },
+                            onOpenSavedArticles = {
+                                navController.navigate("education/all/true")
+                            },
                             onOpenGlucoseJournal = { navController.navigate(GLUCOSE_JOURNAL) },
                             onOpenGoutJournal = { navController.navigate(GOUT_JOURNAL) },
                             onOpenReminders = { navController.navigate(REMINDERS) },
@@ -174,6 +189,52 @@ fun SehtiApp(viewModel: SehtiViewModel) {
                             onSetCompleted = viewModel::setChecklistTaskCompleted,
                             onBack = { navController.popBackStack() },
                         )
+                    }
+                    composable(
+                        route = EDUCATION,
+                        arguments = listOf(
+                            navArgument("topic") { type = NavType.StringType },
+                            navArgument("favoritesOnly") { type = NavType.BoolType },
+                        ),
+                    ) { backStackEntry ->
+                        val topic = backStackEntry.arguments
+                            ?.getString("topic")
+                            ?.takeUnless { it == "all" }
+                            ?.let(EducationTopic::valueOf)
+                        val favoritesOnly = backStackEntry.arguments
+                            ?.getBoolean("favoritesOnly")
+                            ?: false
+                        EducationLibraryScreen(
+                            language = settings.language,
+                            favoriteIds = settings.favoriteArticleIds,
+                            recentIds = settings.recentArticleIds,
+                            initialTopic = topic,
+                            initialFavoritesOnly = favoritesOnly,
+                            onToggleFavorite = viewModel::toggleFavoriteArticle,
+                            onOpenArticle = { articleId ->
+                                navController.navigate("article/$articleId")
+                            },
+                            onBack = { navController.popBackStack() },
+                        )
+                    }
+                    composable(
+                        route = ARTICLE,
+                        arguments = listOf(
+                            navArgument("articleId") { type = NavType.StringType },
+                        ),
+                    ) { backStackEntry ->
+                        val articleId = backStackEntry.arguments?.getString("articleId")
+                        val article = articleId?.let(EducationCatalog::article)
+                        if (article != null) {
+                            EducationArticleScreen(
+                                language = settings.language,
+                                article = article,
+                                isFavorite = article.id in settings.favoriteArticleIds,
+                                onToggleFavorite = viewModel::toggleFavoriteArticle,
+                                onViewed = viewModel::recordArticleViewed,
+                                onBack = { navController.popBackStack() },
+                            )
+                        }
                     }
                 }
             }

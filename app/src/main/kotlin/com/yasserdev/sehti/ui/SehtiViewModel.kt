@@ -273,4 +273,12 @@ class SehtiViewModel(application: Application) : AndroidViewModel(application) {
     fun setWaterGoal(goalMl: Int?) = viewModelScope.launch {
         repository.setWaterGoalMl(goalMl)
     }
+
+    fun toggleFavoriteArticle(articleId: String) = viewModelScope.launch {
+        repository.toggleFavoriteArticle(articleId)
+    }
+
+    fun recordArticleViewed(articleId: String) = viewModelScope.launch {
+        repository.recordArticleViewed(articleId)
+    }
 }

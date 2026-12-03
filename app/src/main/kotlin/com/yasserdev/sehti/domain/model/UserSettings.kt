@@ -19,4 +19,6 @@ data class UserSettings(
     val acceptedDisclaimer: Boolean = false,
     val glucoseTargetRange: GlucoseTargetRange? = null,
     val waterGoalMl: Int? = null,
+    val favoriteArticleIds: Set<String> = emptySet(),
+    val recentArticleIds: List<String> = emptyList(),
 )

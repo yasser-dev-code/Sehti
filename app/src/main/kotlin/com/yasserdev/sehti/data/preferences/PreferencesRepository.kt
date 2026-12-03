@@ -6,6 +6,7 @@ import androidx.datastore.preferences.core.edit
 import androidx.datastore.preferences.core.floatPreferencesKey
 import androidx.datastore.preferences.core.intPreferencesKey
 import androidx.datastore.preferences.core.stringPreferencesKey
+import androidx.datastore.preferences.core.stringSetPreferencesKey
 import androidx.datastore.preferences.preferencesDataStore
 import com.yasserdev.sehti.domain.model.AppLanguage
 import com.yasserdev.sehti.domain.model.GlucoseTargetRange
@@ -28,6 +29,8 @@ class PreferencesRepository(private val context: Context) {
         val glucoseTargetLowerMgDl = floatPreferencesKey("glucose_target_lower_mg_dl")
         val glucoseTargetUpperMgDl = floatPreferencesKey("glucose_target_upper_mg_dl")
         val waterGoalMl = intPreferencesKey("water_goal_ml")
+        val favoriteArticleIds = stringSetPreferencesKey("favorite_article_ids")
+        val recentArticleIds = stringPreferencesKey("recent_article_ids")
     }
 
     val settings: Flow<UserSettings> = context.sehtiDataStore.data
@@ -51,6 +54,14 @@ class PreferencesRepository(private val context: Context) {
                 ),
                 waterGoalMl = preferences[Keys.waterGoalMl]
                     ?.takeIf { it in 1..MAX_WATER_AMOUNT_ML },
+                favoriteArticleIds = preferences[Keys.favoriteArticleIds].orEmpty(),
+                recentArticleIds = preferences[Keys.recentArticleIds]
+                    .orEmpty()
+                    .lineSequence()
+                    .filter(String::isNotBlank)
+                    .distinct()
+                    .take(MAX_RECENT_ARTICLES)
+                    .toList(),
             )
         }
 
@@ -90,11 +101,38 @@ class PreferencesRepository(private val context: Context) {
         }
     }
 
+    suspend fun toggleFavoriteArticle(articleId: String) {
+        require(articleId.isNotBlank() && '\n' !in articleId)
+        context.sehtiDataStore.edit { preferences ->
+            val updated = preferences[Keys.favoriteArticleIds].orEmpty().toMutableSet()
+            if (!updated.add(articleId)) updated.remove(articleId)
+            preferences[Keys.favoriteArticleIds] = updated
+        }
+    }
+
+    suspend fun recordArticleViewed(articleId: String) {
+        require(articleId.isNotBlank() && '\n' !in articleId)
+        context.sehtiDataStore.edit { preferences ->
+            val existing = preferences[Keys.recentArticleIds]
+                .orEmpty()
+                .lineSequence()
+                .filter(String::isNotBlank)
+                .filterNot { it == articleId }
+                .toList()
+            preferences[Keys.recentArticleIds] =
+                (listOf(articleId) + existing).take(MAX_RECENT_ARTICLES).joinToString("\n")
+        }
+    }
+
     suspend fun clearHealthPreferences() {
         context.sehtiDataStore.edit { preferences ->
             preferences.remove(Keys.glucoseTargetLowerMgDl)
             preferences.remove(Keys.glucoseTargetUpperMgDl)
             preferences.remove(Keys.waterGoalMl)
         }
+    }
+
+    private companion object {
+        const val MAX_RECENT_ARTICLES = 10
     }
 }

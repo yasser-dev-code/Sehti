@@ -6,13 +6,13 @@ This file is the authoritative handoff record for continuing Sehti development i
 
 - **Last updated:** 2026-12-03 (Africa/Casablanca)
 - **Project path:** `C:\Users\yasse\Desktop\Sehti`
-- **Current phase:** Phase 2 — verified core foundation and journal expansion; manual gout milestone complete
-- **Overall status:** Paused at the user's request; repository is saved and safe to resume from this file
+- **Current phase:** Phase 2 — core health records and reminders; medication/care-event reminder milestone complete
+- **Overall status:** Active development; reminder implementation and compact-device validation are complete, with the water tracker next
 - **Application version target:** 1.0.0 (`versionCode` 1)
 - **Application ID:** `com.yasserdev.sehti`
 - **Minimum Android version:** Android 8.0 / API 26
 - **Primary device target:** Samsung Galaxy A03s (SM-A037F/DS)
-- **Latest implementation commit:** `f6f4e79` — `feat: add gout analytics calendar and CSV export`
+- **Latest implementation commit:** `f1193b0` — `feat: add offline medication and care reminders`
 
 ## Completed features and tasks
 
@@ -153,6 +153,19 @@ This file is the authoritative handoff record for continuing Sehti development i
 - Verified both external exports remained outside app deletion: the earlier 156-byte glucose CSV and the 211-byte gout CSV. The gout CSV remained byte-for-byte identical at the recorded SHA-256.
 - No application source changed during this milestone.
 
+### Milestone 12 — offline medication and care-event reminders (2026-12-03)
+
+- Added trilingual medication reminders with user-entered medication name, prescribed dose, reminder time, daily or selected-weekday recurrence, enable/disable, edit/delete, and an on-device intake history. Sehti does not infer, recommend, modify, substitute, or stop any dose.
+- Added trilingual one-time appointment and laboratory reminders with user-entered title, date/time, notes, edit, and deletion.
+- Added Android 13+ runtime notification permission handling, a private lock-screen notification surface with generic localized public text, and a localized medication action that records the dose as taken without opening the app.
+- Implemented local-only scheduling through uniquely named one-time WorkManager jobs. Medication workers calculate and enqueue the next occurrence only after delivery; appointment/laboratory workers remain one-time. The UI explicitly warns that Android/Samsung battery optimization or Doze can delay delivery and that Sehti must not be the sole reminder for critical care.
+- Advanced Room from schema 2 to 3 with explicit `MIGRATION_2_3`, exported schema 3, medication reminder/intake tables, and a care-event table. The migration is device-tested and preserves all existing glucose/gout data.
+- Extended centralized delete-all to erase medication reminders, intake history, appointments, and laboratory reminders and to cancel every tagged Sehti reminder job while preserving disclaimer acceptance, language, theme, and font size.
+- Added schedule-calculation, repository, localization, DAO, migration, and compact Compose tests. The complete JVM/lint/debug/debug-AndroidTest gate passed, and the API 37.1 device suite passed all 12 tests.
+- Manually created fictional appointment, laboratory, and medication reminders on the 720 × 1280 low-memory AVD; edited the medication, rebooted before delivery, and verified WorkManager restored the jobs and delivered the edited French notification at 10:38.
+- Exercised the notification's `Marquer comme pris` action and verified a 10:39 intake-history record, then individually deleted the laboratory event. Central delete-all removed the remaining medication, appointment, and intake history; all Sehti WorkManager jobs and fictional notifications disappeared, while French/dark/large preferences remained.
+- Created implementation checkpoint commit `f1193b0`.
+
 ## Environment audit
 
 | Component | Observed state | Notes |
@@ -190,6 +203,7 @@ The current Compose 1.13 artifacts require compile SDK 37.1 or newer. Platform 3
 - Gout flares and uric-acid laboratory results use separate Room tables because they have different fields, validation, timelines, and future analytics/export needs. A flare records joint, 0–10 pain severity, swelling, notes, and start time; a uric-acid row records normalized value, notes, and measurement time.
 - Uric acid is stored as mg/dL and may be entered or displayed as mg/dL or µmol/L. The conversion is derived from NIST's molecular weight of 168.1103 g/mol (`1 mg/dL = 10,000 / 168.1103 µmol/L`). This is a unit conversion only; the app does not define a normal range, interpret a result, or recommend a treatment target.
 - Room schema version 2 is the first real migration. `MIGRATION_1_2` only creates the two gout-related tables and is covered by an on-device test that validates the exported schema and proves an existing glucose row survives unchanged. Destructive fallback migrations remain prohibited for private health data.
+- Room schema version 3 adds medication reminders, medication intake history, and appointment/laboratory reminders. `MIGRATION_2_3` creates only these tables and indexes, is validated against exported schema 3 on-device, and preserves existing data. Destructive fallback migrations remain prohibited.
 - Gout analytics use only locally recorded data and the same fixed retrospective periods as glucose (24 hours, 7 days, and 30 days). They report descriptive counts/averages/extrema only; no application threshold, normal range, diagnostic color, or treatment advice is applied.
 - The gout calendar is a rolling 28-day local-date view rather than a diagnostic heat map. It distinguishes flare and laboratory events with localized markers/counts and exposes full per-day counts through semantics.
 - Gout export uses one combined CSV with an explicit `record_type` column so chronology is preserved across flares and laboratory results. Uric acid exports in normalized mg/dL, while user-entered text receives the same formula-injection mitigation as glucose export.
@@ -199,7 +213,10 @@ The current Compose 1.13 artifacts require compile SDK 37.1 or newer. Platform 3
 - Glucose target ranges are optional, have no application-supplied default, and are stored in normalized mg/dL. They are user-entered records of clinician-defined goals, not app recommendations.
 - Trend charts use only local journal data, fixed retrospective windows (24 hours, 7 days, and 30 days), and a Compose Canvas implementation with no third-party chart dependency.
 - The packaged APK may retain WorkManager's local scheduling permissions (`WAKE_LOCK`, `ACCESS_NETWORK_STATE`, `RECEIVE_BOOT_COMPLETED`, and `FOREGROUND_SERVICE`). `ACCESS_NETWORK_STATE` only observes connectivity; the APK deliberately omits `INTERNET`, so it cannot open network sockets through normal Android APIs.
+- Medication recurrence uses a chain of uniquely named one-time WorkManager requests instead of periodic work or exact alarms. This supports daily/selected-weekday schedules and reboot persistence without requesting exact-alarm privileges; delivery is intentionally documented as inexact because Android/Samsung battery policy may delay background work.
+- Reminder notifications use `VISIBILITY_PRIVATE` plus a generic localized public version so medication name/dose are hidden on a privacy-restricted lock screen. Notification data and action history remain local in Room.
 - Codex build verification uses a fresh `%TEMP%` project mirror, a persistent read-mostly dependency cache, `--no-build-cache`, and a mirror-local `ANDROID_USER_HOME`. The authoritative source remains `C:\Users\yasse\Desktop\Sehti`.
+- In disposable virtualized build mirrors, AAPT2 must be pointed at the verified cached executable with `-Pandroid.aapt2FromMavenOverride=...\aapt2-9.5.0-16666295-windows\aapt2.exe`; otherwise Windows denies execution from the virtualized transform copy. This is a Codex sandbox workaround, not a project change.
 - AndroidTest resolves dependencies consistently with the debug target. The debug and AndroidTest configurations therefore align `kotlinx.serialization` to 1.8.1, the version requested by Room 2.8.5's migration helper, instead of accepting Lifecycle's older 1.7.3 runtime.
 - Device APKs built in disposable mirrors must reuse the local-only debug keystore at `C:\Users\yasse\Documents\Codex\2026-12-01\create-and-regularly-update-a-progress\work\sehti-stable-debug\debug.keystore` by copying it into the mirror's `ANDROID_USER_HOME`. This avoids signature churn during emulator updates. The key is not part of the project, is not release material, and must never be committed.
 - In the Codex sandbox, Gradle's Java child cannot execute the SDK `adb.exe` even though direct ADB commands are permitted. Device validation therefore builds both APKs with Gradle, then installs them and invokes `AndroidJUnitRunner` directly through ADB. This is an environment workaround, not an application behavior change.
@@ -268,11 +285,17 @@ The current Compose 1.13 artifacts require compile SDK 37.1 or newer. Platform 3
 - Real gout SAF export: passed. `sehti-gout-2026-12-03.csv` is 211 bytes with UTF-8 BOM, correct combined rows/UTC timestamps/normalized mg/dL value, and SHA-256 `FD2195087D130E285E052B721B0CB59F403C8E8779085A4EEECBE609AC2B453A`.
 - User-confirmed centralized delete-all follow-up: passed for the populated gout tables. Empty summaries/calendar/histories and disabled export were verified after a 4.255-second cold restart; French/dark/large/disclaimer preferences and both external CSVs were preserved.
 - A fresh 2026-12-03 regression rerun was attempted without source changes. The Codex sandbox made persistent checkout directories read-only to Gradle's Java child; a disposable mirror reached Kotlin compilation and debug signing, then failed because the default `.android` directory was also Java-read-only. A final attempt to redirect `ANDROID_USER_HOME` was stopped after the interactive PowerShell host itself hit a console-buffer access error. This is recorded as an environment-only incomplete rerun, not a passing test and not an application regression; the latest complete automated gates above remain the authoritative results for commit `f6f4e79`.
+- Reminder regression gate: `testDebugUnitTest lintDebug assembleDebug assembleDebugAndroidTest` passed in 4m 50s with 89 tasks executed. Coverage includes next-occurrence calculations, repository scheduling/cancellation/history, trilingual safety strings, centralized deletion, Room reminder CRUD, schema 2→3 migration, and compact reminder UI reachability.
+- Reminder debug APK: 15,299,731 bytes; SHA-256 `5E2416FF73DAFFDE33C6461740BB273FBAE5D9E644F3D7D1FBD8ACDEA867C1F5`. AndroidTest APK SHA-256: `2EFFF34A918DA75AFF6CB5B05F24FF87845BD892D395484083DCC46ECF717A4F`.
+- The first reminder instrumentation run found only an ambiguous generic scroll selector in the new compact horizontal controls. The selector now requires `hasScrollToIndexAction()`; the rebuilt API 37.1 suite passed `OK (12 tests)` in 40.91 seconds.
+- Real version-2 app upgrade/cold launch: passed in 8.235 seconds with the stable local debug signature. Room migrated to version 3 without destructive reset.
+- Manual reboot/delivery test: passed. The edited medication reminder fired after emulator reboot, its private notification carried the localized prescribed-dose prefix and mark-taken action, and the next WorkManager job was scheduled for the following day.
+- Manual notification-action and deletion test: passed. The action inserted the intake-history row and dismissed the notification; individual care-event deletion worked; centralized delete-all left all three reminder sections empty, canceled all Sehti jobs/notifications, and preserved French/dark/large preferences.
 
 ### Not yet run
 
 - Release build/signing verification.
-- TalkBack/semantics and physical low-end performance validation remain. The complete fictional glucose workflow—including responsive font/localization extremes, Darija, edit-and-save, two-point 24-hour statistics, target save/remove, real CSV content, user-confirmed delete-all, preference preservation, restart persistence, emergency dialer, and airplane mode—is verified on the compact API 37.1 AVD. The complete fictional gout workflow, real SAF export inspection, and confirmed delete-all follow-up are also verified on that AVD.
+- TalkBack/semantics and physical low-end performance validation remain. The complete fictional glucose, gout/export, and reminder/reboot/notification/delete-all workflows are verified on the compact API 37.1 AVD.
 - Accessibility, performance, and low-memory validation.
 - Dependency/license/security audits.
 
@@ -284,8 +307,6 @@ No unexecuted test is considered passing.
 2. **Codex emulator/ADB sandbox boundary:** the configured AVD boots when started from Android Studio, but direct shell launch cannot access Windows Hypervisor Platform, and Gradle's sandboxed Java child cannot execute `adb.exe`. Direct ADB install/instrument commands are verified as a working test path. Normal local Android Studio execution should not have this restriction.
 3. **Release signing credentials:** no release keystore/password has been provided. Do not create or commit signing secrets without a secure user-approved flow. This blocks only the final signed release.
 4. **Independent medical review:** content may be researched and source-verified, but it must not be described as clinically reviewed until a qualified healthcare professional completes that review.
-5. **Codex Java-write sandbox for fresh Gradle reruns:** Gradle's Java child currently sees persistent checkouts and the default `.android` directory as non-writable even when shell access is granted. Disposable `%TEMP%` mirrors work through compilation; the next session should copy the stable local debug keystore into a transient `ANDROID_USER_HOME` in one non-interactive command before running the gate. This does not affect normal Android Studio builds and no source failure was observed.
-
 There are currently no known source-compilation, unit-test, lint, or debug-assembly blockers.
 
 ## Remaining tasks and priorities
@@ -297,7 +318,7 @@ There are currently no known source-compilation, unit-test, lint, or debug-assem
 - [x] Create the Gradle/Android project and confirm a debug build with unit tests and lint.
 - [x] Implement the initial design system, app shell, navigation, localization framework, Arabic default, RTL/LTR switching, theme modes, and font scaling.
 - [x] Implement onboarding and the medical disclaimer in Arabic, natural Moroccan Darija, and French.
-- [x] Design Room entities/DAOs and DataStore preferences with migrations and backup exclusions. (Room schema 2 and an explicit, device-tested 1→2 data-preserving migration are now committed; every future schema change still requires its own exported schema and migration test.)
+- [x] Design Room entities/DAOs and DataStore preferences with migrations and backup exclusions. (Room schema 3 and explicit, device-tested 1→2 and 2→3 data-preserving migrations are committed; every future schema change still requires its own exported schema and migration test.)
 - [x] Add privacy controls and confirmed deletion for every current health-record table; preserve non-health accessibility/language preferences.
 - [x] Establish medical-source methodology, content inventory, review statuses, and per-claim references before broad content authoring.
 - [x] Implement the first emergency guidance screen after verifying Morocco-specific numbers through authoritative sources. (Independent clinical/translation review and user-configured contacts remain.)
@@ -306,7 +327,7 @@ There are currently no known source-compilation, unit-test, lint, or debug-assem
 
 - [x] Blood glucose journal, validated unit conversions, charts, edit/delete, targets, and CSV export. (Source, unit/lint/build gates, all four API 37.1 tests, the full fictional-data workflow, SAF export content, delete-all preservation, and the compact three-language/font/theme matrix pass. TalkBack and physical-device performance remain cross-cutting P2 work.)
 - [x] Gout flare/uric-acid journal, history, calendar, charts, and export. (Trilingual CRUD/history, units, Room v2 migration, centralized deletion, descriptive trends/chart, rolling calendar, privacy-safe combined CSV, full fictional-data workflow, real SAF inspection, and post-wipe preservation checks pass on the compact API 37.1 AVD. TalkBack and physical-device performance remain cross-cutting P2 work.)
-- [ ] Medication, appointment, and laboratory reminders with local notifications and history.
+- [x] Medication, appointment, and laboratory reminders with local notifications and history. (Trilingual CRUD, prescription-only safety boundary, WorkManager recurrence/reboot persistence, private notification surface, mark-taken history, Room v3 migration, compact UI/device tests, manual reboot delivery, and centralized cancellation/deletion all pass.)
 - [ ] Water intake tracker with user-defined goals and cautions.
 - [ ] Customizable daily health checklist with non-judgmental progress/history.
 
@@ -336,11 +357,11 @@ There are currently no known source-compilation, unit-test, lint, or debug-assem
 
 ## Exact next steps
 
-1. Do not resume development until the user explicitly asks to continue. At that point, read this file and inspect Git status/log before changing anything.
-2. Begin the medication/appointment/laboratory reminder vertical slice using local-only scheduling and notification history. Store only user-entered prescribed dose/instructions; Sehti must never recommend or infer a dose.
-3. Add the required explicit Room migration/exported schema and extend centralized delete-all for reminder history before considering the reminder milestone complete.
-4. Run focused JVM tests, build both debug APKs in one disposable `%TEMP%` mirror with `ANDROID_HOME`, a transient `GRADLE_USER_HOME`, and a transient `ANDROID_USER_HOME` containing a copy of the existing local-only stable debug keystore; then install/run instrumentation directly through ADB if Gradle cannot invoke it.
-5. After reminders are verified and committed, continue with the water tracker and daily checklist. Continue medical/nutrition content only with per-claim citations and explicit review status.
+1. Implement the offline water-intake tracker with an optional user-defined goal, neutral progress/history, editable/deletable entries, and clear cautions that fluid needs or restrictions must come from the user's clinician, especially with kidney/heart conditions.
+2. Add any required Room schema migration/export and extend centralized delete-all before declaring the water milestone complete.
+3. Add focused domain/repository/localization/Room/Compose coverage, run the full disposable-mirror regression gate, and validate the fictional workflow on the compact AVD.
+4. After the water milestone is committed, implement the customizable daily health checklist with non-judgmental progress and local history using the same migration/deletion/test discipline.
+5. Continue medical/nutrition content only with per-claim citations and explicit review status; do not label content clinically reviewed without qualified review.
 
 ## Session continuation procedure
 
@@ -371,3 +392,4 @@ Before ending a session:
 | 2026-12-02 | Offline gout/uric-acid CRUD journal, Room schema 2, and data-preserving 1→2 migration | `e173b97` | Completed; 89-task regression gate and all 7 API 37.1 device tests passed |
 | 2026-12-02 | Threshold-free gout analytics/chart, rolling calendar, and combined SAF CSV export | `f6f4e79` | Implemented; 74-task regression gate and all 8 API 37.1 device tests passed |
 | 2026-12-03 | Manual fictional gout workflow, real SAF export inspection, and confirmed delete-all preservation | `f6f4e79` + progress checkpoint | Completed; all manual checks passed, fresh automated rerun environment-blocked after compilation began |
+| 2026-12-03 | Offline medication/appointment/laboratory reminders, Room v3, reboot delivery, notification action, and centralized deletion | `f1193b0` | Completed; 89-task gate and all 12 API 37.1 tests passed; manual reboot/action/delete-all workflow passed |

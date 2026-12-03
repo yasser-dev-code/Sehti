@@ -6,13 +6,13 @@ This file is the authoritative handoff record for continuing Sehti development i
 
 - **Last updated:** 2026-12-03 (Africa/Casablanca)
 - **Project path:** `C:\Users\yasse\Desktop\Sehti`
-- **Current phase:** Phase 2 — core health records and reminders; medication/care-event reminder milestone complete
-- **Overall status:** Active development; reminder implementation and compact-device validation are complete, with the water tracker next
+- **Current phase:** Phase 2 — core health records and daily self-management; offline water milestone complete
+- **Overall status:** Active development; water tracking and compact-device validation are complete, with the customizable daily checklist next
 - **Application version target:** 1.0.0 (`versionCode` 1)
 - **Application ID:** `com.yasserdev.sehti`
 - **Minimum Android version:** Android 8.0 / API 26
 - **Primary device target:** Samsung Galaxy A03s (SM-A037F/DS)
-- **Latest implementation commit:** `f1193b0` — `feat: add offline medication and care reminders`
+- **Latest implementation commit:** `d55d6c1` — `feat: add offline water tracking and reminders`
 
 ## Completed features and tasks
 
@@ -166,6 +166,21 @@ This file is the authoritative handoff record for continuing Sehti development i
 - Exercised the notification's `Marquer comme pris` action and verified a 10:39 intake-history record, then individually deleted the laboratory event. Central delete-all removed the remaining medication, appointment, and intake history; all Sehti WorkManager jobs and fictional notifications disappeared, while French/dark/large preferences remained.
 - Created implementation checkpoint commit `f1193b0`.
 
+### Milestone 13 — offline water tracking, custom glasses, and optional reminders (2026-12-03)
+
+- Added a trilingual offline water tracker with manual timestamped entries, edit/delete, local-date grouping, daily totals, and a lightweight progress indicator.
+- Added reusable user-defined glass names/sizes with add/edit/delete and one-tap intake recording. No default glass or intake quantity is presented as medical advice.
+- Added an optional user-entered daily goal in DataStore. The app has no universal hydration goal and explicitly says the value must come from the user's clinician/care team; deleting health data removes the goal while preserving language/theme/font preferences.
+- Added multiple optional daily water reminder times with enable/disable, edit/delete, localized notifications, reboot-persistent WorkManager scheduling, and the same inexact-delivery/battery behavior as the reminder infrastructure.
+- Added source-verified kidney/heart safety wording: NIDDK supports individualized fluid limits for some people with chronic kidney disease, while NICE advises against routine universal restriction in heart failure and identifies clinician-directed exceptions. The app therefore neither prescribes an intake target nor a restriction.
+- Advanced Room from schema 3 to 4 with water-intake, glass-preset, and water-reminder tables plus explicit `MIGRATION_3_4` and exported schema 4. The on-device migration test preserves an existing medication reminder.
+- Extended centralized delete-all to erase all water entries, glass presets, reminders, and the optional goal and to cancel scheduled water jobs.
+- Added water analytics, repository/scheduler, localization, DAO, migration, and compact Compose tests. The complete 89-task JVM/lint/debug/debug-AndroidTest gate passed, and the API 37.1 suite passed all 16 tests.
+- Manually entered a fictional clinician-supplied 1,600 ml goal, created a 220 ml fictional glass, recorded 220 ml plus a manual 180 ml entry, and verified the 400/1,600 ml progress and timestamped daily history on the 720 × 1280 low-memory AVD.
+- Added a fictional 10:00 water reminder and verified the pending `WaterReminderWorker` job. After a 1.745-second cold launch, goal, glass, history, and reminder remained available.
+- Central delete-all removed the goal, both entries, custom glass, and water reminder; the WorkManager job disappeared and every water section returned to its empty state while French/dark/large preferences remained.
+- Created implementation checkpoint commit `d55d6c1`.
+
 ## Environment audit
 
 | Component | Observed state | Notes |
@@ -204,6 +219,7 @@ The current Compose 1.13 artifacts require compile SDK 37.1 or newer. Platform 3
 - Uric acid is stored as mg/dL and may be entered or displayed as mg/dL or µmol/L. The conversion is derived from NIST's molecular weight of 168.1103 g/mol (`1 mg/dL = 10,000 / 168.1103 µmol/L`). This is a unit conversion only; the app does not define a normal range, interpret a result, or recommend a treatment target.
 - Room schema version 2 is the first real migration. `MIGRATION_1_2` only creates the two gout-related tables and is covered by an on-device test that validates the exported schema and proves an existing glucose row survives unchanged. Destructive fallback migrations remain prohibited for private health data.
 - Room schema version 3 adds medication reminders, medication intake history, and appointment/laboratory reminders. `MIGRATION_2_3` creates only these tables and indexes, is validated against exported schema 3 on-device, and preserves existing data. Destructive fallback migrations remain prohibited.
+- Room schema version 4 adds separate tables for water intake, reusable glass presets, and optional reminder times. `MIGRATION_3_4` creates only those tables/indexes and is validated on-device against exported schema 4 while preserving existing reminder data.
 - Gout analytics use only locally recorded data and the same fixed retrospective periods as glucose (24 hours, 7 days, and 30 days). They report descriptive counts/averages/extrema only; no application threshold, normal range, diagnostic color, or treatment advice is applied.
 - The gout calendar is a rolling 28-day local-date view rather than a diagnostic heat map. It distinguishes flare and laboratory events with localized markers/counts and exposes full per-day counts through semantics.
 - Gout export uses one combined CSV with an explicit `record_type` column so chronology is preserved across flares and laboratory results. Uric acid exports in normalized mg/dL, while user-entered text receives the same formula-injection mitigation as glucose export.
@@ -215,6 +231,8 @@ The current Compose 1.13 artifacts require compile SDK 37.1 or newer. Platform 3
 - The packaged APK may retain WorkManager's local scheduling permissions (`WAKE_LOCK`, `ACCESS_NETWORK_STATE`, `RECEIVE_BOOT_COMPLETED`, and `FOREGROUND_SERVICE`). `ACCESS_NETWORK_STATE` only observes connectivity; the APK deliberately omits `INTERNET`, so it cannot open network sockets through normal Android APIs.
 - Medication recurrence uses a chain of uniquely named one-time WorkManager requests instead of periodic work or exact alarms. This supports daily/selected-weekday schedules and reboot persistence without requesting exact-alarm privileges; delivery is intentionally documented as inexact because Android/Samsung battery policy may delay background work.
 - Reminder notifications use `VISIBILITY_PRIVATE` plus a generic localized public version so medication name/dose are hidden on a privacy-restricted lock screen. Notification data and action history remain local in Room.
+- Water goals are optional user data, not application recommendations. They live in DataStore for reactive UI state but are included in centralized health-data deletion; glass sizes and intake/reminder history live in Room. Progress never labels an incomplete day as failure.
+- Water reminders are user-selected daily times implemented through the same uniquely named one-time WorkManager chain as medication recurrence. They are optional, use neutral language, and never instruct a user to exceed a clinician-prescribed fluid plan.
 - Codex build verification uses a fresh `%TEMP%` project mirror, a persistent read-mostly dependency cache, `--no-build-cache`, and a mirror-local `ANDROID_USER_HOME`. The authoritative source remains `C:\Users\yasse\Desktop\Sehti`.
 - In disposable virtualized build mirrors, AAPT2 must be pointed at the verified cached executable with `-Pandroid.aapt2FromMavenOverride=...\aapt2-9.5.0-16666295-windows\aapt2.exe`; otherwise Windows denies execution from the virtualized transform copy. This is a Codex sandbox workaround, not a project change.
 - AndroidTest resolves dependencies consistently with the debug target. The debug and AndroidTest configurations therefore align `kotlinx.serialization` to 1.8.1, the version requested by Room 2.8.5's migration helper, instead of accepting Lifecycle's older 1.7.3 runtime.
@@ -291,6 +309,12 @@ The current Compose 1.13 artifacts require compile SDK 37.1 or newer. Platform 3
 - Real version-2 app upgrade/cold launch: passed in 8.235 seconds with the stable local debug signature. Room migrated to version 3 without destructive reset.
 - Manual reboot/delivery test: passed. The edited medication reminder fired after emulator reboot, its private notification carried the localized prescribed-dose prefix and mark-taken action, and the next WorkManager job was scheduled for the following day.
 - Manual notification-action and deletion test: passed. The action inserted the intake-history row and dismissed the notification; individual care-event deletion worked; centralized delete-all left all three reminder sections empty, canceled all Sehti jobs/notifications, and preserved French/dark/large preferences.
+- Water focused gate: `testDebugUnitTest compileDebugAndroidTestKotlin` passed in 1m 23s with 39 tasks executed and generated exported Room schema 4 (identity hash `a926e9f161aa3849dae959d9b5b84bbb`).
+- Water full regression gate: `testDebugUnitTest lintDebug assembleDebug assembleDebugAndroidTest` passed in 3m 7s with 89 tasks executed. Coverage includes local-day grouping/totals, intake/glass CRUD, reminder scheduling/cancellation, source-bounded trilingual safety copy, centralized deletion, real Room CRUD, schema 3→4 migration, and compact screen reachability/actions.
+- Water debug APK: 15,398,035 bytes; SHA-256 `9626A7DA8AA095A47BDDAD7AEB5BF5BA6347DF89BF1B7C2F9724584959BEDF72`. Final AndroidTest APK: 1,211,432 bytes; SHA-256 `50E8CEDB0F6A4B73997675945C9437F05F4BC909DCF11C6227D2BD0D887657B1`.
+- The first expanded device run passed all four new water/migration tests but exposed a touch-injection flake in the existing medication action inside a horizontal scroll row. The test now calls the button's Compose `SemanticsActions.OnClick` directly; application code was unchanged.
+- Final expanded API 37.1 suite: passed. `AndroidJUnitRunner` reported `OK (16 tests)` in 27.996 seconds.
+- Manual fictional water workflow: passed for optional clinician-supplied goal, custom glass, one-tap and manual intake, progress/history, optional reminder scheduling, 1.745-second cold-restart persistence, centralized deletion/job cancellation, and preference preservation.
 
 ### Not yet run
 
@@ -318,7 +342,7 @@ There are currently no known source-compilation, unit-test, lint, or debug-assem
 - [x] Create the Gradle/Android project and confirm a debug build with unit tests and lint.
 - [x] Implement the initial design system, app shell, navigation, localization framework, Arabic default, RTL/LTR switching, theme modes, and font scaling.
 - [x] Implement onboarding and the medical disclaimer in Arabic, natural Moroccan Darija, and French.
-- [x] Design Room entities/DAOs and DataStore preferences with migrations and backup exclusions. (Room schema 3 and explicit, device-tested 1→2 and 2→3 data-preserving migrations are committed; every future schema change still requires its own exported schema and migration test.)
+- [x] Design Room entities/DAOs and DataStore preferences with migrations and backup exclusions. (Room schema 4 and explicit, device-tested 1→2, 2→3, and 3→4 data-preserving migrations are committed; every future schema change still requires its own exported schema and migration test.)
 - [x] Add privacy controls and confirmed deletion for every current health-record table; preserve non-health accessibility/language preferences.
 - [x] Establish medical-source methodology, content inventory, review statuses, and per-claim references before broad content authoring.
 - [x] Implement the first emergency guidance screen after verifying Morocco-specific numbers through authoritative sources. (Independent clinical/translation review and user-configured contacts remain.)
@@ -328,7 +352,7 @@ There are currently no known source-compilation, unit-test, lint, or debug-assem
 - [x] Blood glucose journal, validated unit conversions, charts, edit/delete, targets, and CSV export. (Source, unit/lint/build gates, all four API 37.1 tests, the full fictional-data workflow, SAF export content, delete-all preservation, and the compact three-language/font/theme matrix pass. TalkBack and physical-device performance remain cross-cutting P2 work.)
 - [x] Gout flare/uric-acid journal, history, calendar, charts, and export. (Trilingual CRUD/history, units, Room v2 migration, centralized deletion, descriptive trends/chart, rolling calendar, privacy-safe combined CSV, full fictional-data workflow, real SAF inspection, and post-wipe preservation checks pass on the compact API 37.1 AVD. TalkBack and physical-device performance remain cross-cutting P2 work.)
 - [x] Medication, appointment, and laboratory reminders with local notifications and history. (Trilingual CRUD, prescription-only safety boundary, WorkManager recurrence/reboot persistence, private notification surface, mark-taken history, Room v3 migration, compact UI/device tests, manual reboot delivery, and centralized cancellation/deletion all pass.)
-- [ ] Water intake tracker with user-defined goals and cautions.
+- [x] Water intake tracker with user-defined goals and cautions. (Trilingual manual CRUD, custom glass sizes, daily totals/history/progress, optional daily reminders, Room v4 migration, NIDDK/NICE safety boundary, compact automated/device tests, cold-restart persistence, and centralized deletion all pass.)
 - [ ] Customizable daily health checklist with non-judgmental progress/history.
 
 ### P1 — educational content and discovery
@@ -357,11 +381,11 @@ There are currently no known source-compilation, unit-test, lint, or debug-assem
 
 ## Exact next steps
 
-1. Implement the offline water-intake tracker with an optional user-defined goal, neutral progress/history, editable/deletable entries, and clear cautions that fluid needs or restrictions must come from the user's clinician, especially with kidney/heart conditions.
-2. Add any required Room schema migration/export and extend centralized delete-all before declaring the water milestone complete.
-3. Add focused domain/repository/localization/Room/Compose coverage, run the full disposable-mirror regression gate, and validate the fictional workflow on the compact AVD.
-4. After the water milestone is committed, implement the customizable daily health checklist with non-judgmental progress and local history using the same migration/deletion/test discipline.
-5. Continue medical/nutrition content only with per-claim citations and explicit review status; do not label content clinically reviewed without qualified review.
+1. Implement the customizable offline daily health checklist with user-created tasks, optional neutral built-in examples, per-day completion state, non-judgmental progress, and local history.
+2. Do not automatically enable anxiety-inducing notifications, penalties, streak-loss language, or medical-frequency recommendations. Any medication/glucose task must say to follow the user's prescribed/advised plan.
+3. Add the required Room schema migration/export and extend centralized delete-all before declaring the checklist milestone complete.
+4. Add focused domain/repository/localization/Room/Compose coverage, run the full disposable-mirror regression gate, and validate a fictional workflow on the compact AVD.
+5. After the checklist is committed, begin the source-linked offline educational-content foundation and global trilingual search. Continue medical/nutrition content only with per-claim citations and explicit review status.
 
 ## Session continuation procedure
 
@@ -393,3 +417,4 @@ Before ending a session:
 | 2026-12-02 | Threshold-free gout analytics/chart, rolling calendar, and combined SAF CSV export | `f6f4e79` | Implemented; 74-task regression gate and all 8 API 37.1 device tests passed |
 | 2026-12-03 | Manual fictional gout workflow, real SAF export inspection, and confirmed delete-all preservation | `f6f4e79` + progress checkpoint | Completed; all manual checks passed, fresh automated rerun environment-blocked after compilation began |
 | 2026-12-03 | Offline medication/appointment/laboratory reminders, Room v3, reboot delivery, notification action, and centralized deletion | `f1193b0` | Completed; 89-task gate and all 12 API 37.1 tests passed; manual reboot/action/delete-all workflow passed |
+| 2026-12-03 | Offline water tracking, custom glasses, optional goals/reminders, Room v4, and centralized deletion | `d55d6c1` | Completed; 89-task gate and all 16 API 37.1 tests passed; manual persistence/delete-all workflow passed |

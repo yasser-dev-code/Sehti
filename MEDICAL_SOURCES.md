@@ -8,7 +8,7 @@ Last source verification: **2026-12-03**
 
 ## Bundled educational-content batch
 
-The first offline library batch contains six original, source-linked articles: diabetes overview, hypoglycemia, diabetes foot care, gout overview, gout-flare red flags, and combined diabetes/gout kidney-and-hydration considerations. The WHO, NIDDK, NICE, NHS, and ACR pages listed below were re-opened and checked on 2026-12-03 before the summaries were bundled. Every translation remains `translation_review_pending`, every article is visibly labeled as not independently clinically reviewed, and external source links are optional because the full summaries are packaged in the APK.
+The offline library currently contains ten original, source-linked articles. The first batch covers diabetes overview, hypoglycemia, foot care, gout overview, gout-flare red flags, and combined diabetes/gout kidney-and-hydration considerations. The second batch adds glucose monitoring and HbA1c, hyperglycemia/DKA red flags, long-term gout treatment, and combined-condition balanced eating. The WHO, NIDDK, CDC, NICE, NHS, and ACR pages listed below were opened and checked on 2026-12-03 before the summaries were bundled. Every translation remains `translation_review_pending`, every article is visibly labeled as not independently clinically reviewed, and external source links are optional because the full summaries are packaged in the APK.
 
 ## Editorial method
 
@@ -96,9 +96,38 @@ The first offline library batch contains six original, source-linked articles: d
 - **Publisher:** U.S. Centers for Disease Control and Prevention
 - **URL:** https://www.cdc.gov/diabetes/about/diabetic-ketoacidosis.html
 - **Updated:** 2024-05-15
-- **Verified:** 2026-12-01
+- **Verified:** 2026-12-03
 - **Use:** DKA warning symptoms and the need for immediate emergency treatment.
 - **Limits:** The page names U.S. emergency pathways; Sehti substitutes the verified Moroccan numbers and does not copy U.S. phone numbers.
+
+#### `NIDDK-A1C`
+
+- **Title:** The A1C Test & Diabetes
+- **Publisher:** U.S. National Institute of Diabetes and Digestive and Kidney Diseases
+- **URL:** https://www.niddk.nih.gov/health-information/diagnostic-tests/a1c-test
+- **Verified:** 2026-12-03
+- **Use:** Difference between an approximately three-month A1C average and point-in-time glucose readings, diagnostic limitations, and factors that can make A1C inaccurate.
+- **Limits:** Sehti does not diagnose diabetes or supply an A1C target; interpretation and testing frequency remain individualized by a healthcare professional.
+
+#### `CDC-GLUCOSE-MONITORING-2024`
+
+- **Title:** Monitoring Your Blood Sugar
+- **Publisher:** U.S. Centers for Disease Control and Prevention
+- **URL:** https://www.cdc.gov/diabetes/diabetes-testing/monitoring-blood-sugar.html
+- **Updated:** 2024-05-15
+- **Verified:** 2026-12-03
+- **Use:** Point-in-time monitoring, contextual notes, equipment hygiene, and the need for an individualized schedule and target range.
+- **Limits:** The page includes population-level example ranges. Sehti deliberately does not turn them into a default target and tells users to follow their own care plan.
+
+#### `NIDDK-DIAB-HEALTHY-LIVING`
+
+- **Title:** Healthy Living with Diabetes
+- **Publisher:** U.S. National Institute of Diabetes and Digestive and Kidney Diseases
+- **URL:** https://www.niddk.nih.gov/health-information/diabetes/overview/healthy-living-with-diabetes
+- **Last reviewed:** 2023-10
+- **Verified:** 2026-12-03
+- **Use:** Individualized meal planning, portions, carbohydrate awareness, low/no-added-sugar drinks, activity, and medication-dependent hypoglycemia qualifications.
+- **Limits:** Food timing, carbohydrate methods, activity, weight, and fluids depend on medicines and other health conditions. Sehti provides principles, not a prescribed meal plan.
 
 #### `ADA-SEVERE-HYPO`
 

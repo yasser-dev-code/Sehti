@@ -13,28 +13,28 @@
       "id": "diabetes-overview",
       "topic": "diabetes",
       "status": "source_verified",
-      "sourceIds": ["WHO-DIAB-2026", "WHO-DIAB-QA-2026", "ADA-SOC-2026"],
+      "sourceIds": ["WHO-DIAB-2026"],
       "languages": {"ar": "translation_review_pending", "ary": "translation_review_pending", "fr": "translation_review_pending"}
     },
     {
       "id": "diabetes-hypoglycemia",
       "topic": "diabetes",
       "status": "source_verified",
-      "sourceIds": ["ADA-SOC-2026", "NIDDK-HYPO"],
+      "sourceIds": ["NIDDK-HYPO"],
       "languages": {"ar": "translation_review_pending", "ary": "translation_review_pending", "fr": "translation_review_pending"}
     },
     {
       "id": "diabetes-foot-care",
       "topic": "diabetes",
       "status": "source_verified",
-      "sourceIds": ["ADA-SOC-2026", "NIDDK-DIAB-FOOT"],
+      "sourceIds": ["NIDDK-DIAB-FOOT"],
       "languages": {"ar": "translation_review_pending", "ary": "translation_review_pending", "fr": "translation_review_pending"}
     },
     {
       "id": "gout-overview",
       "topic": "gout",
       "status": "source_verified",
-      "sourceIds": ["NICE-GOUT-NG219", "ACR-GOUT-2020", "ACR-GOUT-FACT-2025", "EULAR-GOUT-LAY"],
+      "sourceIds": ["NICE-GOUT-NG219", "ACR-GOUT-FACT-2025"],
       "languages": {"ar": "translation_review_pending", "ary": "translation_review_pending", "fr": "translation_review_pending"}
     },
     {
@@ -49,6 +49,34 @@
       "topic": "combined",
       "status": "source_verified",
       "sourceIds": ["WHO-DIAB-2026", "NICE-GOUT-NG219", "NIDDK-CKD-LIQUIDS"],
+      "languages": {"ar": "translation_review_pending", "ary": "translation_review_pending", "fr": "translation_review_pending"}
+    },
+    {
+      "id": "diabetes-monitoring-and-hba1c",
+      "topic": "diabetes",
+      "status": "source_verified",
+      "sourceIds": ["NIDDK-A1C", "CDC-GLUCOSE-MONITORING-2024"],
+      "languages": {"ar": "translation_review_pending", "ary": "translation_review_pending", "fr": "translation_review_pending"}
+    },
+    {
+      "id": "diabetes-hyperglycemia-and-dka",
+      "topic": "diabetes",
+      "status": "source_verified",
+      "sourceIds": ["CDC-DKA-2024"],
+      "languages": {"ar": "translation_review_pending", "ary": "translation_review_pending", "fr": "translation_review_pending"}
+    },
+    {
+      "id": "gout-long-term-treatment",
+      "topic": "gout",
+      "status": "source_verified",
+      "sourceIds": ["NICE-GOUT-NG219"],
+      "languages": {"ar": "translation_review_pending", "ary": "translation_review_pending", "fr": "translation_review_pending"}
+    },
+    {
+      "id": "diabetes-gout-balanced-eating",
+      "topic": "combined",
+      "status": "source_verified",
+      "sourceIds": ["NIDDK-DIAB-HEALTHY-LIVING", "NICE-GOUT-NG219", "NIDDK-CKD-LIQUIDS"],
       "languages": {"ar": "translation_review_pending", "ary": "translation_review_pending", "fr": "translation_review_pending"}
     },
     {

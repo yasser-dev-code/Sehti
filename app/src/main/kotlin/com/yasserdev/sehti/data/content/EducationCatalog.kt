@@ -9,7 +9,7 @@ import com.yasserdev.sehti.domain.model.LocalizedArticle
 import com.yasserdev.sehti.domain.model.MedicalSource
 
 object EducationCatalog {
-    val sources: Map<String, MedicalSource> = listOf(
+    val sources: Map<String, MedicalSource> = (listOf(
         MedicalSource(
             id = "WHO-DIAB-2026",
             title = "Diabetes",
@@ -66,7 +66,7 @@ object EducationCatalog {
             publishedOrUpdated = null,
             verifiedOn = "2026-12-03",
         ),
-    ).associateBy(MedicalSource::id)
+    ) + EducationCatalogBatch2.sources).associateBy(MedicalSource::id)
 
     val articles: List<HealthArticle> = listOf(
         diabetesOverview(),
@@ -75,7 +75,7 @@ object EducationCatalog {
         goutOverview(),
         goutFlareAndRedFlags(),
         combinedKidneyAndHydration(),
-    )
+    ) + EducationCatalogBatch2.articles
 
     fun article(id: String): HealthArticle? = articles.firstOrNull { it.id == id }
 

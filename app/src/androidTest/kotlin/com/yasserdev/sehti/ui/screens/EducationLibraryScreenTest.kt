@@ -5,6 +5,7 @@ import androidx.compose.ui.test.assertIsDisplayed
 import androidx.compose.ui.test.hasScrollToIndexAction
 import androidx.compose.ui.test.hasText
 import androidx.compose.ui.test.junit4.v2.createComposeRule
+import androidx.compose.ui.test.onAllNodesWithText
 import androidx.compose.ui.test.onNodeWithTag
 import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.performScrollToNode
@@ -45,7 +46,7 @@ class EducationLibraryScreenTest {
         composeRule.onNodeWithTag(EDUCATION_LIBRARY_LIST_TEST_TAG)
             .performScrollToNode(hasText(article.localized(language).title))
         composeRule.onNodeWithText(article.localized(language).title).assertIsDisplayed()
-        composeRule.onNodeWithText(strings.sourceVerified).assertIsDisplayed()
+        composeRule.onAllNodesWithText(strings.sourceVerified)[0].assertIsDisplayed()
     }
 
     @Test

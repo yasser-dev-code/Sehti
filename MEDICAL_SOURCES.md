@@ -4,7 +4,7 @@
 
 Sehti is an educational health companion. Its content is **not clinically validated**, does not diagnose, and does not replace individualized care. Source verification is not the same as clinical review. Before any public claim of clinical reliability, all medical content and translations require independent review by appropriately qualified health professionals familiar with diabetes, gout, kidney disease, nutrition, emergency care, and Moroccan practice.
 
-Last source verification: **2026-12-01**
+Last source verification: **2026-12-02**
 
 ## Editorial method
 
@@ -151,6 +151,15 @@ Last source verification: **2026-12-01**
 - **Verified:** 2026-12-01
 - **Use:** Plain-language symptoms, common triggers, flare self-care alongside prescribed treatment, and urgent warning for a hot swollen joint with fever/systemic illness.
 - **Limits:** UK emergency pathways/numbers must not be reproduced in the Moroccan app.
+
+#### `NIST-URIC-ACID-MW`
+
+- **Title:** Uric acid — NIST Chemistry WebBook, SRD 69
+- **Publisher:** U.S. National Institute of Standards and Technology
+- **URL:** https://webbook.nist.gov/cgi/cbook.cgi?ID=C69932
+- **Verified:** 2026-12-02
+- **Use:** Molecular weight (168.1103 g/mol) used to derive the journal conversion between mg/dL and µmol/L. The app stores uric acid normalized as mg/dL; `1 mg/dL = 10,000 / 168.1103 µmol/L`.
+- **Limits:** This is a unit conversion only. It does not supply a normal range, treatment target, or interpretation of a laboratory result.
 
 ### Morocco emergency services
 

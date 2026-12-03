@@ -18,6 +18,10 @@ class AppStringsTest {
             assertFalse(strings.deleteAllComplete.isBlank())
             assertFalse(strings.glucoseTrends.isBlank())
             assertFalse(strings.targetSafetyNotice.isBlank())
+            assertFalse(strings.goutJournal.isBlank())
+            assertFalse(strings.addFlare.isBlank())
+            assertFalse(strings.addUricAcid.isBlank())
+            assertFalse(strings.goutSafetyNotice.isBlank())
             assertFalse(strings.invalidTargetRange.isBlank())
             assertTrue(strings.disclaimerBody.length > 80)
         }

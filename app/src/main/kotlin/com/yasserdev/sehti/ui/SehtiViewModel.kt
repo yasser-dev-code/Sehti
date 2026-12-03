@@ -7,7 +7,9 @@ import com.yasserdev.sehti.SehtiApplication
 import com.yasserdev.sehti.domain.model.AppLanguage
 import com.yasserdev.sehti.domain.model.BloodGlucoseEntry
 import com.yasserdev.sehti.domain.model.GlucoseTargetRange
+import com.yasserdev.sehti.domain.model.GoutFlareEntry
 import com.yasserdev.sehti.domain.model.ThemeMode
+import com.yasserdev.sehti.domain.model.UricAcidEntry
 import com.yasserdev.sehti.domain.model.UserSettings
 import kotlinx.coroutines.flow.SharingStarted
 import kotlinx.coroutines.flow.StateFlow
@@ -39,6 +41,20 @@ class SehtiViewModel(application: Application) : AndroidViewModel(application) {
             initialValue = emptyList(),
         )
 
+    val goutFlares: StateFlow<List<GoutFlareEntry>> =
+        healthRepository.goutFlares.stateIn(
+            scope = viewModelScope,
+            started = SharingStarted.WhileSubscribed(5_000),
+            initialValue = emptyList(),
+        )
+
+    val uricAcidReadings: StateFlow<List<UricAcidEntry>> =
+        healthRepository.uricAcidReadings.stateIn(
+            scope = viewModelScope,
+            started = SharingStarted.WhileSubscribed(5_000),
+            initialValue = emptyList(),
+        )
+
     fun setLanguage(language: AppLanguage) = viewModelScope.launch {
         repository.setLanguage(language)
     }
@@ -65,6 +81,30 @@ class SehtiViewModel(application: Application) : AndroidViewModel(application) {
 
     fun updateBloodGlucoseEntry(entry: BloodGlucoseEntry) = viewModelScope.launch {
         healthRepository.updateBloodGlucoseEntry(entry)
+    }
+
+    fun addGoutFlare(entry: GoutFlareEntry) = viewModelScope.launch {
+        healthRepository.addGoutFlare(entry)
+    }
+
+    fun updateGoutFlare(entry: GoutFlareEntry) = viewModelScope.launch {
+        healthRepository.updateGoutFlare(entry)
+    }
+
+    fun deleteGoutFlare(entry: GoutFlareEntry) = viewModelScope.launch {
+        healthRepository.deleteGoutFlare(entry)
+    }
+
+    fun addUricAcidEntry(entry: UricAcidEntry) = viewModelScope.launch {
+        healthRepository.addUricAcidEntry(entry)
+    }
+
+    fun updateUricAcidEntry(entry: UricAcidEntry) = viewModelScope.launch {
+        healthRepository.updateUricAcidEntry(entry)
+    }
+
+    fun deleteUricAcidEntry(entry: UricAcidEntry) = viewModelScope.launch {
+        healthRepository.deleteUricAcidEntry(entry)
     }
 
     fun deleteAllHealthData(onComplete: () -> Unit = {}) = viewModelScope.launch {

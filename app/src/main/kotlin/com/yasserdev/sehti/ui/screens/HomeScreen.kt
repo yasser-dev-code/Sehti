@@ -39,12 +39,19 @@ private data class DashboardItem(
 fun HomeScreen(
     onOpenSettings: () -> Unit,
     onOpenGlucoseJournal: () -> Unit,
+    onOpenGoutJournal: () -> Unit,
     onOpenEmergency: () -> Unit,
 ) {
     val strings = LocalAppStrings.current
     val cards = listOf(
         DashboardItem("س", strings.diabetes, strings.diabetesSummary, Color(0xFF0B7285)),
-        DashboardItem("ن", strings.gout, strings.goutSummary, Color(0xFF7B61A8)),
+        DashboardItem(
+            "ن",
+            strings.gout,
+            strings.goutSummary,
+            Color(0xFF7B61A8),
+            onOpenGoutJournal,
+        ),
         DashboardItem("غ", strings.nutrition, strings.nutritionSummary, Color(0xFF087F5B)),
         DashboardItem(
             "م",

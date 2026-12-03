@@ -33,7 +33,62 @@ class SehtiDatabaseSchemaTest {
         }
     }
 
+    @Test
+    fun migrationFromOneToTwoPreservesGlucoseAndCreatesGoutJournals() {
+        migrationHelper.createDatabase(MIGRATION_DATABASE, 1).use { database ->
+            database.execSQL(
+                """
+                INSERT INTO blood_glucose_entries
+                    (id, measuredAt, valueMgDl, measurementContext, notes)
+                VALUES
+                    (7, 4000, 125.0, 'BEFORE_MEAL', 'preserve me')
+                """.trimIndent(),
+            )
+        }
+
+        migrationHelper.runMigrationsAndValidate(
+            MIGRATION_DATABASE,
+            2,
+            true,
+            SehtiDatabase.MIGRATION_1_2,
+        ).use { database ->
+            database.query(
+                "SELECT valueMgDl, notes FROM blood_glucose_entries WHERE id = 7",
+            ).use { cursor ->
+                check(cursor.moveToFirst())
+                check(cursor.getDouble(0) == 125.0)
+                check(cursor.getString(1) == "preserve me")
+            }
+
+            database.execSQL(
+                """
+                INSERT INTO gout_flare_entries
+                    (id, startedAt, affectedJoint, painSeverity, hasSwelling, notes)
+                VALUES
+                    (1, 5000, 'Big toe', 8, 1, 'new flare')
+                """.trimIndent(),
+            )
+            database.execSQL(
+                """
+                INSERT INTO uric_acid_entries
+                    (id, measuredAt, valueMgDl, notes)
+                VALUES
+                    (1, 6000, 6.4, 'new lab')
+                """.trimIndent(),
+            )
+            database.query("SELECT COUNT(*) FROM gout_flare_entries").use { cursor ->
+                check(cursor.moveToFirst())
+                check(cursor.getInt(0) == 1)
+            }
+            database.query("SELECT COUNT(*) FROM uric_acid_entries").use { cursor ->
+                check(cursor.moveToFirst())
+                check(cursor.getInt(0) == 1)
+            }
+        }
+    }
+
     private companion object {
         const val TEST_DATABASE = "sehti-schema-test"
+        const val MIGRATION_DATABASE = "sehti-migration-1-2-test"
     }
 }

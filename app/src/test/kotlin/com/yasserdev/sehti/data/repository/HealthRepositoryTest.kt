@@ -2,6 +2,9 @@ package com.yasserdev.sehti.data.repository
 
 import com.yasserdev.sehti.data.local.BloodGlucoseDao
 import com.yasserdev.sehti.data.local.BloodGlucoseEntity
+import com.yasserdev.sehti.data.local.GoutDao
+import com.yasserdev.sehti.data.local.GoutFlareEntity
+import com.yasserdev.sehti.data.local.UricAcidEntity
 import com.yasserdev.sehti.domain.model.BloodGlucoseEntry
 import com.yasserdev.sehti.domain.model.MeasurementContext
 import kotlinx.coroutines.flow.Flow
@@ -14,7 +17,7 @@ import org.junit.Test
 
 class HealthRepositoryTest {
     @Test
-    fun deleteAllHealthDataClearsEveryGlucoseRecord() = runTest {
+    fun deleteAllHealthDataClearsEverySupportedHealthRecord() = runTest {
         val dao = FakeBloodGlucoseDao(
             initial = listOf(
                 BloodGlucoseEntity(
@@ -26,12 +29,90 @@ class HealthRepositoryTest {
                 ),
             ),
         )
-        val repository = HealthRepository(dao)
+        val goutDao = FakeGoutDao(
+            initialFlares = listOf(
+                GoutFlareEntity(
+                    id = 1,
+                    startedAt = 2_000,
+                    affectedJoint = "Big toe",
+                    painSeverity = 7,
+                    hasSwelling = true,
+                    notes = "private flare note",
+                ),
+            ),
+            initialUricAcidReadings = listOf(
+                UricAcidEntity(
+                    id = 1,
+                    measuredAt = 3_000,
+                    valueMgDl = 6.4,
+                    notes = "private lab note",
+                ),
+            ),
+        )
+        val repository = HealthRepository(dao, goutDao)
 
         repository.deleteAllHealthData()
 
         assertTrue(repository.bloodGlucoseEntries.first().isEmpty())
+        assertTrue(repository.goutFlares.first().isEmpty())
+        assertTrue(repository.uricAcidReadings.first().isEmpty())
         assertEquals(1, dao.deleteAllCalls)
+        assertEquals(1, goutDao.deleteAllFlaresCalls)
+        assertEquals(1, goutDao.deleteAllUricAcidCalls)
+    }
+}
+
+private class FakeGoutDao(
+    initialFlares: List<GoutFlareEntity>,
+    initialUricAcidReadings: List<UricAcidEntity>,
+) : GoutDao {
+    private val flares = MutableStateFlow(initialFlares)
+    private val uricAcidReadings = MutableStateFlow(initialUricAcidReadings)
+    var deleteAllFlaresCalls: Int = 0
+        private set
+    var deleteAllUricAcidCalls: Int = 0
+        private set
+
+    override fun observeFlares(): Flow<List<GoutFlareEntity>> = flares
+
+    override fun observeUricAcidReadings(): Flow<List<UricAcidEntity>> = uricAcidReadings
+
+    override suspend fun insertFlare(entry: GoutFlareEntity): Long {
+        val id = entry.id.takeIf { it > 0 } ?: ((flares.value.maxOfOrNull { it.id } ?: 0) + 1)
+        flares.value = flares.value + entry.copy(id = id)
+        return id
+    }
+
+    override suspend fun updateFlare(entry: GoutFlareEntity) {
+        flares.value = flares.value.map { if (it.id == entry.id) entry else it }
+    }
+
+    override suspend fun deleteFlare(entry: GoutFlareEntity) {
+        flares.value = flares.value.filterNot { it.id == entry.id }
+    }
+
+    override suspend fun insertUricAcid(entry: UricAcidEntity): Long {
+        val id = entry.id.takeIf { it > 0 } ?: ((uricAcidReadings.value.maxOfOrNull { it.id } ?: 0) + 1)
+        uricAcidReadings.value = uricAcidReadings.value + entry.copy(id = id)
+        return id
+    }
+
+    override suspend fun updateUricAcid(entry: UricAcidEntity) {
+        uricAcidReadings.value = uricAcidReadings.value.map { if (it.id == entry.id) entry else it }
+    }
+
+    override suspend fun deleteUricAcid(entry: UricAcidEntity) {
+        uricAcidReadings.value = uricAcidReadings.value.filterNot { it.id == entry.id }
+    }
+
+    override suspend fun deleteAllFlares() {
+        deleteAllFlaresCalls += 1
+        flares.value = emptyList()
+    }
+
+    override suspend fun deleteAllUricAcidReadings() {
+        deleteAllUricAcidCalls += 1
+        uricAcidReadings.value = emptyList()
     }
 }
 

@@ -13,7 +13,14 @@ class SehtiApplication : Application() {
             applicationContext,
             SehtiDatabase::class.java,
             "sehti.db",
-        ).build()
+        )
+            .addMigrations(SehtiDatabase.MIGRATION_1_2)
+            .build()
     }
-    val healthRepository by lazy { HealthRepository(database.bloodGlucoseDao()) }
+    val healthRepository by lazy {
+        HealthRepository(
+            bloodGlucoseDao = database.bloodGlucoseDao(),
+            goutDao = database.goutDao(),
+        )
+    }
 }

@@ -19,6 +19,7 @@ import com.yasserdev.sehti.localization.LocalAppStrings
 import com.yasserdev.sehti.localization.stringsFor
 import com.yasserdev.sehti.ui.screens.HomeScreen
 import com.yasserdev.sehti.ui.screens.GlucoseJournalScreen
+import com.yasserdev.sehti.ui.screens.GoutJournalScreen
 import com.yasserdev.sehti.ui.screens.EmergencyScreen
 import com.yasserdev.sehti.ui.screens.OnboardingScreen
 import com.yasserdev.sehti.ui.screens.SettingsScreen
@@ -27,6 +28,7 @@ import com.yasserdev.sehti.ui.theme.SehtiTheme
 private const val HOME = "home"
 private const val SETTINGS = "settings"
 private const val GLUCOSE_JOURNAL = "glucose_journal"
+private const val GOUT_JOURNAL = "gout_journal"
 private const val EMERGENCY = "emergency"
 
 @Composable
@@ -68,6 +70,7 @@ fun SehtiApp(viewModel: SehtiViewModel) {
                         HomeScreen(
                             onOpenSettings = { navController.navigate(SETTINGS) },
                             onOpenGlucoseJournal = { navController.navigate(GLUCOSE_JOURNAL) },
+                            onOpenGoutJournal = { navController.navigate(GOUT_JOURNAL) },
                             onOpenEmergency = { navController.navigate(EMERGENCY) },
                         )
                     }
@@ -90,6 +93,21 @@ fun SehtiApp(viewModel: SehtiViewModel) {
                             onUpdate = viewModel::updateBloodGlucoseEntry,
                             onDelete = viewModel::deleteBloodGlucoseEntry,
                             onTargetRangeChange = viewModel::setGlucoseTargetRange,
+                            onBack = { navController.popBackStack() },
+                        )
+                    }
+                    composable(GOUT_JOURNAL) {
+                        GoutJournalScreen(
+                            flares = viewModel.goutFlares.collectAsStateWithLifecycle().value,
+                            uricAcidReadings = viewModel.uricAcidReadings
+                                .collectAsStateWithLifecycle().value,
+                            language = settings.language,
+                            onAddFlare = viewModel::addGoutFlare,
+                            onUpdateFlare = viewModel::updateGoutFlare,
+                            onDeleteFlare = viewModel::deleteGoutFlare,
+                            onAddUricAcid = viewModel::addUricAcidEntry,
+                            onUpdateUricAcid = viewModel::updateUricAcidEntry,
+                            onDeleteUricAcid = viewModel::deleteUricAcidEntry,
                             onBack = { navController.popBackStack() },
                         )
                     }

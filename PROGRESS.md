@@ -6,13 +6,13 @@ This file is the authoritative handoff record for continuing Sehti development i
 
 - **Last updated:** 2026-12-03 (Africa/Casablanca)
 - **Project path:** `C:\Users\yasse\Desktop\Sehti`
-- **Current phase:** Phase 3 — source-linked offline educational content and discovery; second encyclopedia batch and article-integrity gate complete
-- **Overall status:** Active development; core journals/reminders/trackers, 10 source-verified trilingual articles, global offline search, and executable article/source integrity checks are complete, with the Moroccan food catalog foundation next
+- **Current phase:** Phase 3 — source-linked offline educational content and discovery; first 24-food Moroccan catalog batch complete
+- **Overall status:** Active development; core journals/reminders/trackers, 10 source-verified trilingual articles, a 24-entry source-verified Moroccan food guide, cross-catalog offline search, and executable content/source integrity checks are complete; the food catalog must still scale to at least 120 entries
 - **Application version target:** 1.0.0 (`versionCode` 1)
 - **Application ID:** `com.yasserdev.sehti`
 - **Minimum Android version:** Android 8.0 / API 26
 - **Primary device target:** Samsung Galaxy A03s (SM-A037F/DS)
-- **Latest implementation commit:** `22be9b4` — `feat: expand source-verified health encyclopedia`
+- **Latest implementation commit:** `537633d` — `feat: add source-verified Moroccan food guide`
 
 ## Completed features and tasks
 
@@ -218,6 +218,21 @@ This file is the authoritative handoff record for continuing Sehti development i
 - Manually verified the new batch with airplane mode on and Wi-Fi off in French/dark/large: accent-insensitive searches found HbA1c, acidocétose, long-term gout treatment, and balanced-eating content. The HbA1c reader displayed both NIDDK and CDC offline citation metadata. Connectivity was restored afterward.
 - Created implementation checkpoint commit `22be9b4`.
 
+### Milestone 17 — source-verified Moroccan food guide foundation (2026-12-03)
+
+- Added a dedicated Moroccan-food domain model with stable ID, category, green/orange/red guidance level, reusable medical-guidance profile, honest source/review state, and independent Arabic, Moroccan Darija, and French names, aliases, and descriptions.
+- Added the first 24 culturally representative entries: seven-vegetable couscous, harira, zaalouk, taktouka, meat-and-olive tagine, rfissa, Moroccan bread, msemen, bissara, lentils, chickpeas, sardines, chicken, organ meats, eggs, olive oil, amlou, dates, honey, sweet mint tea, sweetened soft drinks, fruit juice, plain yogurt, and unsalted nuts.
+- Every food detail includes written diabetes, gout, combined-condition, portion, preparation, and kidney/heart precaution guidance. No exact carbohydrate, purine, calorie, or serving value is invented; recipe and portion variability is explicit.
+- Added a trilingual food library/detail flow with local cross-language search, 10 category filters, green/orange/red filters, alphabetical results, favorite-only mode, recent items, saved-food dashboard access, complete offline source metadata, and optional external source links.
+- Added a real cross-catalog global search screen that queries all packaged articles and foods locally across all three languages. Food favorites and the 10 most recent food IDs persist in DataStore and are preserved by health-record deletion because they are content preferences, not medical measurements.
+- Added and verified six exact food source records: the HCP/FAO Moroccan food table for local food identity, WHO healthy-diet principles, NIDDK diabetes meal-planning and kidney qualifications, and NICE/ACR gout evidence boundaries. All 24 inventory records have exact runtime source-ID sets and `translation_review_pending` status.
+- The green/orange/red color is never displayed without its full written explanation. Green means generally easier to incorporate with qualifications, orange calls for portion/preparation attention, and red means limit or use caution only in the stated circumstances; none is a universal allowed/forbidden rule.
+- Added catalog/source/inventory/review/numeric-claim tests, cross-language food search/filter/recent tests, complete localization tests, compact food library/detail tests, and cross-catalog search tests.
+- The focused food JVM gate passed all 8 new tests, AndroidTest source compiled, and the complete 89-task unit/lint/debug/debug-AndroidTest regression gate passed in 4m 7s. The expanded API 37.1 device suite passed all 25 tests in 48.036 seconds.
+- Final stable-key debug APK: 15,643,795 bytes, SHA-256 `78BB8C91AC673736B676B8054E1361E8C993C991E942E248E0300036BBACC485`. AndroidTest APK: 1,228,948 bytes, SHA-256 `D89EFF872A69EF8FDDA80491C88B681C9A623FEE5509E72DD77990AB9A7FD1EE`.
+- Manually validated French/dark/large operation with airplane mode set to on and Wi-Fi disabled: `atay` found sweet mint tea; its red label rendered the non-universal written explanation; the full source-linked detail opened offline; favorite state changed to `Retirer des favoris`; and both `Consultés récemment` and the favorite survived a 1.719-second cold restart. Airplane mode was returned to off and Wi-Fi reconnected with a validated network.
+- Created implementation checkpoint commit `537633d`.
+
 ## Environment audit
 
 | Component | Observed state | Notes |
@@ -253,6 +268,10 @@ The current Compose 1.13 artifacts require compile SDK 37.1 or newer. Platform 3
 - External reference URLs are optional user-initiated browser actions. Complete article text and citation metadata remain packaged in the APK, and Sehti continues to omit Android's `INTERNET` permission.
 - Every readable article must have an exact inventory record whose source-ID set matches runtime content. The build rejects missing/unresolvable/orphan citations, duplicate IDs/content, incomplete translations, unsupported source hosts, and false clinical-review states.
 - Source-verified content is added in reviewable batch files rather than one ever-growing catalog file. `EducationCatalog` merges those immutable batches into the single local search/browse surface without adding runtime I/O.
+- Moroccan foods use stable IDs, trilingual identity/aliases, a culturally specific description, category, qualitative guidance level/profile, exact sources, and review status. Shared profiles keep diabetes/gout/kidney wording consistent, while per-food descriptions preserve recipe context; neither layer supplies invented numeric nutrition values.
+- Food colors are explanatory navigation aids, not a score or personalized prescription. The UI must render the written meaning beside every color, avoid universal safe/forbidden language, and defer medicine, kidney/heart, fluid, and meal-plan decisions to the user's care team.
+- Food favorites and the 10 most recent food IDs are local DataStore content preferences, parallel to article favorites/recent history. They survive health-record deletion and never infer a diagnosis or recommendation.
+- Cross-catalog global search remains entirely local and indexes article and food translations together without persisting or transmitting queries. Category/level/favorite filtering remains specific to the food library so global results stay simple on the Galaxy A03s-class compact viewport.
 - GPL-3.0-only is the project-code license, with separate commercial licensing information and contributor/relicensing safeguards documented explicitly.
 - Build stack pinned after official-source verification on 2026-12-01: Android Gradle Plugin 9.5.0, Gradle 9.6.0, Kotlin/Compose compiler 2.4.21, Compose BOM 2026.11.01, KSP 2.3.14, Navigation 2.10.2, DataStore 1.2.1, Room 2.8.5, and WorkManager 2.12.0.
 - `compileSdk` is Android 37.1 because the pinned Compose 1.13 artifacts require it. `targetSdk` remains 37 because compile API access and runtime-behavior opt-in are separate decisions. Android Studio Rabbit 2 supports AGP through 9.5, and AGP 9.5 requires Gradle 9.6.
@@ -378,6 +397,12 @@ The current Compose 1.13 artifacts require compile SDK 37.1 or newer. Platform 3
 - Final second-batch API 37.1 suite: passed. `AndroidJUnitRunner` reported `OK (22 tests)` in 38.219 seconds.
 - Final stable-key second-batch debug APK: 15,545,491 bytes; SHA-256 `8FF99E780D47E545688E7A49AFF0CA3003193B024DEBCF44F03C622CF2D4F9D3`. AndroidTest APK: 1,223,660 bytes; SHA-256 `A64C2692E4A0CCBB6FCC2CD45AF6E1E52E11889A06D1CE59EA94D4C145B4240D`.
 - Manual second-batch offline check: passed with airplane mode on/Wi-Fi off. French searches `HbA1c`, `acidocetose`, `traitement`, and accent-folded `equilibre` returned the four new articles; the HbA1c detail exposed both NIDDK and CDC offline source metadata. Connectivity was restored to airplane off/Wi-Fi on.
+- Moroccan-food focused gate: passed all 8 new JVM tests; food/global-search AndroidTest sources compiled. The first Android-test compile found one invalid standalone `onNode` import and the first numeric-claim test rejected the legitimate qualitative word `purines`; both test defects were corrected without changing application behavior or weakening the no-invented-numbers contract.
+- Moroccan-food full regression gate: `testDebugUnitTest lintDebug assembleDebug assembleDebugAndroidTest` passed in 4m 7s with 89 tasks executed.
+- Stable-key device APK rebuild: `assembleDebug assembleDebugAndroidTest` passed in 2m 12s with 69 tasks. The first ADB install attempt referenced an already-expired disposable `%TEMP%` mirror and did not reach the emulator; rebuilding and copying the APKs to the persistent local `work/sehti-food-device` folder resolved the environment-only issue.
+- Expanded Moroccan-food API 37.1 suite: passed. `AndroidJUnitRunner` reported `OK (25 tests)` in 48.036 seconds, including food library/detail and global article/food search coverage.
+- Final first-food-batch debug APK: 15,643,795 bytes; SHA-256 `78BB8C91AC673736B676B8054E1361E8C993C991E942E248E0300036BBACC485`. AndroidTest APK: 1,228,948 bytes; SHA-256 `D89EFF872A69EF8FDDA80491C88B681C9A623FEE5509E72DD77990AB9A7FD1EE`.
+- Manual first-food-batch offline workflow: passed in retained French/dark/large state. With airplane mode on and Wi-Fi disabled, cross-language alias search `atay` found sweet mint tea; its red category included the explicit non-universal explanation; the source-linked detail remained readable; favorite/recent state persisted through a 1.719-second cold restart; and connectivity was restored and validated afterward.
 
 ### Not yet run
 
@@ -423,9 +448,9 @@ There are currently no known source-compilation, unit-test, lint, or debug-assem
 - [ ] Diabetes encyclopedia with article-level citations and review status. (Overview, hypoglycemia, foot care, monitoring/HbA1c, and hyperglycemia/DKA are complete; broader eye/kidney/cardiovascular complications, prevention, activity, medication, Ramadan, and routine-exam coverage remains.)
 - [ ] Gout encyclopedia with article-level citations and review status. (Overview, flare/red flags, and long-term prescribed treatment/follow-up are complete; broader diagnosis, urate measurements, kidney stones, joint protection, prevention, and misconception coverage remains.)
 - [ ] Combined diabetes/gout guidance with kidney-health qualifications. (Individualized kidney/hydration and balanced-eating articles are complete; broader activity, weight, meal planning, protein/dairy, extreme-diet, and fasting guidance remains.)
-- [ ] Moroccan food encyclopedia (target at least 120 evidence-supported entries; omit or mark claims that cannot be verified).
+- [ ] Moroccan food encyclopedia (24/120 source-verified entries complete with trilingual identity, exact citations, qualitative diabetes/gout/kidney guidance, filters, favorites, recent items, and offline detail UI; at least 96 more entries remain and unverifiable claims must still be omitted).
 - [ ] Moroccan meal ideas, healthier recipes, sample seven-day plan, shopping guidance, and Ramadan precautions.
-- [x] Global trilingual offline search with Arabic normalization, favorites, filters, alphabetical browsing, and recent items. (Cross-language JVM coverage, compact device UI tests, and manual airplane-mode persistence checks pass.)
+- [x] Global trilingual offline search with Arabic normalization, article/food results, favorites, filters, alphabetical browsing, and recent items. (Cross-language JVM coverage, compact 25-test device suite, and manual airplane-mode food/article persistence checks pass.)
 
 ### P2 — quality, documentation, and delivery
 
@@ -444,11 +469,11 @@ There are currently no known source-compilation, unit-test, lint, or debug-assem
 
 ## Exact next steps
 
-1. Define the Moroccan food domain model and evidence contract: stable ID, Arabic/Darija/French names, category, common ingredients/variation warning, practical portion context, qualitative diabetes/gout/kidney considerations, source IDs, verification/review status, favorites, and local search terms. Never invent exact carbohydrate, purine, calorie, or serving values.
-2. Verify authoritative nutrition/diabetes/gout sources and implement the first culturally representative food batch (including staple bread/grain, soup/legume, vegetable, fruit, dairy, protein, drink, and traditional-dish examples). Add each source and food to the inventory before exposing it in the UI.
-3. Extend global offline normalized search, organized browsing, filters, favorites, and recent-item handling to foods; add a trilingual compact food library/detail UI that states recipe and portion variability and never labels a food universally safe or forbidden.
-4. Add food-specific integrity tests for exact citations, unique multilingual names/IDs, non-empty categories, unsupported numeric claims, review status, and source completeness; then scale toward at least 120 entries in small verified batches.
-5. Continue the remaining diabetes/gout/combined articles and only then build source-linked meals, recipes, shopping guidance, seven-day examples, and Ramadan precautions. Run focused/full/device/offline UI gates and checkpoint `PROGRESS.md` after every batch.
+1. Add the second reviewable Moroccan-food batch, prioritizing missing brief examples and category breadth: harcha, baghrir, figs, seasonal fruits/vegetables, milk/leben, additional fish/meats, soups, grains, traditional sweets, and unsweetened drinks. Keep every record trilingual, qualitative, exact-source-linked, and free of invented nutrient or purine numbers.
+2. Split later food batches into immutable catalog batch files before the data grows unwieldy, while keeping one merged local search/browse surface and extending the executable inventory/source/duplicate/translation contract to every new item.
+3. Continue food batches until at least 120 evidence-supported entries are packaged and tested; rerun focused/full/device/offline gates at meaningful checkpoints rather than treating untested entries as complete.
+4. Continue the remaining diabetes, gout, and combined-condition encyclopedia topics: complications, prevention/activity, medicines, Ramadan/fasting, gout diagnosis/urate/kidney stones, joint protection, meal planning, protein/dairy, weight, and extreme-diet cautions.
+5. After the supporting food/article evidence is complete, implement source-linked Moroccan meal ideas, healthier recipes, shopping guidance, a clearly non-prescriptive seven-day example, and Ramadan precautions; then proceed to accessibility/low-memory checks, screenshots, documentation, CI, licensing, signing, and GitHub delivery.
 
 ## Session continuation procedure
 
@@ -484,3 +509,4 @@ Before ending a session:
 | 2026-12-03 | Customizable daily health checklist, neutral progress/history, Room v5, and centralized deletion | `b7e2c30` | Completed; 89-task gate and all 20 API 37.1 tests passed; manual persistence/delete-all workflow passed |
 | 2026-12-03 | Source-verified offline health library, trilingual normalized search, favorites, and recent items | `4ce6023` | Completed; 89-task gate and all 22 API 37.1 tests passed; manual airplane-mode favorite/recent persistence passed |
 | 2026-12-03 | Second source-verified encyclopedia batch and executable article/source integrity gate | `22be9b4` | Completed; 10 articles, 89-task gate, all 22 API 37.1 tests, and manual offline discovery/source checks passed |
+| 2026-12-03 | First source-verified Moroccan food batch, trilingual food library, and cross-catalog offline search | `537633d` | Completed; 24 foods, 89-task gate, all 25 API 37.1 tests, and manual airplane-mode favorite/recent persistence passed |

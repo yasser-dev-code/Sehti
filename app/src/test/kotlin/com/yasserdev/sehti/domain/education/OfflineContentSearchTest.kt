@@ -46,6 +46,22 @@ class OfflineContentSearchTest {
                 AppLanguage.ARABIC,
             ).first().id,
         )
+        assertEquals(
+            "diabetes-daily-care-sleep-and-stress",
+            searchArticles(
+                EducationCatalog.articles,
+                "sommeil",
+                AppLanguage.ARABIC,
+            ).first().id,
+        )
+        assertEquals(
+            "diabetes-gout-ramadan-fasting",
+            searchArticles(
+                EducationCatalog.articles,
+                "رمضان",
+                AppLanguage.FRENCH,
+            ).first().id,
+        )
     }
 
     @Test

@@ -122,6 +122,48 @@
       "languages": {"ar": "translation_review_pending", "ary": "translation_review_pending", "fr": "translation_review_pending"}
     },
     {
+      "id": "diabetes-daily-care-sleep-and-stress",
+      "topic": "diabetes",
+      "status": "source_verified",
+      "sourceIds": ["NIDDK-DIAB-HEALTHY-LIVING", "NIDDK-DIAB-HEART", "NIDDK-DIAB-FOOT"],
+      "languages": {"ar": "translation_review_pending", "ary": "translation_review_pending", "fr": "translation_review_pending"}
+    },
+    {
+      "id": "gout-purines-weight-and-prevention",
+      "topic": "gout",
+      "status": "source_verified",
+      "sourceIds": ["NICE-GOUT-NG219", "NIAMS-GOUT-2023", "NHS-GOUT"],
+      "languages": {"ar": "translation_review_pending", "ary": "translation_review_pending", "fr": "translation_review_pending"}
+    },
+    {
+      "id": "diabetes-gout-meal-planning",
+      "topic": "combined",
+      "status": "source_verified",
+      "sourceIds": ["NIDDK-DIAB-HEALTHY-LIVING", "NIAMS-GOUT-2023", "NICE-GOUT-NG219", "NIDDK-CKD-LIQUIDS"],
+      "languages": {"ar": "translation_review_pending", "ary": "translation_review_pending", "fr": "translation_review_pending"}
+    },
+    {
+      "id": "diabetes-gout-protein-dairy-and-kidneys",
+      "topic": "combined",
+      "status": "source_verified",
+      "sourceIds": ["NIDDK-DIAB-HEALTHY-LIVING", "NIAMS-GOUT-2023", "NIDDK-CKD-LIQUIDS"],
+      "languages": {"ar": "translation_review_pending", "ary": "translation_review_pending", "fr": "translation_review_pending"}
+    },
+    {
+      "id": "diabetes-gout-weight-and-extreme-diets",
+      "topic": "combined",
+      "status": "source_verified",
+      "sourceIds": ["NIDDK-DIAB-HEALTHY-LIVING", "NIAMS-GOUT-2023", "NICE-GOUT-NG219", "NHS-GOUT", "IDF-DIAB-FASTING"],
+      "languages": {"ar": "translation_review_pending", "ary": "translation_review_pending", "fr": "translation_review_pending"}
+    },
+    {
+      "id": "diabetes-gout-ramadan-fasting",
+      "topic": "combined",
+      "status": "source_verified",
+      "sourceIds": ["IDF-DIAB-FASTING", "IDF-DAR-SAFE-FAST", "NIDDK-CKD-LIQUIDS", "NIAMS-GOUT-2023", "NIDDK-DIAB-MEDICINES"],
+      "languages": {"ar": "translation_review_pending", "ary": "translation_review_pending", "fr": "translation_review_pending"}
+    },
+    {
       "id": "morocco-emergency-numbers",
       "topic": "emergency",
       "status": "source_verified",

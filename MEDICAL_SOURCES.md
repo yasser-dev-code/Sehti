@@ -8,7 +8,7 @@ Last source verification: **2026-12-03**
 
 ## Bundled educational-content batch
 
-The offline library currently contains sixteen original, source-linked articles. The first batch covers diabetes overview, hypoglycemia, foot care, gout overview, gout-flare red flags, and combined diabetes/gout kidney-and-hydration considerations. The second batch adds glucose monitoring and HbA1c, hyperglycemia/DKA red flags, long-term gout treatment, and combined-condition balanced eating. The third batch adds diabetes eye/kidney/heart follow-up, diabetes medicines and sick-day planning, gout diagnosis and urate interpretation boundaries, kidney stones/joint protection/misconceptions, combined safe activity, and combined medicine safety. The WHO, NIDDK, NIAMS, CDC, NICE, NHS, and ACR pages listed below were opened and checked on 2026-12-03 before the summaries were bundled. Every translation remains `translation_review_pending`, every article is visibly labeled as not independently clinically reviewed, and external source links are optional because the full summaries are packaged in the APK.
+The offline library currently contains twenty-two original, source-linked articles. The first batch covers diabetes overview, hypoglycemia, foot care, gout overview, gout-flare red flags, and combined diabetes/gout kidney-and-hydration considerations. The second batch adds glucose monitoring and HbA1c, hyperglycemia/DKA red flags, long-term gout treatment, and combined-condition balanced eating. The third batch adds diabetes eye/kidney/heart follow-up, diabetes medicines and sick-day planning, gout diagnosis and urate interpretation boundaries, kidney stones/joint protection/misconceptions, combined safe activity, and combined medicine safety. The fourth batch adds daily diabetes care/sleep/stress, gout purines/weight/prevention, combined meal planning, protein/dairy/kidney guidance, healthy-weight versus extreme-diet boundaries, and Ramadan fasting safety. The WHO, NIDDK, NIAMS, CDC, NICE, NHS, ACR, and IDF pages and guides listed below were opened and checked on 2026-12-03 before the summaries were bundled. Every translation remains `translation_review_pending`, every article is visibly labeled as not independently clinically reviewed, and external source links are optional because the full summaries are packaged in the APK.
 
 The five food-catalog batches contain 120 Moroccan foods and dishes with trilingual identity, category, written green/orange/red explanation, diabetes and gout considerations, portion and preparation guidance, precautions, local search, filters, favorites, recent items, and source links. The color is never shown without its written meaning and is not a personalized allowed/forbidden label. No exact carbohydrate, purine, calorie, or serving values are asserted. All food translations remain `translation_review_pending` and the catalog has not been independently clinically reviewed.
 
@@ -167,6 +167,24 @@ The five food-catalog batches contain 120 Moroccan foods and dishes with triling
 - **Use:** Treatment individualization, medicine side effects, hypoglycemia questions, missed-dose and sick-day questions, and adherence to the prescribed plan.
 - **Limits:** Sehti does not choose a medicine, dose, device, timing, or sick-day adjustment.
 
+#### `IDF-DIAB-FASTING`
+
+- **Title:** Diabetes and Fasting
+- **Publisher:** International Diabetes Federation
+- **URL:** https://idf.org/managing-diabetes/fasting/
+- **Verified:** 2026-12-03
+- **Use:** Pre-fast professional assessment, individualized diabetes plan, monitoring, medicine-timing review, hydration during non-fasting hours, balanced meals, warning signs, and knowing when to stop a fast.
+- **Limits:** Sehti does not calculate fasting risk, decide who can fast, supply thresholds, or adjust insulin or other medicines.
+
+#### `IDF-DAR-SAFE-FAST`
+
+- **Title:** Diabetes and Ramadan: Guide to a Safe Fast
+- **Publisher:** International Diabetes Federation and Diabetes & Ramadan International Alliance
+- **URL:** https://media.idf.org/media/uploads/2024/08/DAR-guide-to-safe-fast-EN.pdf
+- **Verified:** 2026-12-03
+- **Use:** Patient-facing Ramadan risk context, symptom awareness, glucose monitoring, pre-Ramadan planning, meal/fluid considerations, and the need for an explicit stop-fast safety plan.
+- **Limits:** The guide includes numeric and categorical examples. Sehti deliberately omits them and defers the personal risk category, monitoring frequency, thresholds, and medicine changes to the treating team.
+
 #### `ADA-SEVERE-HYPO`
 
 - **Title:** Severe Hypoglycemia (Severe Low Blood Glucose)
@@ -255,12 +273,12 @@ The five food-catalog batches contain 120 Moroccan foods and dishes with triling
 
 #### `NIDDK-CKD-LIQUIDS`
 
-- **Title:** Healthy Eating for Adults with Chronic Kidney Disease — Liquids
+- **Title:** Healthy Eating for Adults with Chronic Kidney Disease
 - **Publisher:** U.S. National Institute of Diabetes and Digestive and Kidney Diseases
 - **URL:** https://www.niddk.nih.gov/health-information/kidney-disease/chronic-kidney-disease-ckd/healthy-eating-adults-chronic-kidney-disease
 - **Verified:** 2026-12-03
-- **Use:** Supports warning that some people with chronic kidney disease may need an individualized liquid limit and should ask their healthcare professional or renal dietitian how much liquid to have each day.
-- **Limits:** Sehti does not infer kidney function, prescribe a limit, or treat a user-entered water goal as medical advice.
+- **Use:** Supports individualized liquid limits and protein, potassium, phosphorus, and sodium considerations; adequate nutrition; renal-dietitian input; and different protein needs during dialysis.
+- **Limits:** Sehti does not infer kidney function, prescribe a nutrient or liquid limit, treat a user-entered water goal as medical advice, or replace individualized renal nutrition planning.
 
 ### Moroccan food catalog and healthy-diet principles
 

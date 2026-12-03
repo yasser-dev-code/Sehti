@@ -60,13 +60,13 @@ object EducationCatalog {
         ),
         MedicalSource(
             id = "NIDDK-CKD-LIQUIDS",
-            title = "Healthy Eating for Adults with Chronic Kidney Disease — Liquids",
+            title = "Healthy Eating for Adults with Chronic Kidney Disease",
             publisher = "National Institute of Diabetes and Digestive and Kidney Diseases",
             url = "https://www.niddk.nih.gov/health-information/kidney-disease/chronic-kidney-disease-ckd/healthy-eating-adults-chronic-kidney-disease",
             publishedOrUpdated = null,
             verifiedOn = "2026-12-03",
         ),
-    ) + EducationCatalogBatch2.sources + EducationCatalogBatch3.sources).associateBy(MedicalSource::id)
+    ) + EducationCatalogBatch2.sources + EducationCatalogBatch3.sources + EducationCatalogBatch4.sources).associateBy(MedicalSource::id)
 
     val articles: List<HealthArticle> = listOf(
         diabetesOverview(),
@@ -75,7 +75,7 @@ object EducationCatalog {
         goutOverview(),
         goutFlareAndRedFlags(),
         combinedKidneyAndHydration(),
-    ) + EducationCatalogBatch2.articles + EducationCatalogBatch3.articles
+    ) + EducationCatalogBatch2.articles + EducationCatalogBatch3.articles + EducationCatalogBatch4.articles
 
     fun article(id: String): HealthArticle? = articles.firstOrNull { it.id == id }
 

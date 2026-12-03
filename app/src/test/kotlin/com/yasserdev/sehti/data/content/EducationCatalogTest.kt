@@ -16,7 +16,7 @@ class EducationCatalogTest {
     fun everyBundledArticleHasThreeCompleteTranslationsAndResolvableSources() {
         val articles = EducationCatalog.articles
 
-        assertEquals(16, articles.size)
+        assertEquals(22, articles.size)
         assertEquals(articles.size, articles.map { it.id }.distinct().size)
         articles.forEach { article ->
             assertEquals(ContentReviewStatus.SOURCE_VERIFIED, article.reviewStatus)
@@ -58,9 +58,11 @@ class EducationCatalogTest {
             "rheumatology.org",
             "www.cdc.gov",
             "www.niams.nih.gov",
+            "idf.org",
+            "media.idf.org",
         )
 
-        assertEquals(17, sources.size)
+        assertEquals(19, sources.size)
         assertEquals(sources.keys, sources.values.map { it.id }.toSet())
         assertEquals("Every packaged source must support readable content", sources.keys, usedSourceIds)
         sources.values.forEach { source ->

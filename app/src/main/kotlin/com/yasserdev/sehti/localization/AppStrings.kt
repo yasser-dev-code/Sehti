@@ -125,6 +125,16 @@ data class AppStrings(
     val goutSafetyNotice: String,
     val invalidJoint: String,
     val invalidPainSeverity: String,
+    val goutTrends: String,
+    val flareCount: String,
+    val averagePain: String,
+    val recentCalendar: String,
+    val flareMarker: String,
+    val uricAcidMarker: String,
+    val calendarLegend: String,
+    val exportGoutCsv: String,
+    val goutExportWarningTitle: String,
+    val goutExportWarningBody: String,
 )
 
 private val arabic = AppStrings(
@@ -255,6 +265,16 @@ private val arabic = AppStrings(
     goutSafetyNotice = "هذا السجل لا يشخّص النقرس ولا يفسّر نتيجة المختبر ولا يغيّر العلاج. ناقش النوبات والنتائج مع طبيبك، واطلب مساعدة عاجلة عند ألم وتورم وسخونة مفاجئة في مفصل مع حمى أو شعور عام بالمرض.",
     invalidJoint = "اكتب اسم المفصل المتأثر.",
     invalidPainSeverity = "أدخل عدداً صحيحاً من 0 إلى 10.",
+    goutTrends = "اتجاهات النقرس وحمض اليوريك",
+    flareCount = "عدد النوبات",
+    averagePain = "متوسط شدة الألم",
+    recentCalendar = "تقويم آخر 28 يوماً",
+    flareMarker = "ن",
+    uricAcidMarker = "ح",
+    calendarLegend = "ن = نوبة • ح = نتيجة حمض اليوريك",
+    exportGoutCsv = "تصدير سجل النقرس CSV",
+    goutExportWarningTitle = "تصدير بيانات صحية حساسة",
+    goutExportWarningBody = "سيحتوي الملف على النوبات ونتائج حمض اليوريك والتواريخ والملاحظات. احفظه في مكان خاص ولا تشاركه إلا مع شخص تثق به. الملف غير مشفر بعد التصدير.",
 )
 
 private val darija = AppStrings(
@@ -385,6 +405,16 @@ private val darija = AppStrings(
     goutSafetyNotice = "هاد السجل ما كيشخّصش النقرس، ما كيفسّرش نتيجة المختبر، وما كيبدّلش العلاج. ناقش النوبات والنتائج مع الطبيب. إلا جا وجع وانتفاخ وسخونية فجأة فشي مفصل مع الحمى ولا عياء عام، طلب المساعدة الطبية بسرعة.",
     invalidJoint = "كتب اسم المفصل اللي تضرّر.",
     invalidPainSeverity = "دخل عدد صحيح من 0 حتى 10.",
+    goutTrends = "تغيّرات النقرس وحمض اليوريك",
+    flareCount = "عدد النوبات",
+    averagePain = "متوسط قوة الوجع",
+    recentCalendar = "تقويم آخر 28 يوم",
+    flareMarker = "ن",
+    uricAcidMarker = "ح",
+    calendarLegend = "ن = نوبة • ح = نتيجة حمض اليوريك",
+    exportGoutCsv = "خرّج سجل النقرس CSV",
+    goutExportWarningTitle = "غادي تخرّج معلومات صحية حساسة",
+    goutExportWarningBody = "الملف غادي يكون فيه النوبات ونتائج حمض اليوريك والتواريخ والملاحظات. خليه فبلاصة خاصة وما تشاركو غير مع شي واحد كاتيق فيه. الملف ماشي مشفّر من بعد التصدير.",
 )
 
 private val french = AppStrings(
@@ -515,6 +545,16 @@ private val french = AppStrings(
     goutSafetyNotice = "Ce journal ne diagnostique pas la goutte, n’interprète pas un résultat de laboratoire et ne modifie aucun traitement. Discutez des crises et des résultats avec votre médecin. Une articulation soudainement douloureuse, chaude et gonflée avec fièvre ou malaise nécessite une aide médicale urgente.",
     invalidJoint = "Indiquez l’articulation concernée.",
     invalidPainSeverity = "Saisissez un nombre entier de 0 à 10.",
+    goutTrends = "Tendances de goutte et d’acide urique",
+    flareCount = "Nombre de crises",
+    averagePain = "Douleur moyenne",
+    recentCalendar = "Calendrier des 28 derniers jours",
+    flareMarker = "C",
+    uricAcidMarker = "U",
+    calendarLegend = "C = crise • U = résultat d’acide urique",
+    exportGoutCsv = "Exporter le journal de goutte en CSV",
+    goutExportWarningTitle = "Export de données de santé sensibles",
+    goutExportWarningBody = "Le fichier contiendra les crises, les résultats d’acide urique, les dates et les notes. Conservez-le dans un emplacement privé et partagez-le uniquement avec une personne de confiance. Le fichier exporté n’est pas chiffré.",
 )
 
 fun stringsFor(language: AppLanguage): AppStrings = when (language) {

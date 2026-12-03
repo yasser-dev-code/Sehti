@@ -1,5 +1,8 @@
 package com.yasserdev.sehti.ui.screens
 
+import androidx.activity.compose.rememberLauncherForActivityResult
+import androidx.activity.result.contract.ActivityResultContracts
+import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.PaddingValues
@@ -32,17 +35,30 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.geometry.Offset
+import androidx.compose.ui.graphics.Path
+import androidx.compose.ui.graphics.drawscope.Stroke
+import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.semantics.contentDescription
+import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.unit.dp
 import com.yasserdev.sehti.domain.model.AppLanguage
+import com.yasserdev.sehti.domain.export.GoutCsvExporter
+import com.yasserdev.sehti.domain.gout.GoutAnalytics
+import com.yasserdev.sehti.domain.gout.GoutCalendarDay
+import com.yasserdev.sehti.domain.gout.GoutChartPeriod
 import com.yasserdev.sehti.domain.model.GoutFlareEntry
 import com.yasserdev.sehti.domain.model.UricAcidConverter
 import com.yasserdev.sehti.domain.model.UricAcidEntry
 import com.yasserdev.sehti.domain.model.UricAcidUnit
 import com.yasserdev.sehti.localization.AppStrings
 import com.yasserdev.sehti.localization.LocalAppStrings
+import java.math.BigDecimal
+import java.math.RoundingMode
 import java.time.Instant
+import java.time.LocalDate
 import java.time.ZoneId
 import java.time.format.DateTimeFormatter
 import java.time.format.FormatStyle
@@ -62,11 +78,28 @@ fun GoutJournalScreen(
     onBack: () -> Unit,
 ) {
     val strings = LocalAppStrings.current
+    val context = LocalContext.current
     var showFlareDialog by remember { mutableStateOf(false) }
     var flareToEdit by remember { mutableStateOf<GoutFlareEntry?>(null) }
     var showUricAcidDialog by remember { mutableStateOf(false) }
     var uricAcidToEdit by remember { mutableStateOf<UricAcidEntry?>(null) }
     var uricAcidUnit by remember { mutableStateOf(UricAcidUnit.MG_DL) }
+    var showExportWarning by remember { mutableStateOf(false) }
+    var exportMessage by remember { mutableStateOf<String?>(null) }
+    val exportLauncher = rememberLauncherForActivityResult(
+        contract = ActivityResultContracts.CreateDocument("text/csv"),
+    ) { uri ->
+        if (uri != null) {
+            exportMessage = runCatching {
+                context.contentResolver.openOutputStream(uri)?.bufferedWriter(Charsets.UTF_8)?.use {
+                    it.write(GoutCsvExporter.create(flares, uricAcidReadings))
+                } ?: error("The selected export destination could not be opened.")
+            }.fold(
+                onSuccess = { strings.exportComplete },
+                onFailure = { strings.exportFailed },
+            )
+        }
+    }
 
     Scaffold(
         topBar = {
@@ -111,6 +144,16 @@ fun GoutJournalScreen(
                     ) {
                         Text(strings.addUricAcid)
                     }
+                    OutlinedButton(
+                        onClick = { showExportWarning = true },
+                        modifier = Modifier.fillMaxWidth(),
+                        enabled = flares.isNotEmpty() || uricAcidReadings.isNotEmpty(),
+                    ) {
+                        Text(strings.exportGoutCsv)
+                    }
+                    exportMessage?.let { message ->
+                        Text(message, style = MaterialTheme.typography.bodySmall)
+                    }
                     Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                         UricAcidUnit.entries.forEach { unit ->
                             FilterChip(
@@ -121,6 +164,24 @@ fun GoutJournalScreen(
                         }
                     }
                 }
+            }
+
+            item {
+                GoutTrendCard(
+                    flares = flares,
+                    uricAcidReadings = uricAcidReadings,
+                    displayUnit = uricAcidUnit,
+                    strings = strings,
+                )
+            }
+
+            item {
+                GoutCalendarCard(
+                    flares = flares,
+                    uricAcidReadings = uricAcidReadings,
+                    language = language,
+                    strings = strings,
+                )
             }
 
             item {
@@ -229,7 +290,251 @@ fun GoutJournalScreen(
             },
         )
     }
+
+    if (showExportWarning) {
+        AlertDialog(
+            onDismissRequest = { showExportWarning = false },
+            title = { Text(strings.goutExportWarningTitle) },
+            text = { Text(strings.goutExportWarningBody) },
+            confirmButton = {
+                Button(
+                    onClick = {
+                        showExportWarning = false
+                        exportLauncher.launch("sehti-gout-${LocalDate.now()}.csv")
+                    },
+                ) { Text(strings.exportContinue) }
+            },
+            dismissButton = {
+                TextButton(onClick = { showExportWarning = false }) { Text(strings.cancel) }
+            },
+        )
+    }
 }
+
+@Composable
+private fun GoutTrendCard(
+    flares: List<GoutFlareEntry>,
+    uricAcidReadings: List<UricAcidEntry>,
+    displayUnit: UricAcidUnit,
+    strings: AppStrings,
+) {
+    var period by remember { mutableStateOf(GoutChartPeriod.WEEK) }
+    val summary = remember(flares, uricAcidReadings, period) {
+        GoutAnalytics.summarize(flares, uricAcidReadings, period)
+    }
+    val chartColor = MaterialTheme.colorScheme.primary
+    val chartGuideColor = MaterialTheme.colorScheme.outlineVariant
+
+    Card(modifier = Modifier.fillMaxWidth()) {
+        Column(
+            modifier = Modifier.padding(16.dp),
+            verticalArrangement = Arrangement.spacedBy(10.dp),
+        ) {
+            Text(
+                text = strings.goutTrends,
+                style = MaterialTheme.typography.titleLarge,
+                fontWeight = FontWeight.Bold,
+            )
+            Row(horizontalArrangement = Arrangement.spacedBy(6.dp)) {
+                GoutChartPeriod.entries.forEach { candidate ->
+                    FilterChip(
+                        selected = period == candidate,
+                        onClick = { period = candidate },
+                        label = { Text(goutPeriodLabel(candidate, strings)) },
+                    )
+                }
+            }
+            Row(
+                modifier = Modifier.fillMaxWidth(),
+                horizontalArrangement = Arrangement.spacedBy(8.dp),
+            ) {
+                GoutMetric(
+                    label = strings.flareCount,
+                    value = summary.flareCount.toString(),
+                    modifier = Modifier.weight(1f),
+                )
+                GoutMetric(
+                    label = strings.averagePain,
+                    value = formatOneDecimal(summary.averagePainSeverity),
+                    modifier = Modifier.weight(1f),
+                )
+            }
+
+            if (summary.uricAcidReadings.isEmpty()) {
+                Text(
+                    text = strings.noTrendData,
+                    color = MaterialTheme.colorScheme.onSurfaceVariant,
+                )
+            } else {
+                val values = summary.uricAcidReadings.map { it.valueMgDl }
+                Canvas(
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .height(140.dp)
+                        .semantics { contentDescription = strings.goutTrends },
+                ) {
+                    drawLine(
+                        color = chartGuideColor,
+                        start = Offset(0f, size.height / 2f),
+                        end = Offset(size.width, size.height / 2f),
+                    )
+                    val minimum = values.minOrNull() ?: return@Canvas
+                    val maximum = values.maxOrNull() ?: return@Canvas
+                    val range = (maximum - minimum).takeIf { it > 0.0 } ?: 1.0
+                    fun point(index: Int, value: Double): Offset {
+                        val x = if (values.size == 1) {
+                            size.width / 2f
+                        } else {
+                            index.toFloat() / (values.lastIndex).toFloat() * size.width
+                        }
+                        val normalized = ((value - minimum) / range).toFloat()
+                        val y = size.height * 0.9f - normalized * size.height * 0.8f
+                        return Offset(x, y)
+                    }
+                    val path = Path()
+                    values.forEachIndexed { index, value ->
+                        val position = point(index, value)
+                        if (index == 0) path.moveTo(position.x, position.y)
+                        else path.lineTo(position.x, position.y)
+                        drawCircle(chartColor, radius = 5.dp.toPx(), center = position)
+                    }
+                    if (values.size > 1) {
+                        drawPath(
+                            path = path,
+                            color = chartColor,
+                            style = Stroke(width = 3.dp.toPx()),
+                        )
+                    }
+                }
+                Row(
+                    modifier = Modifier.fillMaxWidth(),
+                    horizontalArrangement = Arrangement.spacedBy(6.dp),
+                ) {
+                    GoutMetric(
+                        label = strings.minimum,
+                        value = formatUricAcidMetric(summary.minimumUricAcidMgDl, displayUnit),
+                        modifier = Modifier.weight(1f),
+                    )
+                    GoutMetric(
+                        label = strings.average,
+                        value = formatUricAcidMetric(summary.averageUricAcidMgDl, displayUnit),
+                        modifier = Modifier.weight(1f),
+                    )
+                    GoutMetric(
+                        label = strings.maximum,
+                        value = formatUricAcidMetric(summary.maximumUricAcidMgDl, displayUnit),
+                        modifier = Modifier.weight(1f),
+                    )
+                }
+            }
+        }
+    }
+}
+
+@Composable
+private fun GoutMetric(label: String, value: String, modifier: Modifier = Modifier) {
+    Card(
+        modifier = modifier,
+        colors = CardDefaults.cardColors(
+            containerColor = MaterialTheme.colorScheme.surfaceVariant,
+        ),
+    ) {
+        Column(Modifier.padding(10.dp)) {
+            Text(label, style = MaterialTheme.typography.labelMedium)
+            Text(value, style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.Bold)
+        }
+    }
+}
+
+@Composable
+private fun GoutCalendarCard(
+    flares: List<GoutFlareEntry>,
+    uricAcidReadings: List<UricAcidEntry>,
+    language: AppLanguage,
+    strings: AppStrings,
+) {
+    val days = remember(flares, uricAcidReadings) {
+        GoutAnalytics.recentCalendar(flares, uricAcidReadings)
+    }
+    Card(modifier = Modifier.fillMaxWidth()) {
+        Column(
+            modifier = Modifier.padding(16.dp),
+            verticalArrangement = Arrangement.spacedBy(6.dp),
+        ) {
+            Text(
+                text = strings.recentCalendar,
+                style = MaterialTheme.typography.titleLarge,
+                fontWeight = FontWeight.Bold,
+            )
+            days.chunked(7).forEach { week ->
+                Row(
+                    modifier = Modifier.fillMaxWidth(),
+                    horizontalArrangement = Arrangement.spacedBy(4.dp),
+                ) {
+                    week.forEach { day ->
+                        GoutCalendarDayCell(
+                            day = day,
+                            language = language,
+                            strings = strings,
+                            modifier = Modifier.weight(1f),
+                        )
+                    }
+                }
+            }
+            Text(
+                text = strings.calendarLegend,
+                style = MaterialTheme.typography.labelMedium,
+                color = MaterialTheme.colorScheme.onSurfaceVariant,
+            )
+        }
+    }
+}
+
+@Composable
+private fun GoutCalendarDayCell(
+    day: GoutCalendarDay,
+    language: AppLanguage,
+    strings: AppStrings,
+    modifier: Modifier = Modifier,
+) {
+    val hasEvents = day.flareCount > 0 || day.uricAcidReadingCount > 0
+    val description = buildString {
+        append(formatCalendarDate(day.date, language))
+        append(". ${strings.flareCount}: ${day.flareCount}")
+        append(". ${strings.uricAcidHistory}: ${day.uricAcidReadingCount}")
+    }
+    Card(
+        modifier = modifier.semantics { contentDescription = description },
+        colors = CardDefaults.cardColors(
+            containerColor = if (hasEvents) {
+                MaterialTheme.colorScheme.secondaryContainer
+            } else {
+                MaterialTheme.colorScheme.surfaceVariant
+            },
+        ),
+    ) {
+        Column(
+            modifier = Modifier
+                .fillMaxWidth()
+                .padding(vertical = 6.dp),
+            horizontalAlignment = Alignment.CenterHorizontally,
+        ) {
+            Text(day.date.dayOfMonth.toString(), style = MaterialTheme.typography.labelMedium)
+            val markers = buildList {
+                if (day.flareCount > 0) add("${strings.flareMarker}${day.flareCount}")
+                if (day.uricAcidReadingCount > 0) {
+                    add("${strings.uricAcidMarker}${day.uricAcidReadingCount}")
+                }
+            }
+            Text(
+                text = markers.joinToString(" ").ifEmpty { "·" },
+                style = MaterialTheme.typography.labelSmall,
+                fontWeight = if (hasEvents) FontWeight.Bold else FontWeight.Normal,
+            )
+        }
+    }
+}
+
 @Composable
 private fun EmptyJournalCard(title: String, body: String) {
     Card(modifier = Modifier.fillMaxWidth()) {
@@ -485,14 +790,36 @@ private fun UricAcidDialog(
     )
 }
 
+private fun goutPeriodLabel(period: GoutChartPeriod, strings: AppStrings): String = when (period) {
+    GoutChartPeriod.DAY -> strings.last24Hours
+    GoutChartPeriod.WEEK -> strings.last7Days
+    GoutChartPeriod.MONTH -> strings.last30Days
+}
+
+private fun formatOneDecimal(value: Double?): String = value?.let {
+    BigDecimal.valueOf(it)
+        .setScale(1, RoundingMode.HALF_UP)
+        .stripTrailingZeros()
+        .toPlainString()
+} ?: "—"
+
+private fun formatUricAcidMetric(valueMgDl: Double?, unit: UricAcidUnit): String =
+    valueMgDl?.let { "${UricAcidConverter.formatted(it, unit)} ${unit.symbol}" } ?: "—"
+
+private fun formatCalendarDate(date: LocalDate, language: AppLanguage): String =
+    DateTimeFormatter.ofLocalizedDate(FormatStyle.MEDIUM)
+        .withLocale(localeFor(language))
+        .format(date)
+
 private fun formatJournalTime(timestamp: Long, language: AppLanguage): String {
-    val locale = when (language) {
+    return DateTimeFormatter.ofLocalizedDateTime(FormatStyle.MEDIUM, FormatStyle.SHORT)
+        .withLocale(localeFor(language))
+        .withZone(ZoneId.systemDefault())
+        .format(Instant.ofEpochMilli(timestamp))
+}
+
+private fun localeFor(language: AppLanguage): Locale = when (language) {
         AppLanguage.ARABIC -> Locale.forLanguageTag("ar")
         AppLanguage.DARIJA -> Locale.forLanguageTag("ary-MA")
         AppLanguage.FRENCH -> Locale.FRENCH
-    }
-    return DateTimeFormatter.ofLocalizedDateTime(FormatStyle.MEDIUM, FormatStyle.SHORT)
-        .withLocale(locale)
-        .withZone(ZoneId.systemDefault())
-        .format(Instant.ofEpochMilli(timestamp))
 }

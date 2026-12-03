@@ -22,6 +22,9 @@ class AppStringsTest {
             assertFalse(strings.addFlare.isBlank())
             assertFalse(strings.addUricAcid.isBlank())
             assertFalse(strings.goutSafetyNotice.isBlank())
+            assertFalse(strings.goutTrends.isBlank())
+            assertFalse(strings.recentCalendar.isBlank())
+            assertFalse(strings.goutExportWarningBody.isBlank())
             assertFalse(strings.invalidTargetRange.isBlank())
             assertTrue(strings.disclaimerBody.length > 80)
         }

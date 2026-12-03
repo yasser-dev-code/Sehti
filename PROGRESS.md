@@ -6,13 +6,13 @@ This file is the authoritative handoff record for continuing Sehti development i
 
 - **Last updated:** 2026-12-03 (Africa/Casablanca)
 - **Project path:** `C:\Users\yasse\Desktop\Sehti`
-- **Current phase:** Phase 3 — source-linked offline educational content and discovery; first 24-food Moroccan catalog batch complete
-- **Overall status:** Active development; core journals/reminders/trackers, 10 source-verified trilingual articles, a 24-entry source-verified Moroccan food guide, cross-catalog offline search, and executable content/source integrity checks are complete; the food catalog must still scale to at least 120 entries
+- **Current phase:** Phase 3 — source-linked offline educational content and discovery; first two 24-food Moroccan catalog batches complete
+- **Overall status:** Active development; core journals/reminders/trackers, 10 source-verified trilingual articles, a 48-entry source-verified Moroccan food guide, cross-catalog offline search, and executable content/source integrity checks are complete; the food catalog must still scale to at least 120 entries
 - **Application version target:** 1.0.0 (`versionCode` 1)
 - **Application ID:** `com.yasserdev.sehti`
 - **Minimum Android version:** Android 8.0 / API 26
 - **Primary device target:** Samsung Galaxy A03s (SM-A037F/DS)
-- **Latest implementation commit:** `537633d` — `feat: add source-verified Moroccan food guide`
+- **Latest implementation commit:** `ef52c42` — `feat: expand Moroccan food guide to 48 entries`
 
 ## Completed features and tasks
 
@@ -233,6 +233,17 @@ This file is the authoritative handoff record for continuing Sehti development i
 - Manually validated French/dark/large operation with airplane mode set to on and Wi-Fi disabled: `atay` found sweet mint tea; its red label rendered the non-universal written explanation; the full source-linked detail opened offline; favorite state changed to `Retirer des favoris`; and both `Consultés récemment` and the favorite survived a 1.719-second cold restart. Airplane mode was returned to off and Wi-Fi reconnected with a validated network.
 - Created implementation checkpoint commit `537633d`.
 
+### Milestone 18 — second Moroccan food batch (2026-12-03)
+
+- Added 24 more source-verified trilingual entries, bringing the packaged food catalog to 48 unique items: harcha, baghrir, barley bread, cooked rice, cooked pasta, fava beans, loubia, green peas, tomatoes, carrots, leafy greens, oranges, watermelon, fresh figs, apples, plain milk, lben/raïb, fresh jben, beef, lamb, kefta, chebakia, ghreyba, and unsweetened mint tea.
+- Kept the batch in its own immutable `MoroccanFoodCatalogBatch2` file while retaining one merged local browse/search surface. Exact runtime and structured-inventory citations, three complete translations, unique IDs/names, qualitative guidance, and review-pending status are enforced across all 48 items.
+- Added a distinct unsweetened-drink guidance profile so the app can distinguish tea without added sugar from a sweetened drink without claiming it is universally safe. It still qualifies milk/accompaniments, number of cups, and individualized kidney/heart fluid plans.
+- Extended cross-language tests to find new entries through Moroccan/French/Arabic aliases including `خيزو`, `karmous`, and `atay sans sucre`.
+- The first focused compile caught and prevented a batch-merge typo that appended food objects to the source-ID list; after correction, the focused tests passed in 1m 43s. The full 89-task unit/lint/debug/debug-AndroidTest gate passed in 4m 41s.
+- The stable-key API 37.1 suite again passed all 25 tests in 48.059 seconds. Final debug APK: 15,660,179 bytes, SHA-256 `DECD3145C267BD76951AF24CB4E220ED9A34B4BEAF38EF804B870F0A6E415BBA`. AndroidTest APK: 1,228,948 bytes, SHA-256 `D89EFF872A69EF8FDDA80491C88B681C9A623FEE5509E72DD77990AB9A7FD1EE`.
+- Manually cold-launched in 2.600 seconds with airplane mode on and Wi-Fi disabled. `atay sans sucre` found the new unsweetened tea, whose green label included the full written qualification; its detail rendered the no-added-sugar, counted-cups, preparation, and kidney/heart precautions offline. Airplane mode was returned to off and Wi-Fi reconnected.
+- Created implementation checkpoint commit `ef52c42`.
+
 ## Environment audit
 
 | Component | Observed state | Notes |
@@ -403,6 +414,11 @@ The current Compose 1.13 artifacts require compile SDK 37.1 or newer. Platform 3
 - Expanded Moroccan-food API 37.1 suite: passed. `AndroidJUnitRunner` reported `OK (25 tests)` in 48.036 seconds, including food library/detail and global article/food search coverage.
 - Final first-food-batch debug APK: 15,643,795 bytes; SHA-256 `78BB8C91AC673736B676B8054E1361E8C993C991E942E248E0300036BBACC485`. AndroidTest APK: 1,228,948 bytes; SHA-256 `D89EFF872A69EF8FDDA80491C88B681C9A623FEE5509E72DD77990AB9A7FD1EE`.
 - Manual first-food-batch offline workflow: passed in retained French/dark/large state. With airplane mode on and Wi-Fi disabled, cross-language alias search `atay` found sweet mint tea; its red category included the explicit non-universal explanation; the source-linked detail remained readable; favorite/recent state persisted through a 1.719-second cold restart; and connectivity was restored and validated afterward.
+- Second food-batch focused run: the first compile correctly failed because the merge suffix had been attached to the source-ID list, yielding `List<Any>` instead of `List<String>`. The catalog merge was corrected to append batch 2 to the food list; the subsequent focused run passed in 1m 43s with 32 tasks.
+- Second food-batch full regression gate: `testDebugUnitTest lintDebug assembleDebug assembleDebugAndroidTest` passed in 4m 41s with 89 tasks executed. The inventory parsed as 48 records with 48 unique IDs before the gate.
+- Second food-batch API 37.1 suite: passed. `AndroidJUnitRunner` reported `OK (25 tests)` in 48.059 seconds.
+- Final second-food-batch debug APK: 15,660,179 bytes; SHA-256 `DECD3145C267BD76951AF24CB4E220ED9A34B4BEAF38EF804B870F0A6E415BBA`. AndroidTest APK: 1,228,948 bytes; SHA-256 `D89EFF872A69EF8FDDA80491C88B681C9A623FEE5509E72DD77990AB9A7FD1EE`.
+- Manual second-food-batch offline check: passed in French/dark/large with airplane mode on and Wi-Fi off. Search `atay sans sucre` exposed both the existing sweet tea and new unsweetened tea, the latter showed a qualified green explanation plus counted-cups and kidney/heart precautions, and all content remained available offline. Connectivity was restored afterward.
 
 ### Not yet run
 
@@ -448,7 +464,7 @@ There are currently no known source-compilation, unit-test, lint, or debug-assem
 - [ ] Diabetes encyclopedia with article-level citations and review status. (Overview, hypoglycemia, foot care, monitoring/HbA1c, and hyperglycemia/DKA are complete; broader eye/kidney/cardiovascular complications, prevention, activity, medication, Ramadan, and routine-exam coverage remains.)
 - [ ] Gout encyclopedia with article-level citations and review status. (Overview, flare/red flags, and long-term prescribed treatment/follow-up are complete; broader diagnosis, urate measurements, kidney stones, joint protection, prevention, and misconception coverage remains.)
 - [ ] Combined diabetes/gout guidance with kidney-health qualifications. (Individualized kidney/hydration and balanced-eating articles are complete; broader activity, weight, meal planning, protein/dairy, extreme-diet, and fasting guidance remains.)
-- [ ] Moroccan food encyclopedia (24/120 source-verified entries complete with trilingual identity, exact citations, qualitative diabetes/gout/kidney guidance, filters, favorites, recent items, and offline detail UI; at least 96 more entries remain and unverifiable claims must still be omitted).
+- [ ] Moroccan food encyclopedia (48/120 source-verified entries complete with trilingual identity, exact citations, qualitative diabetes/gout/kidney guidance, filters, favorites, recent items, and offline detail UI; at least 72 more entries remain and unverifiable claims must still be omitted).
 - [ ] Moroccan meal ideas, healthier recipes, sample seven-day plan, shopping guidance, and Ramadan precautions.
 - [x] Global trilingual offline search with Arabic normalization, article/food results, favorites, filters, alphabetical browsing, and recent items. (Cross-language JVM coverage, compact 25-test device suite, and manual airplane-mode food/article persistence checks pass.)
 
@@ -469,8 +485,8 @@ There are currently no known source-compilation, unit-test, lint, or debug-assem
 
 ## Exact next steps
 
-1. Add the second reviewable Moroccan-food batch, prioritizing missing brief examples and category breadth: harcha, baghrir, figs, seasonal fruits/vegetables, milk/leben, additional fish/meats, soups, grains, traditional sweets, and unsweetened drinks. Keep every record trilingual, qualitative, exact-source-linked, and free of invented nutrient or purine numbers.
-2. Split later food batches into immutable catalog batch files before the data grows unwieldy, while keeping one merged local search/browse surface and extending the executable inventory/source/duplicate/translation contract to every new item.
+1. Add a third immutable 24-food batch to reach 72/120, prioritizing additional Moroccan fish/seafood, poultry preparations, root/cruciferous vegetables, remaining seasonal fruit, whole grains, common breakfast items, condiments, snacks, and clearly qualified traditional dishes.
+2. Extend exact inventory/source, duplicate-name/ID, translation-completeness, unsupported-number, review-status, and cross-language search tests to the third batch before exposing it in the UI.
 3. Continue food batches until at least 120 evidence-supported entries are packaged and tested; rerun focused/full/device/offline gates at meaningful checkpoints rather than treating untested entries as complete.
 4. Continue the remaining diabetes, gout, and combined-condition encyclopedia topics: complications, prevention/activity, medicines, Ramadan/fasting, gout diagnosis/urate/kidney stones, joint protection, meal planning, protein/dairy, weight, and extreme-diet cautions.
 5. After the supporting food/article evidence is complete, implement source-linked Moroccan meal ideas, healthier recipes, shopping guidance, a clearly non-prescriptive seven-day example, and Ramadan precautions; then proceed to accessibility/low-memory checks, screenshots, documentation, CI, licensing, signing, and GitHub delivery.
@@ -510,3 +526,4 @@ Before ending a session:
 | 2026-12-03 | Source-verified offline health library, trilingual normalized search, favorites, and recent items | `4ce6023` | Completed; 89-task gate and all 22 API 37.1 tests passed; manual airplane-mode favorite/recent persistence passed |
 | 2026-12-03 | Second source-verified encyclopedia batch and executable article/source integrity gate | `22be9b4` | Completed; 10 articles, 89-task gate, all 22 API 37.1 tests, and manual offline discovery/source checks passed |
 | 2026-12-03 | First source-verified Moroccan food batch, trilingual food library, and cross-catalog offline search | `537633d` | Completed; 24 foods, 89-task gate, all 25 API 37.1 tests, and manual airplane-mode favorite/recent persistence passed |
+| 2026-12-03 | Second source-verified Moroccan food batch | `ef52c42` | Completed; 48 foods, 89-task gate, all 25 API 37.1 tests, and manual offline unsweetened-drink guidance passed |

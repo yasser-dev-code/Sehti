@@ -17,6 +17,12 @@ class OfflineFoodSearchTest {
         assertEquals("sweet-mint-tea", searchFoods(foods, "atay", AppLanguage.ARABIC).first().id)
         assertEquals("zaalouk", searchFoods(foods, "aubergine", AppLanguage.DARIJA).first().id)
         assertEquals("fruit-juice", searchFoods(foods, "عصير الليمون", AppLanguage.FRENCH).first().id)
+        assertEquals("carrots", searchFoods(foods, "خيزو", AppLanguage.FRENCH).first().id)
+        assertEquals("fresh-figs", searchFoods(foods, "karmous", AppLanguage.ARABIC).first().id)
+        assertEquals(
+            "unsweetened-mint-tea",
+            searchFoods(foods, "atay sans sucre", AppLanguage.DARIJA).first().id,
+        )
     }
 
     @Test

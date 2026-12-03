@@ -34,6 +34,7 @@ enum class FoodGuidanceProfile {
     FRUIT,
     FREE_SUGAR,
     SWEET_DRINK,
+    UNSWEETENED_DRINK,
 }
 
 data class LocalizedFoodIdentity(

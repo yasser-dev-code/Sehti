@@ -16,10 +16,10 @@ import org.junit.Test
 
 class MoroccanFoodCatalogTest {
     @Test
-    fun firstBatchHasTwentyFourCompleteTrilingualFoodsAndAllGuidanceFields() {
+    fun catalogHasFortyEightCompleteTrilingualFoodsAndAllGuidanceFields() {
         val foods = MoroccanFoodCatalog.foods
 
-        assertEquals(24, foods.size)
+        assertEquals(48, foods.size)
         assertEquals(foods.size, foods.map { it.id }.distinct().size)
         assertEquals(FoodCategory.entries.toSet(), foods.map { it.category }.toSet())
         assertEquals(FoodGuidanceLevel.entries.toSet(), foods.map { it.guidanceLevel }.toSet())
@@ -46,6 +46,10 @@ class MoroccanFoodCatalogTest {
                     guidance.precautions,
                 ).forEach { assertTrue(it.length >= 30) }
             }
+        }
+        AppLanguage.entries.forEach { language ->
+            val names = foods.map { it.localized(language).name.lowercase().trim() }
+            assertEquals("Food names must be unique in $language", names.size, names.distinct().size)
         }
     }
 

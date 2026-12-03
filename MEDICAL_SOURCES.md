@@ -8,7 +8,7 @@ Last source verification: **2026-12-03**
 
 ## Bundled educational-content batch
 
-The offline library currently contains ten original, source-linked articles. The first batch covers diabetes overview, hypoglycemia, foot care, gout overview, gout-flare red flags, and combined diabetes/gout kidney-and-hydration considerations. The second batch adds glucose monitoring and HbA1c, hyperglycemia/DKA red flags, long-term gout treatment, and combined-condition balanced eating. The WHO, NIDDK, CDC, NICE, NHS, and ACR pages listed below were opened and checked on 2026-12-03 before the summaries were bundled. Every translation remains `translation_review_pending`, every article is visibly labeled as not independently clinically reviewed, and external source links are optional because the full summaries are packaged in the APK.
+The offline library currently contains sixteen original, source-linked articles. The first batch covers diabetes overview, hypoglycemia, foot care, gout overview, gout-flare red flags, and combined diabetes/gout kidney-and-hydration considerations. The second batch adds glucose monitoring and HbA1c, hyperglycemia/DKA red flags, long-term gout treatment, and combined-condition balanced eating. The third batch adds diabetes eye/kidney/heart follow-up, diabetes medicines and sick-day planning, gout diagnosis and urate interpretation boundaries, kidney stones/joint protection/misconceptions, combined safe activity, and combined medicine safety. The WHO, NIDDK, NIAMS, CDC, NICE, NHS, and ACR pages listed below were opened and checked on 2026-12-03 before the summaries were bundled. Every translation remains `translation_review_pending`, every article is visibly labeled as not independently clinically reviewed, and external source links are optional because the full summaries are packaged in the APK.
 
 The five food-catalog batches contain 120 Moroccan foods and dishes with trilingual identity, category, written green/orange/red explanation, diabetes and gout considerations, portion and preparation guidance, precautions, local search, filters, favorites, recent items, and source links. The color is never shown without its written meaning and is not a personalized allowed/forbidden label. No exact carbohydrate, purine, calorie, or serving values are asserted. All food translations remain `translation_review_pending` and the catalog has not been independently clinically reviewed.
 
@@ -131,6 +131,42 @@ The five food-catalog batches contain 120 Moroccan foods and dishes with triling
 - **Use:** Individualized meal planning, portions, carbohydrate awareness, low/no-added-sugar drinks, activity, and medication-dependent hypoglycemia qualifications.
 - **Limits:** Food timing, carbohydrate methods, activity, weight, and fluids depend on medicines and other health conditions. Sehti provides principles, not a prescribed meal plan.
 
+#### `NIDDK-DIAB-EYE`
+
+- **Title:** Diabetic Eye Disease
+- **Publisher:** U.S. National Institute of Diabetes and Digestive and Kidney Diseases
+- **URL:** https://www.niddk.nih.gov/health-information/diabetes/overview/preventing-problems/diabetic-eye-disease
+- **Verified:** 2026-12-03
+- **Use:** Early disease can be symptom-free, role of a complete dilated eye examination, and urgent sudden-vision-change context.
+- **Limits:** Screening timing and any treatment remain individualized by the diabetes and eye-care teams.
+
+#### `NIDDK-DIAB-KIDNEY`
+
+- **Title:** Diabetic Kidney Disease
+- **Publisher:** U.S. National Institute of Diabetes and Digestive and Kidney Diseases
+- **URL:** https://www.niddk.nih.gov/health-information/diabetes/overview/preventing-problems/diabetic-kidney-disease
+- **Verified:** 2026-12-03
+- **Use:** Often-silent early disease, urine albumin and blood filtration testing, blood-pressure context, prescribed medicines, and pharmacist review.
+- **Limits:** The source contains example testing schedules and targets; Sehti does not convert them into universal instructions or personalized goals.
+
+#### `NIDDK-DIAB-HEART`
+
+- **Title:** Diabetes, Heart Disease, & Stroke
+- **Publisher:** U.S. National Institute of Diabetes and Digestive and Kidney Diseases
+- **URL:** https://www.niddk.nih.gov/health-information/diabetes/overview/preventing-problems/heart-disease-stroke
+- **Verified:** 2026-12-03
+- **Use:** Cardiovascular-risk relationship, blood-pressure/lipid/smoking follow-up, and urgent heart-attack or stroke symptom context.
+- **Limits:** Individual risk assessment and preventive treatment require a healthcare professional.
+
+#### `NIDDK-DIAB-MEDICINES`
+
+- **Title:** Insulin, Medicines, & Other Diabetes Treatments
+- **Publisher:** U.S. National Institute of Diabetes and Digestive and Kidney Diseases
+- **URL:** https://www.niddk.nih.gov/health-information/diabetes/overview/insulin-medicines-treatments
+- **Verified:** 2026-12-03
+- **Use:** Treatment individualization, medicine side effects, hypoglycemia questions, missed-dose and sick-day questions, and adherence to the prescribed plan.
+- **Limits:** Sehti does not choose a medicine, dose, device, timing, or sick-day adjustment.
+
 #### `ADA-SEVERE-HYPO`
 
 - **Title:** Severe Hypoglycemia (Severe Low Blood Glucose)
@@ -169,6 +205,25 @@ The five food-catalog batches contain 120 Moroccan foods and dishes with triling
 - **Updated:** 2025-02
 - **Verified:** 2026-12-03
 - **Use:** Patient-facing overview and relationship with kidney/cardiovascular health.
+
+#### `NIAMS-GOUT-2023`
+
+- **Title:** Gout: Diagnosis, Treatment, and Steps to Take
+- **Publisher:** U.S. National Institute of Arthritis and Musculoskeletal and Skin Diseases
+- **URL:** https://www.niams.nih.gov/health-topics/gout/diagnosis-treatment-and-steps-to-take
+- **Last reviewed:** 2023-12
+- **Verified:** 2026-12-03
+- **Use:** Diagnostic methods, individualized treatment goals, flare joint care, limits of lifestyle-only management, and care-team roles.
+- **Limits:** Patient overview; medication selection and urate targets remain clinician-directed.
+
+#### `NIDDK-KIDNEY-STONES`
+
+- **Title:** Definition & Facts for Kidney Stones
+- **Publisher:** U.S. National Institute of Diabetes and Digestive and Kidney Diseases
+- **URL:** https://www.niddk.nih.gov/health-information/urologic-diseases/kidney-stones/definition-facts
+- **Verified:** 2026-12-03
+- **Use:** Stone types, uric-acid-stone context, association with gout, symptoms requiring care, and the need to identify the stone rather than assume its cause.
+- **Limits:** Fluid and diet advice depends on stone type, kidney/heart health, and professional assessment; Sehti supplies no universal fluid target.
 
 #### `EULAR-GOUT-LAY`
 

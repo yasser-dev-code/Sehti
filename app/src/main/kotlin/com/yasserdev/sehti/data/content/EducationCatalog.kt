@@ -66,7 +66,7 @@ object EducationCatalog {
             publishedOrUpdated = null,
             verifiedOn = "2026-12-03",
         ),
-    ) + EducationCatalogBatch2.sources).associateBy(MedicalSource::id)
+    ) + EducationCatalogBatch2.sources + EducationCatalogBatch3.sources).associateBy(MedicalSource::id)
 
     val articles: List<HealthArticle> = listOf(
         diabetesOverview(),
@@ -75,7 +75,7 @@ object EducationCatalog {
         goutOverview(),
         goutFlareAndRedFlags(),
         combinedKidneyAndHydration(),
-    ) + EducationCatalogBatch2.articles
+    ) + EducationCatalogBatch2.articles + EducationCatalogBatch3.articles
 
     fun article(id: String): HealthArticle? = articles.firstOrNull { it.id == id }
 

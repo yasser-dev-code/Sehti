@@ -59,6 +59,11 @@ fun searchArticles(
         .mapNotNull { article ->
             val selected = article.localized(displayLanguage)
             val selectedTitle = normalizeSearchText(selected.title)
+            val selectedKeywords = selected.keywords.map(::normalizeSearchText)
+            val allTitles = article.translations.values.map { normalizeSearchText(it.title) }
+            val allKeywords = article.translations.values.flatMap { localized ->
+                localized.keywords.map(::normalizeSearchText)
+            }
             val selectedText = normalizeSearchText(
                 listOf(
                     selected.title,
@@ -72,10 +77,15 @@ fun searchArticles(
 
             val score = when {
                 normalizedQuery.isBlank() -> 0
-                selectedTitle == normalizedQuery -> 400
-                selectedTitle.startsWith(normalizedQuery) -> 300
-                normalizedQuery in selectedTitle -> 200
-                tokens.all { it in selectedText } -> 100
+                selectedTitle == normalizedQuery -> 500
+                allTitles.any { it == normalizedQuery } -> 475
+                selectedTitle.startsWith(normalizedQuery) -> 450
+                allTitles.any { it.startsWith(normalizedQuery) } -> 425
+                normalizedQuery in selectedTitle -> 400
+                allTitles.any { normalizedQuery in it } -> 375
+                normalizedQuery in selectedKeywords -> 350
+                normalizedQuery in allKeywords -> 325
+                tokens.all { it in selectedText } -> 150
                 else -> 50
             } + if (article.id in favoriteIds) 5 else 0
             article to score

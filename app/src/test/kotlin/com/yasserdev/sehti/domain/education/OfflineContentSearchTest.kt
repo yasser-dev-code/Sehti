@@ -30,6 +30,22 @@ class OfflineContentSearchTest {
 
         assertEquals("diabetes-hypoglycemia", byArabicWhileFrench.first().id)
         assertEquals("diabetes-hypoglycemia", byFrenchWhileArabic.first().id)
+        assertEquals(
+            "gout-kidney-stones-joints-and-myths",
+            searchArticles(
+                EducationCatalog.articles,
+                "حصى الكلى",
+                AppLanguage.FRENCH,
+            ).first().id,
+        )
+        assertEquals(
+            "diabetes-gout-physical-activity",
+            searchArticles(
+                EducationCatalog.articles,
+                "activité",
+                AppLanguage.ARABIC,
+            ).first().id,
+        )
     }
 
     @Test

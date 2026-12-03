@@ -80,6 +80,48 @@
       "languages": {"ar": "translation_review_pending", "ary": "translation_review_pending", "fr": "translation_review_pending"}
     },
     {
+      "id": "diabetes-eye-kidney-heart-checks",
+      "topic": "diabetes",
+      "status": "source_verified",
+      "sourceIds": ["NIDDK-DIAB-EYE", "NIDDK-DIAB-KIDNEY", "NIDDK-DIAB-HEART"],
+      "languages": {"ar": "translation_review_pending", "ary": "translation_review_pending", "fr": "translation_review_pending"}
+    },
+    {
+      "id": "diabetes-medicines-and-sick-days",
+      "topic": "diabetes",
+      "status": "source_verified",
+      "sourceIds": ["NIDDK-DIAB-MEDICINES", "NIDDK-HYPO", "CDC-DKA-2024"],
+      "languages": {"ar": "translation_review_pending", "ary": "translation_review_pending", "fr": "translation_review_pending"}
+    },
+    {
+      "id": "gout-diagnosis-and-urate-results",
+      "topic": "gout",
+      "status": "source_verified",
+      "sourceIds": ["NICE-GOUT-NG219", "NIAMS-GOUT-2023", "ACR-GOUT-FACT-2025"],
+      "languages": {"ar": "translation_review_pending", "ary": "translation_review_pending", "fr": "translation_review_pending"}
+    },
+    {
+      "id": "gout-kidney-stones-joints-and-myths",
+      "topic": "gout",
+      "status": "source_verified",
+      "sourceIds": ["NIAMS-GOUT-2023", "NIDDK-KIDNEY-STONES", "NICE-GOUT-NG219"],
+      "languages": {"ar": "translation_review_pending", "ary": "translation_review_pending", "fr": "translation_review_pending"}
+    },
+    {
+      "id": "diabetes-gout-physical-activity",
+      "topic": "combined",
+      "status": "source_verified",
+      "sourceIds": ["NIDDK-DIAB-HEALTHY-LIVING", "NIAMS-GOUT-2023", "NIDDK-DIAB-FOOT"],
+      "languages": {"ar": "translation_review_pending", "ary": "translation_review_pending", "fr": "translation_review_pending"}
+    },
+    {
+      "id": "diabetes-gout-medicine-safety",
+      "topic": "combined",
+      "status": "source_verified",
+      "sourceIds": ["NIDDK-DIAB-MEDICINES", "NIAMS-GOUT-2023", "NICE-GOUT-NG219", "NIDDK-DIAB-KIDNEY"],
+      "languages": {"ar": "translation_review_pending", "ary": "translation_review_pending", "fr": "translation_review_pending"}
+    },
+    {
       "id": "morocco-emergency-numbers",
       "topic": "emergency",
       "status": "source_verified",

@@ -29,6 +29,11 @@ fun searchFoods(
         .mapNotNull { food ->
             val selected = food.localized(displayLanguage)
             val selectedName = normalizeSearchText(selected.name)
+            val selectedAliases = selected.aliases.map(::normalizeSearchText)
+            val allNames = food.translations.values.map { normalizeSearchText(it.name) }
+            val allAliases = food.translations.values
+                .flatMap { it.aliases }
+                .map(::normalizeSearchText)
             val selectedText = normalizeSearchText(
                 listOf(selected.name, selected.aliases.joinToString(" "), selected.description)
                     .joinToString(" "),
@@ -38,10 +43,15 @@ fun searchFoods(
 
             val score = when {
                 normalizedQuery.isBlank() -> 0
-                selectedName == normalizedQuery -> 400
-                selectedName.startsWith(normalizedQuery) -> 300
-                normalizedQuery in selectedName -> 200
-                tokens.all { it in selectedText } -> 100
+                selectedName == normalizedQuery -> 500
+                normalizedQuery in selectedAliases -> 475
+                normalizedQuery in allNames -> 450
+                normalizedQuery in allAliases -> 425
+                selectedName.startsWith(normalizedQuery) -> 400
+                allNames.any { it.startsWith(normalizedQuery) } -> 350
+                normalizedQuery in selectedName -> 300
+                allNames.any { normalizedQuery in it } -> 250
+                tokens.all { it in selectedText } -> 150
                 else -> 50
             } + if (food.id in favoriteIds) 5 else 0
             food to score

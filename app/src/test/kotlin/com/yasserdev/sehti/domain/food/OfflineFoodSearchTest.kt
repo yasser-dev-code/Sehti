@@ -26,6 +26,9 @@ class OfflineFoodSearchTest {
         assertEquals("sweet-potatoes", searchFoods(foods, "batata hlouwa", AppLanguage.ARABIC).first().id)
         assertEquals("shrimp", searchFoods(foods, "القمرون", AppLanguage.FRENCH).first().id)
         assertEquals("pomegranate", searchFoods(foods, "rommane", AppLanguage.DARIJA).first().id)
+        assertEquals("sesame-seeds", searchFoods(foods, "zenjlane", AppLanguage.FRENCH).first().id)
+        assertEquals("preserved-lemon", searchFoods(foods, "hamd mssayer", AppLanguage.ARABIC).first().id)
+        assertEquals("okra", searchFoods(foods, "gnaouia", AppLanguage.DARIJA).first().id)
     }
 
     @Test

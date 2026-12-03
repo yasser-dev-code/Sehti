@@ -43,6 +43,8 @@ private fun arabicGuidance(profile: FoodGuidanceProfile) = LocalizedFoodGuidance
             "المشروب بلا سكر مضاف لا يضيف السكر السائل نفسه، لكن الحليب والمرافق وما تضيفه للكأس يدخل في خطة الوجبة."
         FoodGuidanceProfile.STARCHY_SIDE ->
             "الخضر النشوية مثل البطاطس تدخل في حساب الكربوهيدرات؛ الحصة وطريقة الطهي وما يرافقها جزء من خطة الوجبة."
+        FoodGuidanceProfile.SALTY_CONDIMENT ->
+            "يُستعمل هذا الطعام غالباً كمرافق صغير وليس علاجاً للسكري؛ انتبه للملح وللخبز أو النشويات في الوجبة كاملة."
     },
     gout = when (profile) {
         FoodGuidanceProfile.ORGAN_MEAT ->
@@ -80,6 +82,7 @@ private fun arabicGuidance(profile: FoodGuidanceProfile) = LocalizedFoodGuidance
         FoodGuidanceProfile.SWEET_DRINK -> "الحجم مهم؛ الكأس الكبير وإعادة الملء يزيدان السكر سريعاً. ناقش بديلاً غير محلى يناسب خطة السوائل."
         FoodGuidanceProfile.UNSWEETENED_DRINK -> "احتسب عدد الأكواب ضمن خطة السوائل الشخصية، خاصة عند مرض الكلى أو القلب، ولا تفترض أن المزيد أفضل."
         FoodGuidanceProfile.STARCHY_SIDE -> "ضع كمية محددة في الطبق واحسبها مع الخبز والحبوب الأخرى بدل جمع عدة مصادر نشوية بلا انتباه."
+        FoodGuidanceProfile.SALTY_CONDIMENT -> "استعمل كمية صغيرة كمرافق واحتسب الملح من بقية الطبق، خاصة إذا طلب منك الفريق الصحي الحد منه."
         else -> "اجعل الكمية جزءاً من طبق متوازن وتجنب مضاعفة اللحم أو السمك أو البيض من دون مراعاة الخطة الكاملة."
     },
     preparation = when (profile) {
@@ -102,6 +105,7 @@ private fun arabicGuidance(profile: FoodGuidanceProfile) = LocalizedFoodGuidance
         FoodGuidanceProfile.SWEET_DRINK -> "حضّره أو اطلبه بلا سكر أو بسكر أقل، ولا تعوضه تلقائياً بعصير محلى."
         FoodGuidanceProfile.UNSWEETENED_DRINK -> "حضّره بلا سكر أو عسل مضاف، وانتبه للحليب أو الحلويات التي تقدم معه."
         FoodGuidanceProfile.STARCHY_SIDE -> "فضّل السلق أو الفرن مع زيت وملح مقاسين على القلي، وأضف خضراً غير نشوية عند الإمكان."
+        FoodGuidanceProfile.SALTY_CONDIMENT -> "صفّه أو اشطفه عند ملاءمة ذلك للطعام، ولا تضف ملحاً آخر تلقائياً إلى الطبق."
     },
     precautions = "الوصفات والأحجام تختلف بين البيوت والمطاعم. عند مرض الكلى أو القلب قد تتغير حدود السوائل والبوتاسيوم والفوسفور والبروتين والملح؛ اتبع الطبيب أو أخصائي التغذية.",
 )
@@ -126,6 +130,7 @@ private fun darijaGuidance(profile: FoodGuidanceProfile) = LocalizedFoodGuidance
         FoodGuidanceProfile.SWEET_DRINK -> "السكر فالمشروب كيوصل بسرعة والحصة ديالو كتضيع بسهولة. خاص المشروبات المحلاة تنقص، وما تعالجش بها هبوط السكر إلا حسب خطتك."
         FoodGuidanceProfile.UNSWEETENED_DRINK -> "المشروب بلا سكر مضاف ما فيهش نفس السكر السائل، ولكن الحليب وشنو كتاكل معاه وشنو كتزيد للكاس كيدخلو فالخطة."
         FoodGuidanceProfile.STARCHY_SIDE -> "الخضرة النشوية بحال البطاطا كتدخل فحساب الكربوهيدرات؛ الكمية والطياب وشنو كيتاكل معاها داخلين فالخطة."
+        FoodGuidanceProfile.SALTY_CONDIMENT -> "هاد الماكلة كتكون غالباً مرافق صغير وماشي علاج للسكري؛ رد البال للملحة والخبز ولا النشويات فالوجبة كاملة."
     },
     gout = when (profile) {
         FoodGuidanceProfile.ORGAN_MEAT -> "الدوارة والكبدة مركزين فالبيورينات؛ ACR كتنصح بنقص البيورينات عند مرضى النقرس، والدوا الموصوف كيبقى أساس العلاج."
@@ -157,6 +162,7 @@ private fun darijaGuidance(profile: FoodGuidanceProfile) = LocalizedFoodGuidance
         FoodGuidanceProfile.SWEET_DRINK -> "الحجم كيفرق؛ الكاس الكبير والتعاود كيزيد السكر بسرعة. اختار غير المحلى إلا ناسب خطة السوائل."
         FoodGuidanceProfile.UNSWEETENED_DRINK -> "حسب الكيسان مع خطة السوائل ديالك، خصوصاً مع مرض الكلاوي ولا القلب، وما تفترضش أن الكثرة حسن."
         FoodGuidanceProfile.STARCHY_SIDE -> "حط كمية محددة فالطبق وحسبها مع الخبز والحبوب الخرين بلا ما تجمع بزاف ديال النشويات بلا ما ترد البال."
+        FoodGuidanceProfile.SALTY_CONDIMENT -> "خد كمية صغيرة كمرافق وحسب الملحة ديال الطبق كامل، خصوصاً إلا قال ليك الطاقم الصحي تنقصها."
         else -> "دخل الكمية فطبق متوازن وما تضاعفش اللحم ولا الحوت ولا البيض بلا ما تحسب الخطة كاملة."
     },
     preparation = when (profile) {
@@ -179,6 +185,7 @@ private fun darijaGuidance(profile: FoodGuidanceProfile) = LocalizedFoodGuidance
         FoodGuidanceProfile.SWEET_DRINK -> "وجد ولا طلب المشروب بلا سكر ولا بسكر أقل، وما تعوضوش تلقائياً بعصير محلى."
         FoodGuidanceProfile.UNSWEETENED_DRINK -> "وجدو بلا سكر ولا عسل مضاف، ورد البال للحليب ولا الحلوة اللي كتجي معاه."
         FoodGuidanceProfile.STARCHY_SIDE -> "اختار السلق ولا الفرن بزيت وملحة مقاسين حسن من القلي، وزيد خضرة ماشي نشوية إلا أمكن."
+        FoodGuidanceProfile.SALTY_CONDIMENT -> "صفيه ولا غسلو إلا كانت الماكلة كتسمح، وما تزيدش الملحة تلقائياً فالطبق."
     },
     precautions = "الوصفة والحجم كيختلفو بين الديور والمطاعم. مع مرض الكلاوي ولا القلب تقدر تتبدل السوائل والبوتاسيوم والفوسفور والبروتين والملح؛ تبع الطبيب ولا أخصائي التغذية.",
 )
@@ -203,6 +210,7 @@ private fun frenchGuidance(profile: FoodGuidanceProfile) = LocalizedFoodGuidance
         FoodGuidanceProfile.SWEET_DRINK -> "Le sucre liquide arrive rapidement et la portion est facile à sous-estimer. Limitez les boissons sucrées et ne les utilisez pour une hypoglycémie que selon votre plan personnel."
         FoodGuidanceProfile.UNSWEETENED_DRINK -> "Sans sucre ajouté, la boisson n’apporte pas le même sucre liquide ; lait, accompagnements et ajouts dans la tasse comptent toutefois dans le plan."
         FoodGuidanceProfile.STARCHY_SIDE -> "Un légume féculent comme la pomme de terre compte parmi les glucides ; portion, cuisson et accompagnements font partie du plan de repas."
+        FoodGuidanceProfile.SALTY_CONDIMENT -> "Souvent utilisé en petit accompagnement, cet aliment ne traite pas le diabète ; surveillez sel, pain et autres féculents du repas entier."
     },
     gout = when (profile) {
         FoodGuidanceProfile.ORGAN_MEAT -> "Les abats sont une source concentrée de purines. L’ACR recommande conditionnellement de limiter les purines dans la goutte ; le traitement prescrit reste central."
@@ -234,6 +242,7 @@ private fun frenchGuidance(profile: FoodGuidanceProfile) = LocalizedFoodGuidance
         FoodGuidanceProfile.SWEET_DRINK -> "Le volume compte : grand verre et resservice augmentent vite le sucre. Choisissez une option non sucrée compatible avec le plan hydrique."
         FoodGuidanceProfile.UNSWEETENED_DRINK -> "Comptez les tasses dans votre plan hydrique, surtout en cas de maladie rénale ou cardiaque ; davantage n’est pas automatiquement préférable."
         FoodGuidanceProfile.STARCHY_SIDE -> "Servez une quantité définie et comptez-la avec pain et autres céréales pour éviter d’accumuler plusieurs féculents sans le remarquer."
+        FoodGuidanceProfile.SALTY_CONDIMENT -> "Utilisez une petite quantité en accompagnement et comptez le sel du plat entier, surtout si l’équipe soignante vous demande de le limiter."
         else -> "Intégrez la quantité à une assiette équilibrée et évitez de doubler viande, poisson ou œufs sans considérer le plan complet."
     },
     preparation = when (profile) {
@@ -256,6 +265,7 @@ private fun frenchGuidance(profile: FoodGuidanceProfile) = LocalizedFoodGuidance
         FoodGuidanceProfile.SWEET_DRINK -> "Préparez ou commandez sans sucre ou moins sucré, sans le remplacer automatiquement par un jus sucré."
         FoodGuidanceProfile.UNSWEETENED_DRINK -> "Préparez sans sucre ni miel ajouté et tenez compte du lait ou des pâtisseries servis avec."
         FoodGuidanceProfile.STARCHY_SIDE -> "Préférez eau ou four avec huile et sel mesurés à la friture, et ajoutez des légumes non féculents si possible."
+        FoodGuidanceProfile.SALTY_CONDIMENT -> "Égouttez ou rincez si l’aliment s’y prête, et n’ajoutez pas automatiquement davantage de sel au plat."
     },
     precautions = "Recettes et portions varient entre foyers et restaurants. Une maladie rénale ou cardiaque peut modifier liquides, potassium, phosphore, protéines et sel : suivez le médecin ou le diététicien.",
 )

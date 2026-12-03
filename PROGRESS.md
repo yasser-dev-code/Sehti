@@ -6,13 +6,13 @@ This file is the authoritative handoff record for continuing Sehti development i
 
 - **Last updated:** 2026-12-03 (Africa/Casablanca)
 - **Project path:** `C:\Users\yasse\Desktop\Sehti`
-- **Current phase:** Phase 3 — source-linked offline educational content and discovery; first four 24-food Moroccan catalog batches complete
-- **Overall status:** Active development; core journals/reminders/trackers, 10 source-verified trilingual articles, a 96-entry source-verified Moroccan food guide, cross-catalog offline search, and executable content/source integrity checks are complete; one final 24-food batch remains to reach the 120-entry target
+- **Current phase:** Phase 3 — source-linked offline educational content and discovery; all five Moroccan food-catalog batches and the 120-entry target are complete
+- **Overall status:** Active development; core journals/reminders/trackers, 10 source-verified trilingual articles, a 120-entry source-verified Moroccan food guide, cross-catalog offline search, and executable content/source integrity checks are complete; the next content priority is the remaining diabetes, gout, and combined-condition encyclopedia coverage
 - **Application version target:** 1.0.0 (`versionCode` 1)
 - **Application ID:** `com.yasserdev.sehti`
 - **Minimum Android version:** Android 8.0 / API 26
 - **Primary device target:** Samsung Galaxy A03s (SM-A037F/DS)
-- **Latest implementation commit:** `9cc8d40` — `feat: expand Moroccan food guide to 96 entries`
+- **Latest implementation commit:** `d040361` — `feat: complete 120-entry Moroccan food guide`
 
 ## Completed features and tasks
 
@@ -265,6 +265,17 @@ This file is the authoritative handoff record for continuing Sehti development i
 - Manually enabled airplane mode and disabled Wi-Fi, then cold-launched Sehti in 2.357 seconds. Search `hamd mssayer` found `Citron confit`; its qualified orange explanation, small-quantity wording, whole-dish salt accounting, drain/rinse suggestion, and kidney/heart precautions rendered offline. Airplane mode was returned to off and Wi-Fi reconnected to the validated emulator network.
 - Created implementation checkpoint commit `9cc8d40`.
 
+### Milestone 21 — completed 120-entry Moroccan food guide (2026-12-03)
+
+- Added the fifth immutable 24-entry batch and reached the requested 120 unique source-verified foods and dishes. New coverage includes barley couscous, corn bread, vermicelli, couscous tfaya, zammita/sellou, lamb-prune tagine, kefta-egg tagine, mrouzia, fried white fish, stuffed sardines, merguez, avocado, strawberries, clementines, dried prunes, raisins, dried apricots, pistachios, sunflower seeds, food-grade argan oil, smen, table sugar, jam, and Moroccan carrot salad.
+- Reopened the official HCP/FAO Moroccan Food Composition Table overview. It states that the national reference documents commonly consumed Moroccan foods and dishes and explicitly lists couscous tfaya and zammita among its examples. The app deliberately omits the source's numeric composition values and retains only qualitative, non-prescriptive guidance linked to HCP/FAO, WHO, NIDDK, NICE, and ACR sources.
+- Expanded the executable contract to exactly 120 inventory-linked foods with 120 unique IDs, unique localized names, complete Arabic/Darija/French identity, non-empty aliases, all guidance fields, approved HTTPS source hosts, source-verified/review-pending status, and no invented numeric nutrition or serving claims. Added cross-language searches for `tfaya`, `sellou`, and `zbib`.
+- Focused `testDebugUnitTest compileDebugAndroidTestKotlin` passed in 1m 52s with 39 tasks. Two earlier launch attempts did not execute source tests: the first omitted the established external Gradle home and the second placed the mirror where the sandboxed Java child could not see it. The verified pass used the documented disposable `%TEMP%` mirror, external Gradle cache, AAPT override, and stable debug key.
+- The clean full `testDebugUnitTest lintDebug assembleDebug assembleDebugAndroidTest` gate passed in 4m 41s with all 89 tasks executed. The stable-key API 37.1 suite passed all 25 tests in 49.606 seconds.
+- Final debug APK: 15,676,563 bytes, SHA-256 `55EFA45F405C5EA518CF515B289CE90BFC8C2186C94152700F134A384DD0B37B`. AndroidTest APK: 1,228,948 bytes, SHA-256 `D89EFF872A69EF8FDDA80491C88B681C9A623FEE5509E72DD77990AB9A7FD1EE`.
+- Manually set airplane mode on, disabled Wi-Fi, and cold-launched the retained French/dark/large app state in 2.467 seconds. Sehti visibly reported `Hors ligne`; search `tfaya` rendered the new `Couscous tfaya` result, its orange written qualification, composite-dish and portion context, and packaged source metadata. The Windows emulator input bridge did not forward typed text, so only text entry used the emulator's Android input channel; the rendered workflow was visually inspected. Airplane mode was restored to off and Wi-Fi reconnected to `AndroidWifi` with a usable connection.
+- Created implementation checkpoint commit `d040361`.
+
 ## Environment audit
 
 | Component | Observed state | Notes |
@@ -450,6 +461,12 @@ The current Compose 1.13 artifacts require compile SDK 37.1 or newer. Platform 3
 - Fourth food-batch API 37.1 suite: passed. `AndroidJUnitRunner` reported `OK (25 tests)` in 49.955 seconds.
 - Final fourth-food-batch debug APK: 15,676,563 bytes; SHA-256 `B76788BF0A30BC6BF94339436682F6F25D4D6CBAC47C7517EE3DD8CBC1CF1CFA`. AndroidTest APK: 1,228,948 bytes; SHA-256 `D89EFF872A69EF8FDDA80491C88B681C9A623FEE5509E72DD77990AB9A7FD1EE`.
 - Manual fourth-food-batch offline check: passed in French/dark/large with airplane mode on and Wi-Fi off. Moroccan alias search `hamd mssayer` found preserved lemon and exposed its qualified salty-condiment guidance offline. Connectivity was restored to airplane off and Wi-Fi connected afterward.
+- Final food-batch source/inventory preflight: passed with 120 JSON records, 120 unique IDs, and 24 entries in the immutable fifth batch. `git diff --check` was clean apart from expected Windows line-ending notices.
+- Final food-batch focused gate: `testDebugUnitTest compileDebugAndroidTestKotlin` passed in 1m 52s with 39 tasks. Two prior build-start attempts were environment-only failures before source tests: one lacked the external Gradle home and one used a mirror not visible to the sandboxed Java child.
+- Final food-batch full regression gate: `testDebugUnitTest lintDebug assembleDebug assembleDebugAndroidTest` passed in 4m 41s with 89 tasks executed.
+- Final food-batch API 37.1 suite: passed. `AndroidJUnitRunner` reported `OK (25 tests)` in 49.606 seconds.
+- Final 120-food debug APK: 15,676,563 bytes; SHA-256 `55EFA45F405C5EA518CF515B289CE90BFC8C2186C94152700F134A384DD0B37B`. AndroidTest APK: 1,228,948 bytes; SHA-256 `D89EFF872A69EF8FDDA80491C88B681C9A623FEE5509E72DD77990AB9A7FD1EE`.
+- Manual final-batch offline check: passed in retained French/dark/large state with airplane mode on and Wi-Fi disabled. Sehti showed `Hors ligne`; `tfaya` found `Couscous tfaya`, and the detail exposed its written orange qualification, portion context, and packaged sources. Airplane mode was restored to off and Wi-Fi reconnected to usable `AndroidWifi`.
 
 ### Not yet run
 
@@ -495,7 +512,7 @@ There are currently no known source-compilation, unit-test, lint, or debug-assem
 - [ ] Diabetes encyclopedia with article-level citations and review status. (Overview, hypoglycemia, foot care, monitoring/HbA1c, and hyperglycemia/DKA are complete; broader eye/kidney/cardiovascular complications, prevention, activity, medication, Ramadan, and routine-exam coverage remains.)
 - [ ] Gout encyclopedia with article-level citations and review status. (Overview, flare/red flags, and long-term prescribed treatment/follow-up are complete; broader diagnosis, urate measurements, kidney stones, joint protection, prevention, and misconception coverage remains.)
 - [ ] Combined diabetes/gout guidance with kidney-health qualifications. (Individualized kidney/hydration and balanced-eating articles are complete; broader activity, weight, meal planning, protein/dairy, extreme-diet, and fasting guidance remains.)
-- [ ] Moroccan food encyclopedia (96/120 source-verified entries complete with trilingual identity, exact citations, qualitative diabetes/gout/kidney guidance, filters, favorites, recent items, and offline detail UI; one final 24-entry batch remains and unverifiable claims must still be omitted).
+- [x] Moroccan food encyclopedia (120/120 source-verified entries complete with trilingual identity, exact citations, qualitative diabetes/gout/kidney guidance, filters, favorites, recent items, offline detail UI, executable integrity checks, full regression/device gates, and real airplane-mode discovery. Independent clinical and translation review remain release-quality requirements and no content is labeled clinically reviewed.)
 - [ ] Moroccan meal ideas, healthier recipes, sample seven-day plan, shopping guidance, and Ramadan precautions.
 - [x] Global trilingual offline search with Arabic normalization, article/food results, favorites, filters, alphabetical browsing, and recent items. (Cross-language JVM coverage, compact 25-test device suite, and manual airplane-mode food/article persistence checks pass.)
 
@@ -503,7 +520,7 @@ There are currently no known source-compilation, unit-test, lint, or debug-assem
 
 - [ ] Automated test suite for domain logic, storage, search, localization, reminders, journals, exports, deletion, UI/navigation, and offline constraints.
 - [ ] Translation completeness and RTL/LTR validation.
-- [ ] Medical-reference integrity, missing-citation, and duplicate-content validation. (Executable checks now cover all readable articles and exact inventory citations; extend the same contract to foods, recipes, screenshots, and release documentation.)
+- [ ] Medical-reference integrity, missing-citation, and duplicate-content validation. (Executable checks now cover every readable article and all 120 foods with exact inventory citations, source hosts, review states, translation presence, duplicate IDs/names, and unsupported numeric claims; extend the contract to recipes, screenshots, and release documentation.)
 - [ ] Accessibility and low-end performance checks.
 - [x] Create/configure a compact API-compatible AVD and run the current Room/Compose instrumentation suite.
 - [ ] Capture at least 20 real application screenshots in `docs/screenshots/` using fictional data.
@@ -516,11 +533,11 @@ There are currently no known source-compilation, unit-test, lint, or debug-assem
 
 ## Exact next steps
 
-1. Add the final immutable 24-food batch to reach at least 120 evidence-supported entries, prioritizing remaining traditional mixed dishes, fruits/dried fruits, seeds/nuts, fats/condiments, and processed examples that need explicit preparation, sugar, fat, or salt qualifications.
-2. Extend the exact inventory/source, duplicate-name/ID, translation-completeness, unsupported-number, review-status, and cross-language search tests to all 120 entries; then run a catalog-wide language/category/source review plus focused, full, API 37.1, and real airplane-mode checks.
-3. Continue the remaining diabetes, gout, and combined-condition encyclopedia topics: complications, prevention/activity, medicines, Ramadan/fasting, gout diagnosis/urate/kidney stones, joint protection, meal planning, protein/dairy, weight, and extreme-diet cautions.
-4. After the supporting food/article evidence is complete, implement source-linked Moroccan meal ideas, healthier recipes, shopping guidance, a clearly non-prescriptive seven-day example, and Ramadan precautions.
-5. Proceed to TalkBack/accessibility and low-memory checks, screenshots, documentation, CI, licensing, secure release signing, GitHub publication, and the final signed APK delivery.
+1. Add the next source-verified encyclopedia batch: diabetes eye/kidney/cardiovascular complications and routine examinations; gout diagnosis, urate measurements, kidney stones, joint protection, and common misconceptions; combined prevention/activity and prescribed-medicine safety boundaries.
+2. Add the remaining activity, weight, meal-planning, protein/dairy, extreme-diet, and Ramadan/fasting articles with kidney-health and medication qualifications, then rerun exact inventory/source/translation/review-status checks plus full/device/offline discovery gates.
+3. Implement source-linked Moroccan meal ideas, healthier recipe adaptations, shopping guidance, a clearly non-prescriptive seven-day example, and Ramadan precautions without universal meal plans, numeric treatment targets, or kidney-unsafe assumptions.
+4. Complete TalkBack/semantics, compact/large-text/RTL coverage, physical or equivalent low-memory/performance checks, dependency/license/security audits, and at least 20 fictional-data screenshots.
+5. Finish the trilingual README/privacy/security/contribution/change-log/license/third-party documentation and secret-free CI; then re-authenticate GitHub, complete a secure user-approved release-signing flow, verify/install the signed offline APK, publish `v1.0.0`, and export `C:\Users\yasse\Desktop\Sehti-v1.0.0.apk`.
 
 ## Session continuation procedure
 
@@ -560,3 +577,4 @@ Before ending a session:
 | 2026-12-03 | Second source-verified Moroccan food batch | `ef52c42` | Completed; 48 foods, 89-task gate, all 25 API 37.1 tests, and manual offline unsweetened-drink guidance passed |
 | 2026-12-03 | Third source-verified Moroccan food batch | `91fcf92` | Completed; 72 foods, 89-task gate, all 25 API 37.1 tests, and manual offline starchy-side guidance passed |
 | 2026-12-03 | Fourth source-verified Moroccan food batch and exact-name search ranking correction | `9cc8d40` | Completed; 96 foods, 89-task gate, all 25 API 37.1 tests, and manual offline salty-condiment guidance passed |
+| 2026-12-03 | Final source-verified Moroccan food batch and 120-entry catalog target | `d040361` | Completed; 120 foods, 89-task gate, all 25 API 37.1 tests, and manual offline couscous-tfaya workflow passed |

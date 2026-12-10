@@ -7,12 +7,12 @@ This file is the authoritative handoff record for continuing Sehti development i
 - **Last updated:** 2026-12-10 (Africa/Casablanca)
 - **Project path:** `C:\Users\yasse\Desktop\Sehti`
 - **Current phase:** Phase 4 — quality, accessibility, documentation, release preparation, and delivery; the source-linked educational/food/meal-planning product scope is complete
-- **Overall status:** Active development; core product/content scope, dependency/license/security documentation, trilingual guides/CI, the full 29-test API 37.1 suite, emulator TalkBack smoke, compact-AVD release performance/memory-pressure validation, and a privacy-reviewed 24-image fictional-data screenshot set are complete; remaining work is blocked on physical/human validation, GitHub re-authentication/live CI, and user-approved production signing
+- **Overall status:** Active release preparation; core product/content scope, dependency/license/security documentation, trilingual guides, the full 29-test API 37.1 suite, emulator TalkBack smoke, compact-AVD release performance/memory-pressure validation, a privacy-reviewed 24-image fictional-data screenshot set, public GitHub publication, and the first live CI run are complete; remaining work is blocked on physical/human validation and user-approved production signing
 - **Application version target:** 1.0.0 (`versionCode` 1)
 - **Application ID:** `com.yasserdev.sehti`
 - **Minimum Android version:** Android 8.0 / API 26
 - **Primary device target:** Samsung Galaxy A03s (SM-A037F/DS)
-- **Latest committed checkpoint before this update:** `9d32f46` — `docs: add fictional-data screenshot evidence`
+- **Latest committed checkpoint before this update:** `03c5dca` — `docs: record screenshot and layout milestone`
 
 ## Completed features and tasks
 
@@ -387,6 +387,14 @@ This file is the authoritative handoff record for continuing Sehti development i
 - Ran the temporary cleanup fixture successfully, which canceled staged reminders and deleted every fictional Room record plus glucose/water goals. Restored French/dark/large preferences, ungranted notification permission with original flags, disabled accessibility/no service, and force-stopped Sehti.
 - Created implementation/documentation commit `9d32f46`.
 
+### Milestone 31 — public GitHub publication and live CI verification (2026-12-10)
+
+- Re-authenticated GitHub CLI as `yasser-dev-code` with `repo` and `workflow` scopes after removing the stale local credential; no token was printed, committed, or added to the project.
+- Created the public repository `https://github.com/yasser-dev-code/Sehti`, attached it as `origin`, pushed the complete `main` history, and configured `main` to track `origin/main`.
+- Set the public description to “Offline trilingual Android health companion for Morocco — Arabic, Darija, and French” and added the topics `android`, `arabic`, `darija`, `french`, `health`, `jetpack-compose`, `kotlin`, `morocco`, `offline-first`, and `privacy`.
+- Verified the pinned, least-privilege `Android CI` workflow live on GitHub. Push run `48620071577` completed successfully in 4m 34s; its `Unit tests, lint, and APK assembly` job passed every step.
+- Repository: `https://github.com/yasser-dev-code/Sehti`. Successful run: `https://github.com/yasser-dev-code/Sehti/actions/runs/48620071577`.
+
 ## Environment audit
 
 | Component | Observed state | Notes |
@@ -400,7 +408,7 @@ This file is the authoritative handoff record for continuing Sehti development i
 | Emulator | Configured and boot-tested | `Sehti_API_37_1_LowMem`, Android/API 37.1, Google Play x86_64 16 KB-page image, 720 × 1280 compact profile; launch through Android Studio is required in the Codex sandbox |
 | Standalone Gradle | Not installed | Checked-in Gradle 9.6.0 Wrapper is the supported entry point |
 | Git | Installed | Version `2.56.1.windows.1`; global identity is configured |
-| GitHub CLI | Installed | Version `2.104.0`; saved authentication for `yasser-dev-code` is invalid (HTTP 401) |
+| GitHub CLI | Installed and authenticated | Version `2.104.0`; authenticated as `yasser-dev-code` with `repo` and `workflow` scopes; public repository push and live CI verification passed |
 
 The current Compose 1.13 artifacts require compile SDK 37.1 or newer. Platform 37.1 is now installed and checksum-verified. In the Codex sandbox, Gradle verification must use a disposable mirror under `%TEMP%` because Java child processes cannot write to otherwise authorized persistent paths; this does not affect normal Android Studio or local wrapper usage.
 
@@ -472,7 +480,7 @@ The current Compose 1.13 artifacts require compile SDK 37.1 or newer. Platform 3
 - SDK/build-tools/ADB inspection: passed.
 - Connected-device check: passed; zero devices found.
 - AVD discovery: passed; zero AVDs found.
-- GitHub authentication check: failed with HTTP 401 (expected blocker recorded below).
+- GitHub authentication/publication check: passed; `yasser-dev-code/Sehti` is public, `main` tracks `origin/main`, and live Actions run `48620071577` succeeded.
 - Static JSON parsing for the medical inventory: passed.
 - Static XML parsing for Android resources/manifest: passed.
 - Git whitespace/conflict-marker check (`git diff --check`): passed before implementation checkpoint.
@@ -625,11 +633,10 @@ No unexecuted test is considered passing.
 
 ## Current errors and blockers
 
-1. **GitHub authentication:** `gh auth status` reports an invalid token for `yasser-dev-code` (HTTP 401). Local development and commits can continue. Re-authentication will be requested only when remote repository work is ready.
-2. **Physical-device and human accessibility validation:** the compact API 37.1 AVD now passes all 29 device tests and the TalkBack 17 keyboard/focus smoke. No physical Samsung Galaxy A03s is connected, and automation cannot judge pronunciation, speech clarity, gesture comfort, or sustained low-end performance; those claims remain blocked on human/device access.
-3. **Release signing credentials:** no release keystore/password has been provided. Do not create or commit signing secrets without a secure user-approved flow. This blocks only the final signed release.
-4. **Independent medical review:** content may be researched and source-verified, but it must not be described as clinically reviewed until a qualified healthcare professional completes that review.
-5. **Independent legal review:** the GPL/commercial/contributor and third-party files are an engineering compliance foundation, not legal advice. Professional review remains required before relying on proprietary relicensing, external contributor agreements, trademark claims, or regulated commercial distribution.
+1. **Physical-device and human accessibility validation:** the compact API 37.1 AVD now passes all 29 device tests and the TalkBack 17 keyboard/focus smoke. No physical Samsung Galaxy A03s is connected, and automation cannot judge pronunciation, speech clarity, gesture comfort, or sustained low-end performance; those claims remain blocked on human/device access.
+2. **Release signing credentials:** no release keystore/password has been provided. Do not create or commit signing secrets without a secure user-approved flow. This blocks the final signed APK, release tag, and GitHub release.
+3. **Independent medical review:** content may be researched and source-verified, but it must not be described as clinically reviewed until a qualified healthcare professional completes that review.
+4. **Independent legal review:** the GPL/commercial/contributor and third-party files are an engineering compliance foundation, not legal advice. Professional review remains required before relying on proprietary relicensing, external contributor agreements, trademark claims, or regulated commercial distribution.
 There are currently no known source-compilation, unit-test, lint, or debug-assembly blockers.
 
 ## Remaining tasks and priorities
@@ -665,24 +672,23 @@ There are currently no known source-compilation, unit-test, lint, or debug-assem
 
 ### P2 — quality, documentation, and delivery
 
-- [ ] Automated test suite for domain logic, storage, search, localization, reminders, journals, exports, deletion, UI/navigation, and offline constraints.
-- [ ] Translation completeness and RTL/LTR validation.
+- [x] Automated test suite for domain logic, storage, search, localization, reminders, journals, exports, deletion, UI/navigation, and offline constraints. (The 90-task local gate, complete 29-test API 37.1 device suite, and first live GitHub-hosted unit/lint/assembly run pass; physical-device and human checks remain separate.)
+- [x] Translation completeness and RTL/LTR validation. (Executable resource/catalog completeness checks, trilingual safety-copy tests, the compact localization matrix, 24 reviewed screenshots, and the full device suite pass; independent professional translation review remains recommended.)
 - [x] Medical-reference integrity, missing-citation, and duplicate-content validation. (Executable checks cover every readable article, all 120 foods, and all eight meal modules with exact inventory/source links, review states, translation presence, duplicate IDs/names, and unsupported numeric-claim checks. Release-documentation tests now also enforce the real screenshot set, README links, and independent-review disclosures.)
 - [ ] Accessibility and low-end performance checks. (Static semantics audit, full 29-test AVD suite, real TalkBack 17 emulator keyboard/focus smoke, optimized cold-start/memory measurements, low-memory trim, and process-death restoration are complete. Software-renderer frame data is control-confounded; physical-device sustained performance and human spoken-output/gesture acceptance remain.)
 - [x] Create/configure a compact API-compatible AVD and run the current Room/Compose instrumentation suite.
 - [x] Capture at least 20 real application screenshots in `docs/screenshots/` using fictional data. (24 privacy-reviewed 720 × 1280 PNGs cover the requested French/Arabic/Darija, RTL/LTR, light/dark, records, reminders, education, food, meal, search, privacy/settings, and emergency surfaces; the temporary fixture and all staged data were removed.)
-- [x] Complete README files (English/French/Arabic), privacy, security, medical-source, contribution, change log, licensing, and third-party notices. (The screenshot sections truthfully remain placeholders until the separate real-screenshot task is complete.)
-- [x] Add a secret-free GitHub Actions build/test workflow. (Least-privilege workflow and local `actionlint` validation complete; live GitHub-hosted execution awaits publication.)
+- [x] Complete README files (English/French/Arabic), privacy, security, medical-source, contribution, change log, licensing, and third-party notices. (All three READMEs now include curated real screenshot galleries and explicit independent-review boundaries.)
+- [x] Add a secret-free GitHub Actions build/test workflow. (Least-privilege workflow, local checksum-verified `actionlint`, and live GitHub-hosted run `48620071577` all pass.)
 - [x] Audit dependency licenses for GPL and potential proprietary-distribution concerns. (All shipped runtime families are Apache-2.0 and GPLv3-compatible; EPL JUnit and BSD Hamcrest are test-only; exact notices/licenses are packaged; professional legal review remains required for proprietary distribution.)
-- [ ] Re-authenticate GitHub CLI, create or safely connect the public repository, push `main`, add description/topics, and verify CI.
+- [x] Re-authenticate GitHub CLI, create or safely connect the public repository, push `main`, add description/topics, and verify CI. (`https://github.com/yasser-dev-code/Sehti`; first live run succeeded in 4m 34s.)
 - [ ] Create release signing material through a secure user-approved process, build/sign/verify the release APK, install and test it in airplane mode, and export it to `C:\Users\yasse\Desktop\Sehti-v1.0.0.apk`.
 - [ ] Generate SHA-256, tag `v1.0.0`, and publish source release notes that disclose the medical review status.
 
 ## Exact next steps
 
-1. Re-authenticate GitHub CLI for `yasser-dev-code`, create or safely connect the public Sehti repository, push `main`, add the description/topics, and verify the pinned workflow live. Never expose or commit a token.
+1. Obtain user approval for a secure production keystore/password flow. Then rebuild, sign, verify, install/test offline, rerun final dependency/license/permission audits, generate SHA-256 and release notes, tag/publish `v1.0.0`, and export `C:\Users\yasse\Desktop\Sehti-v1.0.0.apk`.
 2. When a physical Galaxy A03s-class device and human listener are available, complete spoken Arabic/Darija/French, gesture, contrast, notification privacy, deletion/emergency action, sustained-scroll, startup, memory, and thermal acceptance. Do not repeat the completed 29-test/TalkBack/AVD/screenshot work unless relevant code changes.
-3. Obtain user approval for a secure production keystore/password flow. Then rebuild, sign, verify, install/test offline, rerun final dependency/license/permission audits, generate SHA-256 and release notes, tag/publish `v1.0.0`, and export `C:\Users\yasse\Desktop\Sehti-v1.0.0.apk`.
 
 ## Session continuation procedure
 
@@ -732,3 +738,4 @@ Before ending a session:
 | 2026-12-10 | Full 29-test API 37.1 suite and real TalkBack 17 emulator keyboard/focus smoke | `ba5b4c1` | Passed; preferences and accessibility/notification state restored, physical/human validation still pending |
 | 2026-12-10 | Compact-AVD optimized startup, memory pressure, process-death, and renderer-control validation | `docs: record compact performance validation` | Release build/install checks passed with a disposable debug signature; 1.280-second median cold start and ~31 MB PSS measured; physical renderer/thermal validation remains pending |
 | 2026-12-10 | Privacy-reviewed fictional-data screenshot set, README galleries, documentation integrity gate, and compact gout-card fix | `9d32f46` | Completed; 24 real PNGs, 90-task gate, all 29 device tests, fixture cleanup, and restored emulator state passed |
+| 2026-12-10 | Public GitHub publication, repository metadata, and first live Android CI run | `docs: record GitHub publication milestone` | Completed; public `main` push passed and Actions run `48620071577` succeeded in 4m 34s |

@@ -91,7 +91,7 @@ Pour les tests instrumentés :
 ./gradlew connectedDebugAndroidTest
 ```
 
-Le projet a été testé sur un AVD API 37.1 compact 720 × 1280 avec mémoire limitée. La source actuelle compile, les tests unitaires et lint passent, et les APK de développement s’assemblent. La nouvelle suite instrumentée de 29 tests et le parcours TalkBack réel restent en attente à cause d’une limite ADB de l’environnement d’automatisation ; les suites antérieures jusqu’à 27 tests ont réussi. Les preuves exactes figurent dans [PROGRESS.md](PROGRESS.md).
+Le projet a été testé sur un AVD API 37.1 compact 720 × 1280 avec mémoire limitée. La source actuelle compile, les tests unitaires et lint passent, les APK de développement s’assemblent et la suite instrumentée complète de 29 tests réussit. Un contrôle TalkBack 17 sur émulateur a couvert l’accueil initial et le focus/l’activation au clavier des destinations principales. Les performances sur un Galaxy A03s physique et une évaluation humaine de la restitution vocale restent en attente. Les preuves exactes figurent dans [PROGRESS.md](PROGRESS.md).
 
 ## Hors ligne, confidentialité et sécurité
 

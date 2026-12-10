@@ -99,7 +99,7 @@ Instrumentation tests require an API-compatible emulator or device:
 ./gradlew connectedDebugAndroidTest
 ```
 
-The project has been exercised on a compact 720 × 1280, low-memory API 37.1 AVD. The latest source compiles, unit tests pass, lint passes, and both debug APKs assemble. The newest 29-test instrumentation suite and real TalkBack traversal remain pending because the current automation sandbox cannot attach to the Android Studio ADB daemon; earlier suites through 27 tests passed on that AVD. See [PROGRESS.md](PROGRESS.md) for exact evidence and blockers.
+The project has been exercised on a compact 720 × 1280, low-memory API 37.1 AVD. The latest source compiles, unit tests pass, lint passes, both debug APKs assemble, and the complete 29-test instrumentation suite passes. A TalkBack 17 emulator smoke test covered onboarding and keyboard focus/activation across the core destinations. Physical Galaxy A03s performance and a human evaluation of spoken output remain pending. See [PROGRESS.md](PROGRESS.md) for exact evidence and blockers.
 
 ## Offline and privacy guarantees
 

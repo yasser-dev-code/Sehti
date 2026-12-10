@@ -4,6 +4,20 @@ plugins {
     id("com.google.devtools.ksp")
 }
 
+val generatedLegalAssets = layout.buildDirectory.dir("generated/sehtiLegalAssets")
+val prepareLegalAssets = tasks.register<org.gradle.api.tasks.Sync>("prepareLegalAssets") {
+    from(rootProject.file("LICENSE")) {
+        into("legal")
+    }
+    from(rootProject.file("THIRD_PARTY_NOTICES.md")) {
+        into("legal")
+    }
+    from(rootProject.file("docs/licenses")) {
+        into("legal/licenses")
+    }
+    into(generatedLegalAssets)
+}
+
 android {
     namespace = "com.yasserdev.sehti"
     compileSdk {
@@ -56,8 +70,13 @@ android {
     }
 
     sourceSets {
+        getByName("main").assets.directories.add(generatedLegalAssets.get().asFile.absolutePath)
         getByName("androidTest").assets.directories.add("$projectDir/schemas")
     }
+}
+
+tasks.named("preBuild").configure {
+    dependsOn(prepareLegalAssets)
 }
 
 ksp {

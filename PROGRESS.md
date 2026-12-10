@@ -7,12 +7,12 @@ This file is the authoritative handoff record for continuing Sehti development i
 - **Last updated:** 2026-12-10 (Africa/Casablanca)
 - **Project path:** `C:\Users\yasse\Desktop\Sehti`
 - **Current phase:** Phase 4 — quality, accessibility, documentation, release preparation, and delivery; the source-linked educational/food/meal-planning product scope is complete
-- **Overall status:** Active development; core product/content scope, dependency/license/security documentation, trilingual project guides, local CI, the full 29-test API 37.1 suite, and an emulator TalkBack keyboard smoke pass are complete; the next priorities are physical/human accessibility and low-end performance validation, screenshots, live GitHub CI verification, and release preparation
+- **Overall status:** Active development; core product/content scope, dependency/license/security documentation, trilingual project guides, local CI, the full 29-test API 37.1 suite, emulator TalkBack keyboard smoke, and measured compact-AVD release performance/memory-pressure validation are complete; the next actionable priority is the fictional-data screenshot set, while physical/human accessibility and sustained Galaxy A03s performance remain externally blocked
 - **Application version target:** 1.0.0 (`versionCode` 1)
 - **Application ID:** `com.yasserdev.sehti`
 - **Minimum Android version:** Android 8.0 / API 26
 - **Primary device target:** Samsung Galaxy A03s (SM-A037F/DS)
-- **Latest implementation commit:** `ba5b4c1` — `docs: record emulator accessibility validation`
+- **Latest committed checkpoint before this update:** `9a69377` — `docs: record device accessibility checkpoint`
 
 ## Completed features and tasks
 
@@ -362,6 +362,18 @@ This file is the authoritative handoff record for continuing Sehti development i
 - This is an emulator TalkBack and hardware-keyboard smoke test, not certification of speech quality or a substitute for a user evaluation. A physical Galaxy A03s-class device, human listening/gesture review, and measured low-end performance remain pending.
 - Updated all three README files with the real 29-test/TalkBack status and created documentation checkpoint commit `ba5b4c1`.
 
+### Milestone 29 — compact-AVD release performance and memory-pressure validation (2026-12-10)
+
+- Measured the retained French/dark/large configuration on the 720 × 1280, 320 dpi API 37.1 AVD. The guest reported 4,008,376 kB total RAM, 751,564 kB swap, no `ro.config.low_ram` flag, and the software `emulation` EGL renderer; this is a useful Galaxy A03s-class memory envelope but is not physical-device evidence.
+- Five stable-key debug cold starts measured 2,725–2,875 ms (median 2,862 ms). Idle debug memory was 85,498 kB total PSS and 210,416 kB total RSS.
+- Built the current minified/resource-shrunk release variant successfully in a disposable `%TEMP%` mirror. The final `assembleRelease` run passed in 2m 41s with 51 tasks (11 executed, 40 up-to-date), including release lint-vital and R8. The one missing release-only Compose compiler artifact was downloaded into the external Gradle cache; no dependency or source file changed.
+- Signed only the disposable performance APK with the existing local debug key so it could replace the installed debug package without erasing private state. `apksigner` verified v2/v3 signatures; the 1.9 MB test artifact SHA-256 was `B6BCA1B6F709DC048B3920D75B2BF78365323843E039DF9AD3C21D3375DE1D89`. This is not production signing material and is not a releasable APK.
+- Five optimized cold starts measured 1,144–1,541 ms (median 1,280 ms). Idle release memory was 31,046 kB total PSS and 154,560 kB total RSS; after scrolling the long French health library it was 29,532 kB PSS and 151,996 kB RSS with no swap use.
+- A `RUNNING_LOW` trim left the app alive and responsive. Android background eviction removed the process; relaunch completed in 759 ms, restored the French health-library route and independent-review status, and did not show onboarding or lose preferences.
+- Scripted release scrolling reported 66.04% janky frames on the dashboard and 54.05% on the long health library. The Android Settings control measured 68.15% under the same AVD/software-renderer method, so this setup cannot isolate real device rendering performance. These figures are recorded as an emulator limitation/failure, not concealed or claimed as a Galaxy A03s pass.
+- Reinstalled the milestone-26 debug APK, force-stopped Sehti, restored notification permission to ungranted with its original sensitive flags, and confirmed accessibility is disabled with no enabled service. The authoritative worktree remained clean and no generated APK, keystore, export, or device data entered Git.
+- No application defect was justified by the renderer-confounded frame data, so no source code changed. Physical sustained-scroll/startup/thermal testing on a Galaxy A03s-class device remains required.
+
 ## Environment audit
 
 | Component | Observed state | Notes |
@@ -586,12 +598,13 @@ The current Compose 1.13 artifacts require compile SDK 37.1 or newer. Platform 3
 - README/CI static validation: all local README targets exist, the branding SVG parses as XML, Google's repository lists `platforms;android-37.1`, and checksum-verified `actionlint` 1.7.12 reports zero workflow findings.
 - Latest API 37.1 device suite: passed. `AndroidJUnitRunner` reported `OK (29 tests)` in 73.254 seconds, including both accessibility-semantics additions.
 - TalkBack 17 emulator smoke: real service binding, onboarding controls, dashboard keyboard focus, localized core-route activation, settings restoration, and final accessibility-state restoration passed. Audible speech quality, gesture ergonomics with a human user, and physical-device behavior were not measured.
+- Compact-AVD optimized-build validation: `assembleRelease` passed in a disposable mirror; five release cold starts were 1.144–1.541 seconds (median 1.280 seconds), idle total PSS was 31,046 kB, long-library PSS was 29,532 kB, low-memory trim/background process death recovery passed, and retained French/dark/large state survived. Software-renderer scroll jank was 54–66%, with Android Settings at 68% under the same method, so physical rendering performance remains unverified.
 
 ### Not yet run
 
-- Release build/signing verification.
-- Human-evaluated spoken TalkBack output, gesture ergonomics, and physical low-end performance validation remain. The full 29-test suite and a real TalkBack keyboard/focus smoke now pass on the compact API 37.1 AVD.
-- Accessibility, performance, and low-memory validation.
+- Production release signing/installation verification with user-approved release credentials. A minified release build and disposable debug-key installation now pass, but that APK is intentionally not a release artifact.
+- Human-evaluated spoken TalkBack output, gesture ergonomics, and physical low-end performance validation remain. The full 29-test suite, real TalkBack keyboard/focus smoke, compact-AVD startup/memory-pressure run, and software-renderer control comparison now pass or are explicitly bounded as documented above.
+- Physical Galaxy A03s sustained scrolling, thermal behavior, notification delivery, and real-user accessibility acceptance.
 - Re-run dependency vulnerability, license, and permission audits against the final release graph after any dependency change and immediately before release signing.
 
 No unexecuted test is considered passing.
@@ -641,7 +654,7 @@ There are currently no known source-compilation, unit-test, lint, or debug-assem
 - [ ] Automated test suite for domain logic, storage, search, localization, reminders, journals, exports, deletion, UI/navigation, and offline constraints.
 - [ ] Translation completeness and RTL/LTR validation.
 - [ ] Medical-reference integrity, missing-citation, and duplicate-content validation. (Executable checks now cover every readable article and all 120 foods with exact inventory citations, source hosts, review states, translation presence, duplicate IDs/names, and unsupported numeric claims; extend the contract to recipes, screenshots, and release documentation.)
-- [ ] Accessibility and low-end performance checks. (Static semantics audit, full 29-test AVD suite, and real TalkBack 17 emulator keyboard/focus smoke pass; physical-device, human spoken-output/gesture, and measured performance checks remain.)
+- [ ] Accessibility and low-end performance checks. (Static semantics audit, full 29-test AVD suite, real TalkBack 17 emulator keyboard/focus smoke, optimized cold-start/memory measurements, low-memory trim, and process-death restoration are complete. Software-renderer frame data is control-confounded; physical-device sustained performance and human spoken-output/gesture acceptance remain.)
 - [x] Create/configure a compact API-compatible AVD and run the current Room/Compose instrumentation suite.
 - [ ] Capture at least 20 real application screenshots in `docs/screenshots/` using fictional data.
 - [x] Complete README files (English/French/Arabic), privacy, security, medical-source, contribution, change log, licensing, and third-party notices. (The screenshot sections truthfully remain placeholders until the separate real-screenshot task is complete.)
@@ -653,11 +666,10 @@ There are currently no known source-compilation, unit-test, lint, or debug-assem
 
 ## Exact next steps
 
-1. Complete the remaining accessibility acceptance on a physical Galaxy A03s-class device with a human listener: verify Arabic/Darija/French pronunciation, spoken chart/card descriptions, gesture order, keyboard activation, large text, contrast, notification privacy, Settings deletion, and emergency dial actions. The API 37.1 29-test suite and emulator TalkBack keyboard/focus smoke must not be repeated unless relevant code changes.
-2. Run compact/large-text/RTL and equivalent low-memory/performance validation focused on the longest content screens and Samsung Galaxy A03s constraints; record launch/scroll/memory evidence without claiming unperformed physical-device testing.
-3. Capture at least 20 real fictional-data application screenshots in `docs/screenshots/` across Arabic, Darija, French, RTL/LTR, light/dark, records, reminders, education, food, meal planning, privacy, and emergency states; ensure no private data or device identifiers are included.
-4. After screenshots are captured, replace the honest README screenshot placeholders with a curated, privacy-reviewed subset and extend the medical-reference integrity contract to screenshot/release documentation. The dependency/legal/security and trilingual documentation/CI implementation are otherwise complete; rerun their audits only after relevant changes or immediately before release.
-5. Re-authenticate GitHub, create or safely connect the public repository, push `main`, verify CI, complete a secure user-approved release-signing flow, install/test the signed offline APK, generate SHA-256 and release notes, tag/publish `v1.0.0`, and export `C:\Users\yasse\Desktop\Sehti-v1.0.0.apk`.
+1. Capture at least 20 real fictional-data application screenshots in `docs/screenshots/` across Arabic, Darija, French, RTL/LTR, light/dark, records, reminders, education, food, meal planning, privacy, and emergency states; ensure no private data or device identifiers are included.
+2. Replace the honest README screenshot placeholders with a curated, privacy-reviewed subset and extend the medical-reference integrity contract to screenshot/release documentation.
+3. When a physical Galaxy A03s-class device and human listener are available, complete spoken Arabic/Darija/French, gesture, contrast, notification privacy, deletion/emergency action, sustained-scroll, startup, memory, and thermal acceptance. Do not repeat the completed 29-test/TalkBack/AVD performance work unless relevant code changes.
+4. Re-authenticate GitHub, create or safely connect the public repository, push `main`, and verify live CI. Then complete a secure user-approved production-signing flow, install/test the signed APK offline, rerun final dependency/license/permission audits, generate SHA-256/release notes, tag/publish `v1.0.0`, and export `C:\Users\yasse\Desktop\Sehti-v1.0.0.apk`.
 
 ## Session continuation procedure
 
@@ -705,3 +717,4 @@ Before ending a session:
 | 2026-12-10 | Dependency, security, privacy, and licensing foundation with packaged legal assets | `7f32990` | Completed; OSV returned zero known records across all audited graphs, 90-task gate passed, and APK legal/permission inspection passed |
 | 2026-12-10 | Trilingual README files, repository branding, and pinned least-privilege Android CI | `ea77113` | Implemented; local links/SVG/SDK package checks passed and checksum-verified actionlint reported zero findings; live CI awaits GitHub push |
 | 2026-12-10 | Full 29-test API 37.1 suite and real TalkBack 17 emulator keyboard/focus smoke | `ba5b4c1` | Passed; preferences and accessibility/notification state restored, physical/human validation still pending |
+| 2026-12-10 | Compact-AVD optimized startup, memory pressure, process-death, and renderer-control validation | `docs: record compact performance validation` | Release build/install checks passed with a disposable debug signature; 1.280-second median cold start and ~31 MB PSS measured; physical renderer/thermal validation remains pending |

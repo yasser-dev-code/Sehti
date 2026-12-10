@@ -12,7 +12,7 @@ This file is the authoritative handoff record for continuing Sehti development i
 - **Application ID:** `com.yasserdev.sehti`
 - **Minimum Android version:** Android 8.0 / API 26
 - **Primary device target:** Samsung Galaxy A03s (SM-A037F/DS)
-- **Latest implementation commit:** `283e2ad` — `feat: add offline Moroccan meal planning`
+- **Latest implementation commit:** `669daed` — `fix: strengthen accessibility semantics`
 
 ## Completed features and tasks
 
@@ -313,6 +313,18 @@ This file is the authoritative handoff record for continuing Sehti development i
 - Manual airplane-mode walkthrough passed in retained French/dark/large state with Wi-Fi disabled. Sehti showed `Hors ligne`; the dashboard opened the new section; the educational/non-prescriptive and independent-review boundaries were readable; the first meal exposed its diabetes/kidney qualification and related food list; its button opened the packaged `Pain d’orge` detail offline; the seven-day rotation rendered through Sunday; and the packaged IDF/IDF-DAR source titles, publishers, and verification dates remained reachable offline. The emulator later stopped during the multi-day session interruption; no device process is assumed to remain running.
 - Created implementation checkpoint commit `283e2ad`.
 
+### Milestone 25 — first accessibility semantics hardening (2026-12-10; device validation pending)
+
+- Audited every custom `Canvas`, raw `Modifier.clickable`, explicit semantics block, and current Compose instrumentation test instead of assuming Material defaults covered custom surfaces.
+- Confirmed the gout trend chart and rolling calendar already expose spoken descriptions. Found and fixed two concrete gaps: the glucose trend chart had no accessibility description, and custom dashboard/article/food result cards exposed click actions without an explicit button role.
+- Added a localized glucose-chart description containing the chart title plus the displayed minimum, average, maximum, value, and unit. The visible metric formatter and spoken formatter share one implementation so they cannot silently diverge.
+- Added explicit `Role.Button` semantics to dashboard navigation cards and tappable education, food, and global-search result cards without merging nested favorite controls or changing tap behavior.
+- Added Compose coverage proving a dashboard card exposes both a button role and click action and that a populated glucose chart exposes its localized title and value summary to accessibility services. These raise the expected API 37.1 suite from 27 to 29 tests once device execution is available.
+- Focused `testDebugUnitTest compileDebugAndroidTestKotlin` passed in 1m 28s with all 39 tasks. Full `testDebugUnitTest lintDebug assembleDebug assembleDebugAndroidTest` passed in 3m 47s with all 89 tasks executed.
+- Debug APK: 15,758,483 bytes, SHA-256 `0C663F9844727BFD8703B799185D2962F57E0C886DFD220F21E662FBFE07A953`. AndroidTest APK: 1,239,008 bytes, SHA-256 `E3AC2931A44A84732076330BB6D3F576CE4102E4E0AAF8E806BC44D70CFE819F`.
+- Android Studio Device Manager started the configured API 37.1 AVD and visibly showed it running, but this resumed Codex sandbox could neither attach to Studio's host-side ADB daemon on port 5037 nor reach the emulator through a separate port-5038 daemon. Therefore the 29-test device suite and real TalkBack traversal are explicitly pending; they are not counted as passed.
+- Created implementation checkpoint commit `669daed`.
+
 ## Environment audit
 
 | Component | Observed state | Notes |
@@ -353,6 +365,7 @@ The current Compose 1.13 artifacts require compile SDK 37.1 or newer. Platform 3
 - Food favorites and the 10 most recent food IDs are local DataStore content preferences, parallel to article favorites/recent history. They survive health-record deletion and never infer a diagnosis or recommendation.
 - Cross-catalog global search remains entirely local and indexes article and food translations together without persisting or transmitting queries. Category/level/favorite filtering remains specific to the food library so global results stay simple on the Galaxy A03s-class compact viewport.
 - Meal planning is an immutable offline content catalog rather than a user diet generator or health record. Its modular ideas resolve to existing food/article/source IDs, and its seven-day rotation is explicitly interchangeable and optional. This avoids storing inferred conditions or presenting a universal menu while keeping every claim traceable and every deep link usable without Internet access.
+- Custom visual surfaces must expose equivalent non-visual information. Canvas charts provide localized metric summaries, and custom clickable cards declare their control role explicitly; nested actions such as favorite buttons remain separate semantics nodes rather than being merged into the parent card.
 - GPL-3.0-only is the project-code license, with separate commercial licensing information and contributor/relicensing safeguards documented explicitly.
 - Build stack pinned after official-source verification on 2026-12-01: Android Gradle Plugin 9.5.0, Gradle 9.6.0, Kotlin/Compose compiler 2.4.21, Compose BOM 2026.11.01, KSP 2.3.14, Navigation 2.10.2, DataStore 1.2.1, Room 2.8.5, and WorkManager 2.12.0.
 - `compileSdk` is Android 37.1 because the pinned Compose 1.13 artifacts require it. `targetSdk` remains 37 because compile API access and runtime-behavior opt-in are separate decisions. Android Studio Rabbit 2 supports AGP through 9.5, and AGP 9.5 requires Gradle 9.6.
@@ -522,6 +535,9 @@ The current Compose 1.13 artifacts require compile SDK 37.1 or newer. Platform 3
 - Meal-planning API 37.1 suite: final run passed. `AndroidJUnitRunner` reported `OK (27 tests)` in 63.331 seconds. The preceding run passed every existing test and exposed only two new-test selector defects; both were corrected by targeting the tagged vertical list and scrolling the lazy item into composition.
 - Final meal-planning debug APK: 15,758,483 bytes; SHA-256 `CB90CBA737F3AB1093B6F3B009B0AF3B525888BE25FD8BED66D5F1B2FA9E76DD`. AndroidTest APK: 1,232,776 bytes; SHA-256 `76EFFB71B0D8CF1C72B6A81FEE2283B2C6E0E1D3C77A5E09C8F8AA211C83A1B5`.
 - Manual meal-planning airplane-mode check: passed in retained French/dark/large state with Wi-Fi disabled. The home route, non-prescriptive/review boundary, qualitative meal content, affordable label, food deep-link, seven-day rotation, and packaged IDF/IDF-DAR source metadata were observed offline. The emulator was no longer running when the interrupted session resumed on 2026-12-10; stable build artifacts and hashes remained intact.
+- Accessibility-semantics focused gate: `testDebugUnitTest compileDebugAndroidTestKotlin` passed in 1m 28s with 39 tasks executed. One prior run found only an invalid test-only standalone `assertExists` import; removing it fixed compilation without changing app behavior.
+- Accessibility-semantics full regression gate: `testDebugUnitTest lintDebug assembleDebug assembleDebugAndroidTest` passed in 3m 47s with all 89 tasks executed.
+- Accessibility-semantics APKs: debug 15,758,483 bytes / SHA-256 `0C663F9844727BFD8703B799185D2962F57E0C886DFD220F21E662FBFE07A953`; AndroidTest 1,239,008 bytes / SHA-256 `E3AC2931A44A84732076330BB6D3F576CE4102E4E0AAF8E806BC44D70CFE819F`.
 
 ### Not yet run
 
@@ -535,7 +551,7 @@ No unexecuted test is considered passing.
 ## Current errors and blockers
 
 1. **GitHub authentication:** `gh auth status` reports an invalid token for `yasser-dev-code` (HTTP 401). Local development and commits can continue. Re-authentication will be requested only when remote repository work is ready.
-2. **Codex emulator/ADB sandbox boundary:** the configured AVD boots when started from Android Studio, but direct shell launch cannot access Windows Hypervisor Platform, and Gradle's sandboxed Java child cannot execute `adb.exe`. Direct ADB install/instrument commands are verified as a working test path. Normal local Android Studio execution should not have this restriction.
+2. **Codex emulator/ADB sandbox boundary:** the configured AVD boots when started from Android Studio, but direct shell launch cannot access Windows Hypervisor Platform, and Gradle's sandboxed Java child cannot execute `adb.exe`. Direct ADB install/instrument commands worked when an endpoint was already visible in earlier sessions; on 2026-12-10 the resumed sandbox could not attach to Android Studio's host-side ADB daemon or emulator port, so the latest 29-test accessibility suite remains pending. Normal local Android Studio execution should not have this restriction.
 3. **Release signing credentials:** no release keystore/password has been provided. Do not create or commit signing secrets without a secure user-approved flow. This blocks only the final signed release.
 4. **Independent medical review:** content may be researched and source-verified, but it must not be described as clinically reviewed until a qualified healthcare professional completes that review.
 There are currently no known source-compilation, unit-test, lint, or debug-assembly blockers.
@@ -588,7 +604,7 @@ There are currently no known source-compilation, unit-test, lint, or debug-assem
 
 ## Exact next steps
 
-1. Complete TalkBack/semantics and keyboard/focus checks across onboarding, dashboard, journals, reminders, trackers, library/food/meal screens, Settings deletion, and emergency actions; fix only verified accessibility defects and extend automated semantics coverage where stable.
+1. When the API 37.1 AVD is visible to the shell or Android Studio test runner, install the `sehti-m25-accessibility` APKs and run the full expected 29-test suite; then complete real TalkBack and keyboard/focus traversal across onboarding, dashboard, journals, reminders, trackers, library/food/meal screens, Settings deletion, and emergency actions. Fix only verified defects and do not mark accessibility complete until this runs.
 2. Run compact/large-text/RTL and equivalent low-memory/performance validation focused on the longest content screens and Samsung Galaxy A03s constraints; record launch/scroll/memory evidence without claiming unperformed physical-device testing.
 3. Capture at least 20 real fictional-data application screenshots in `docs/screenshots/` across Arabic, Darija, French, RTL/LTR, light/dark, records, reminders, education, food, meal planning, privacy, and emergency states; ensure no private data or device identifiers are included.
 4. Complete dependency/license/security audits and the trilingual README/privacy/security/contribution/change-log/license/third-party documentation, then add a secret-free GitHub Actions build/test workflow.
@@ -636,3 +652,4 @@ Before ending a session:
 | 2026-12-03 | Third source-verified health-encyclopedia batch and cross-language title-priority search correction | `bbcc2e8` | Completed; 16 articles, 17 sources, 89-task gate, all 25 API 37.1 tests, and manual offline activity/source workflow passed |
 | 2026-12-03 | Fourth source-verified encyclopedia batch and core diabetes/gout/combined coverage | `0ded9ea` | Completed; 22 articles, 19 sources, 89-task gate, all 25 API 37.1 tests, and manual offline Ramadan/IDF workflow passed |
 | 2026-12-10 | Offline Moroccan meal planning, recipes, shopping, seven-day example, and Ramadan precautions | `283e2ad` | Completed; 8 meal modules, 89-task gate, all 27 API 37.1 tests, and manual offline food/weekly/source workflow passed |
+| 2026-12-10 | First accessibility semantics hardening | `669daed` | Implemented; 89-task gate passed, latest 29-test device/TalkBack validation pending due resumed ADB boundary |

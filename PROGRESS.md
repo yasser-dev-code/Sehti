@@ -7,12 +7,12 @@ This file is the authoritative handoff record for continuing Sehti development i
 - **Last updated:** 2026-12-10 (Africa/Casablanca)
 - **Project path:** `C:\Users\yasse\Desktop\Sehti`
 - **Current phase:** Phase 4 — quality, accessibility, documentation, release preparation, and delivery; the source-linked educational/food/meal-planning product scope is complete
-- **Overall status:** Active development; core journals/reminders/trackers, 22 source-verified trilingual articles, a 120-entry source-verified Moroccan food guide, cross-catalog offline search, qualitative Moroccan meal planning, and the dependency/license/security foundation are complete; the next priorities are accessibility/low-end validation, screenshots, trilingual README documentation, CI, and release preparation
+- **Overall status:** Active development; core journals/reminders/trackers, 22 source-verified trilingual articles, a 120-entry source-verified Moroccan food guide, cross-catalog offline search, qualitative Moroccan meal planning, dependency/license/security documentation, trilingual project guides, and the local CI definition are complete; the next priorities are accessibility/low-end validation, screenshots, live GitHub CI verification, and release preparation
 - **Application version target:** 1.0.0 (`versionCode` 1)
 - **Application ID:** `com.yasserdev.sehti`
 - **Minimum Android version:** Android 8.0 / API 26
 - **Primary device target:** Samsung Galaxy A03s (SM-A037F/DS)
-- **Latest implementation commit:** `7f32990` — `docs: add privacy security and licensing foundation`
+- **Latest implementation commit:** `ea77113` — `docs: add trilingual project guides and CI`
 
 ## Completed features and tasks
 
@@ -338,6 +338,18 @@ This file is the authoritative handoff record for continuing Sehti development i
 - Debug APK: 15,786,185 bytes, SHA-256 `AC97ED0FDD2D63E4F87FD054BB9D8269CE0F21C2E9FEE948CAA5B85EBFAA2E12`. AndroidTest APK: 1,239,008 bytes, SHA-256 `E3AC2931A44A84732076330BB6D3F576CE4102E4E0AAF8E806BC44D70CFE819F`. Inspection copies are local-only under `work/sehti-m26-legal/`.
 - Created implementation checkpoint commit `7f32990`.
 
+### Milestone 27 — trilingual project documentation and secret-free CI (2026-12-10)
+
+- Added professional English, French, and Arabic README files with the Sehti identity, features, offline boundary, supported languages/directions, architecture, exact build/test commands, privacy/security limits, medical-source and independent-review status, contribution rules, and GPL/commercial licensing explanation.
+- Added a GitHub-renderable SVG branding mark derived exactly from the existing Android vector paths and colors rather than introducing an unrelated logo asset.
+- Added an honest screenshot section in all three READMEs. It states that real fictional-data screenshots are pending and does not substitute mockups, private information, or unperformed evidence.
+- Added `.github/workflows/android.yml` for pushes to `main`, pull requests, and manual dispatch. The job grants only `contents: read`, disables persisted checkout credentials, has concurrency cancellation and a 35-minute timeout, installs JDK 17 plus Android platform 37.1, uses Gradle caching, and runs `testDebugUnitTest lintDebug assembleDebug assembleDebugAndroidTest` without secrets or release-signing material.
+- Pinned every workflow action to a full immutable commit SHA, with readable release comments: checkout 7.0.1, setup-java 6.3.0, setup-android 4.0.4, and Gradle setup 6.4.1.
+- Verified that Google's current SDK repository contains package `platforms;android-37.1`. Parsed the branding SVG as XML and checked every local README link; all passed.
+- Downloaded official `actionlint` 1.7.12 for Windows, verified archive SHA-256 `6E7241B51E6817EA6A047693D8E6FED13B31819C9A0DD6C5A726E1592D22F6E9` against the release checksum file, and linted the workflow with zero findings.
+- No application source or dependency changed after milestone 26, so the successful 90-task application gate and inspected APK evidence remain current; no redundant rebuild was claimed for this documentation-only commit. Live GitHub-hosted execution remains pending until the repository is pushed.
+- Created implementation checkpoint commit `ea77113`.
+
 ## Environment audit
 
 | Component | Observed state | Notes |
@@ -383,6 +395,7 @@ The current Compose 1.13 artifacts require compile SDK 37.1 or newer. Platform 3
 - Release builds deterministically package the root GPL license, third-party inventory, and exact third-party license texts under `assets/legal/`; repository documentation alone is not treated as sufficient attribution for an APK recipient.
 - The 2026-12-10 license audit found only Apache-2.0 families in the shipped runtime graph. EPL-1.0 JUnit and BSD-licensed Hamcrest are test-only. Apache-2.0 is compatible with GPLv3, but a future proprietary distributor must still preserve every third-party notice and obtain professional legal review.
 - Security scans are point-in-time evidence, not proof of absence. The exact resolved release, instrumentation, and unit-test Maven graphs are queried through OSV before release, while manifest/permission inspection independently verifies the offline boundary.
+- GitHub Actions use least-privilege read-only permissions and full commit-SHA pins. CI builds debug artifacts only; signing secrets and release publishing are deliberately outside the pull-request build workflow.
 - Build stack pinned after official-source verification on 2026-12-01: Android Gradle Plugin 9.5.0, Gradle 9.6.0, Kotlin/Compose compiler 2.4.21, Compose BOM 2026.11.01, KSP 2.3.14, Navigation 2.10.2, DataStore 1.2.1, Room 2.8.5, and WorkManager 2.12.0.
 - `compileSdk` is Android 37.1 because the pinned Compose 1.13 artifacts require it. `targetSdk` remains 37 because compile API access and runtime-behavior opt-in are separate decisions. Android Studio Rabbit 2 supports AGP through 9.5, and AGP 9.5 requires Gradle 9.6.
 - AGP 9 built-in Kotlin is used; applying the Compose compiler plugin at 2.4.21 aligns the Kotlin Gradle plugin version without the legacy `kotlin-android` plugin.
@@ -558,6 +571,7 @@ The current Compose 1.13 artifacts require compile SDK 37.1 or newer. Platform 3
 - Legal-documentation regression gate: `testDebugUnitTest lintDebug assembleDebug assembleDebugAndroidTest` passed in 3m 38s with all 90 tasks executed. Artifact-only inspection build passed all 70 tasks in 2m.
 - Legal-documentation APK inspection: debug 15,786,185 bytes / SHA-256 `AC97ED0FDD2D63E4F87FD054BB9D8269CE0F21C2E9FEE948CAA5B85EBFAA2E12`; AndroidTest 1,239,008 bytes / SHA-256 `E3AC2931A44A84732076330BB6D3F576CE4102E4E0AAF8E806BC44D70CFE819F`. Six expected files were present under `assets/legal/`, and the packaged GPL/notice contents exactly matched source.
 - Legal-documentation permission audit: passed. The fresh APK omits `INTERNET`, `CALL_PHONE`, and broad-storage permissions; WorkManager/notification scheduling permissions remain as previously documented.
+- README/CI static validation: all local README targets exist, the branding SVG parses as XML, Google's repository lists `platforms;android-37.1`, and checksum-verified `actionlint` 1.7.12 reports zero workflow findings.
 
 ### Not yet run
 
@@ -616,8 +630,8 @@ There are currently no known source-compilation, unit-test, lint, or debug-assem
 - [ ] Accessibility and low-end performance checks.
 - [x] Create/configure a compact API-compatible AVD and run the current Room/Compose instrumentation suite.
 - [ ] Capture at least 20 real application screenshots in `docs/screenshots/` using fictional data.
-- [ ] Complete README files (English/French/Arabic), privacy, security, medical-source, contribution, change log, licensing, and third-party notices. (`PRIVACY.md`, `SECURITY.md`, `CONTRIBUTING.md`, `CHANGELOG.md`, `COMMERCIAL-LICENSE.md`, GPL `LICENSE`, notices, and exact third-party license texts are complete and packaged; the three README files remain.)
-- [ ] Add a secret-free GitHub Actions build/test workflow.
+- [x] Complete README files (English/French/Arabic), privacy, security, medical-source, contribution, change log, licensing, and third-party notices. (The screenshot sections truthfully remain placeholders until the separate real-screenshot task is complete.)
+- [x] Add a secret-free GitHub Actions build/test workflow. (Least-privilege workflow and local `actionlint` validation complete; live GitHub-hosted execution awaits publication.)
 - [x] Audit dependency licenses for GPL and potential proprietary-distribution concerns. (All shipped runtime families are Apache-2.0 and GPLv3-compatible; EPL JUnit and BSD Hamcrest are test-only; exact notices/licenses are packaged; professional legal review remains required for proprietary distribution.)
 - [ ] Re-authenticate GitHub CLI, create or safely connect the public repository, push `main`, add description/topics, and verify CI.
 - [ ] Create release signing material through a secure user-approved process, build/sign/verify the release APK, install and test it in airplane mode, and export it to `C:\Users\yasse\Desktop\Sehti-v1.0.0.apk`.
@@ -628,7 +642,7 @@ There are currently no known source-compilation, unit-test, lint, or debug-assem
 1. When the API 37.1 AVD is visible to the shell or Android Studio test runner, install the `sehti-m25-accessibility` APKs and run the full expected 29-test suite; then complete real TalkBack and keyboard/focus traversal across onboarding, dashboard, journals, reminders, trackers, library/food/meal screens, Settings deletion, and emergency actions. Fix only verified defects and do not mark accessibility complete until this runs.
 2. Run compact/large-text/RTL and equivalent low-memory/performance validation focused on the longest content screens and Samsung Galaxy A03s constraints; record launch/scroll/memory evidence without claiming unperformed physical-device testing.
 3. Capture at least 20 real fictional-data application screenshots in `docs/screenshots/` across Arabic, Darija, French, RTL/LTR, light/dark, records, reminders, education, food, meal planning, privacy, and emergency states; ensure no private data or device identifiers are included.
-4. Create the English, French, and Arabic README files with accurate feature/build/privacy/medical-review/licensing information and screenshot placeholders that do not claim uncaptured images; then add and locally validate a secret-free, least-privilege GitHub Actions build/test workflow.
+4. After screenshots are captured, replace the honest README screenshot placeholders with a curated, privacy-reviewed subset and extend the medical-reference integrity contract to screenshot/release documentation. The dependency/legal/security and trilingual documentation/CI implementation are otherwise complete; rerun their audits only after relevant changes or immediately before release.
 5. Re-authenticate GitHub, create or safely connect the public repository, push `main`, verify CI, complete a secure user-approved release-signing flow, install/test the signed offline APK, generate SHA-256 and release notes, tag/publish `v1.0.0`, and export `C:\Users\yasse\Desktop\Sehti-v1.0.0.apk`.
 
 ## Session continuation procedure
@@ -675,3 +689,4 @@ Before ending a session:
 | 2026-12-10 | Offline Moroccan meal planning, recipes, shopping, seven-day example, and Ramadan precautions | `283e2ad` | Completed; 8 meal modules, 89-task gate, all 27 API 37.1 tests, and manual offline food/weekly/source workflow passed |
 | 2026-12-10 | First accessibility semantics hardening | `669daed` | Implemented; 89-task gate passed, latest 29-test device/TalkBack validation pending due resumed ADB boundary |
 | 2026-12-10 | Dependency, security, privacy, and licensing foundation with packaged legal assets | `7f32990` | Completed; OSV returned zero known records across all audited graphs, 90-task gate passed, and APK legal/permission inspection passed |
+| 2026-12-10 | Trilingual README files, repository branding, and pinned least-privilege Android CI | `ea77113` | Implemented; local links/SVG/SDK package checks passed and checksum-verified actionlint reported zero findings; live CI awaits GitHub push |

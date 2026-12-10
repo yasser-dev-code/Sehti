@@ -7,12 +7,12 @@ This file is the authoritative handoff record for continuing Sehti development i
 - **Last updated:** 2026-12-10 (Africa/Casablanca)
 - **Project path:** `C:\Users\yasse\Desktop\Sehti`
 - **Current phase:** Phase 4 — quality, accessibility, documentation, release preparation, and delivery; the source-linked educational/food/meal-planning product scope is complete
-- **Overall status:** Active development; core journals/reminders/trackers, 22 source-verified trilingual articles, a 120-entry source-verified Moroccan food guide, cross-catalog offline search, and the qualitative Moroccan meal-planning section are complete; the next priorities are accessibility/low-end validation, screenshots, audits, documentation, CI, and release preparation
+- **Overall status:** Active development; core journals/reminders/trackers, 22 source-verified trilingual articles, a 120-entry source-verified Moroccan food guide, cross-catalog offline search, qualitative Moroccan meal planning, and the dependency/license/security foundation are complete; the next priorities are accessibility/low-end validation, screenshots, trilingual README documentation, CI, and release preparation
 - **Application version target:** 1.0.0 (`versionCode` 1)
 - **Application ID:** `com.yasserdev.sehti`
 - **Minimum Android version:** Android 8.0 / API 26
 - **Primary device target:** Samsung Galaxy A03s (SM-A037F/DS)
-- **Latest implementation commit:** `669daed` — `fix: strengthen accessibility semantics`
+- **Latest implementation commit:** `7f32990` — `docs: add privacy security and licensing foundation`
 
 ## Completed features and tasks
 
@@ -325,6 +325,19 @@ This file is the authoritative handoff record for continuing Sehti development i
 - Android Studio Device Manager started the configured API 37.1 AVD and visibly showed it running, but this resumed Codex sandbox could neither attach to Studio's host-side ADB daemon on port 5037 nor reach the emulator through a separate port-5038 daemon. Therefore the 29-test device suite and real TalkBack traversal are explicitly pending; they are not counted as passed.
 - Created implementation checkpoint commit `669daed`.
 
+### Milestone 26 — dependency, license, privacy, and security foundation (2026-12-10)
+
+- Resolved the exact Gradle graphs in a disposable `%TEMP%` mirror. The release runtime contains 142 Maven coordinates; instrumentation runtime contains 118; unit-test runtime contains 151.
+- Queried those exact package/version pairs through the official OSV batch API on 2026-12-10. All three point-in-time queries returned zero known vulnerability records. This result is explicitly documented as a dated audit, not a guarantee, and must be repeated before release.
+- Reviewed representative cached Maven POM license metadata across every shipped dependency family and verified Guava's minimal `listenablefuture` artifact against its upstream license. All shipped runtime families are Apache-2.0. JUnit's EPL-1.0 and Hamcrest's BSD-3-Clause components are test-only and are absent from the release runtime graph.
+- Added the complete, unmodified official GPLv3 text as `LICENSE`; an exact normalized comparison against `https://www.gnu.org/licenses/gpl-3.0.txt` passed. Added `THIRD_PARTY_NOTICES.md` plus full Apache-2.0, EPL-1.0/JUnit, Hamcrest BSD, and MIT license texts.
+- Added `PRIVACY.md`, `SECURITY.md`, `COMMERCIAL-LICENSE.md`, `CONTRIBUTING.md`, and `CHANGELOG.md`. They distinguish app-owned code, third-party software, medical facts/sources, external contributions, and trademark/assets; state that GPL permits commercial use; preserve the future proprietary-license path without claiming that a GPL contribution automatically transfers relicensing rights; and require professional legal review for proprietary distribution.
+- Added a deterministic `prepareLegalAssets` build task. Every APK now embeds the GPL, third-party inventory, and third-party license copies under `assets/legal/` without weakening the existing META-INF conflict exclusions.
+- Full `testDebugUnitTest lintDebug assembleDebug assembleDebugAndroidTest` gate passed in 3m 38s with all 90 tasks executed. A separate artifact inspection build passed 70 tasks in 2m.
+- Inspected the resulting APK: its embedded `LICENSE` and `THIRD_PARTY_NOTICES.md` bytes exactly match the repository files. The packaged permission audit still omits `INTERNET` and broad-storage permissions; present permissions are notification, wake/reboot/foreground scheduling, connectivity-state observation, and the app-scoped non-exported receiver permission.
+- Debug APK: 15,786,185 bytes, SHA-256 `AC97ED0FDD2D63E4F87FD054BB9D8269CE0F21C2E9FEE948CAA5B85EBFAA2E12`. AndroidTest APK: 1,239,008 bytes, SHA-256 `E3AC2931A44A84732076330BB6D3F576CE4102E4E0AAF8E806BC44D70CFE819F`. Inspection copies are local-only under `work/sehti-m26-legal/`.
+- Created implementation checkpoint commit `7f32990`.
+
 ## Environment audit
 
 | Component | Observed state | Notes |
@@ -367,6 +380,9 @@ The current Compose 1.13 artifacts require compile SDK 37.1 or newer. Platform 3
 - Meal planning is an immutable offline content catalog rather than a user diet generator or health record. Its modular ideas resolve to existing food/article/source IDs, and its seven-day rotation is explicitly interchangeable and optional. This avoids storing inferred conditions or presenting a universal menu while keeping every claim traceable and every deep link usable without Internet access.
 - Custom visual surfaces must expose equivalent non-visual information. Canvas charts provide localized metric summaries, and custom clickable cards declare their control role explicitly; nested actions such as favorite buttons remain separate semantics nodes rather than being merged into the parent card.
 - GPL-3.0-only is the project-code license, with separate commercial licensing information and contributor/relicensing safeguards documented explicitly.
+- Release builds deterministically package the root GPL license, third-party inventory, and exact third-party license texts under `assets/legal/`; repository documentation alone is not treated as sufficient attribution for an APK recipient.
+- The 2026-12-10 license audit found only Apache-2.0 families in the shipped runtime graph. EPL-1.0 JUnit and BSD-licensed Hamcrest are test-only. Apache-2.0 is compatible with GPLv3, but a future proprietary distributor must still preserve every third-party notice and obtain professional legal review.
+- Security scans are point-in-time evidence, not proof of absence. The exact resolved release, instrumentation, and unit-test Maven graphs are queried through OSV before release, while manifest/permission inspection independently verifies the offline boundary.
 - Build stack pinned after official-source verification on 2026-12-01: Android Gradle Plugin 9.5.0, Gradle 9.6.0, Kotlin/Compose compiler 2.4.21, Compose BOM 2026.11.01, KSP 2.3.14, Navigation 2.10.2, DataStore 1.2.1, Room 2.8.5, and WorkManager 2.12.0.
 - `compileSdk` is Android 37.1 because the pinned Compose 1.13 artifacts require it. `targetSdk` remains 37 because compile API access and runtime-behavior opt-in are separate decisions. Android Studio Rabbit 2 supports AGP through 9.5, and AGP 9.5 requires Gradle 9.6.
 - AGP 9 built-in Kotlin is used; applying the Compose compiler plugin at 2.4.21 aligns the Kotlin Gradle plugin version without the legacy `kotlin-android` plugin.
@@ -538,13 +554,17 @@ The current Compose 1.13 artifacts require compile SDK 37.1 or newer. Platform 3
 - Accessibility-semantics focused gate: `testDebugUnitTest compileDebugAndroidTestKotlin` passed in 1m 28s with 39 tasks executed. One prior run found only an invalid test-only standalone `assertExists` import; removing it fixed compilation without changing app behavior.
 - Accessibility-semantics full regression gate: `testDebugUnitTest lintDebug assembleDebug assembleDebugAndroidTest` passed in 3m 47s with all 89 tasks executed.
 - Accessibility-semantics APKs: debug 15,758,483 bytes / SHA-256 `0C663F9844727BFD8703B799185D2962F57E0C886DFD220F21E662FBFE07A953`; AndroidTest 1,239,008 bytes / SHA-256 `E3AC2931A44A84732076330BB6D3F576CE4102E4E0AAF8E806BC44D70CFE819F`.
+- Dependency/security audit: official OSV batch queries returned zero known records for 142 exact release-runtime, 118 instrumentation-runtime, and 151 unit-test-runtime Maven coordinates on 2026-12-10.
+- Legal-documentation regression gate: `testDebugUnitTest lintDebug assembleDebug assembleDebugAndroidTest` passed in 3m 38s with all 90 tasks executed. Artifact-only inspection build passed all 70 tasks in 2m.
+- Legal-documentation APK inspection: debug 15,786,185 bytes / SHA-256 `AC97ED0FDD2D63E4F87FD054BB9D8269CE0F21C2E9FEE948CAA5B85EBFAA2E12`; AndroidTest 1,239,008 bytes / SHA-256 `E3AC2931A44A84732076330BB6D3F576CE4102E4E0AAF8E806BC44D70CFE819F`. Six expected files were present under `assets/legal/`, and the packaged GPL/notice contents exactly matched source.
+- Legal-documentation permission audit: passed. The fresh APK omits `INTERNET`, `CALL_PHONE`, and broad-storage permissions; WorkManager/notification scheduling permissions remain as previously documented.
 
 ### Not yet run
 
 - Release build/signing verification.
 - TalkBack/semantics and physical low-end performance validation remain. The complete fictional glucose, gout/export, and reminder/reboot/notification/delete-all workflows are verified on the compact API 37.1 AVD.
 - Accessibility, performance, and low-memory validation.
-- Dependency/license/security audits.
+- Re-run dependency vulnerability, license, and permission audits against the final release graph after any dependency change and immediately before release signing.
 
 No unexecuted test is considered passing.
 
@@ -554,6 +574,7 @@ No unexecuted test is considered passing.
 2. **Codex emulator/ADB sandbox boundary:** the configured AVD boots when started from Android Studio, but direct shell launch cannot access Windows Hypervisor Platform, and Gradle's sandboxed Java child cannot execute `adb.exe`. Direct ADB install/instrument commands worked when an endpoint was already visible in earlier sessions; on 2026-12-10 the resumed sandbox could not attach to Android Studio's host-side ADB daemon or emulator port, so the latest 29-test accessibility suite remains pending. Normal local Android Studio execution should not have this restriction.
 3. **Release signing credentials:** no release keystore/password has been provided. Do not create or commit signing secrets without a secure user-approved flow. This blocks only the final signed release.
 4. **Independent medical review:** content may be researched and source-verified, but it must not be described as clinically reviewed until a qualified healthcare professional completes that review.
+5. **Independent legal review:** the GPL/commercial/contributor and third-party files are an engineering compliance foundation, not legal advice. Professional review remains required before relying on proprietary relicensing, external contributor agreements, trademark claims, or regulated commercial distribution.
 There are currently no known source-compilation, unit-test, lint, or debug-assembly blockers.
 
 ## Remaining tasks and priorities
@@ -595,9 +616,9 @@ There are currently no known source-compilation, unit-test, lint, or debug-assem
 - [ ] Accessibility and low-end performance checks.
 - [x] Create/configure a compact API-compatible AVD and run the current Room/Compose instrumentation suite.
 - [ ] Capture at least 20 real application screenshots in `docs/screenshots/` using fictional data.
-- [ ] Complete README files (English/French/Arabic), privacy, security, medical-source, contribution, change log, licensing, and third-party notices.
+- [ ] Complete README files (English/French/Arabic), privacy, security, medical-source, contribution, change log, licensing, and third-party notices. (`PRIVACY.md`, `SECURITY.md`, `CONTRIBUTING.md`, `CHANGELOG.md`, `COMMERCIAL-LICENSE.md`, GPL `LICENSE`, notices, and exact third-party license texts are complete and packaged; the three README files remain.)
 - [ ] Add a secret-free GitHub Actions build/test workflow.
-- [ ] Audit dependency licenses for GPL and potential proprietary-distribution concerns.
+- [x] Audit dependency licenses for GPL and potential proprietary-distribution concerns. (All shipped runtime families are Apache-2.0 and GPLv3-compatible; EPL JUnit and BSD Hamcrest are test-only; exact notices/licenses are packaged; professional legal review remains required for proprietary distribution.)
 - [ ] Re-authenticate GitHub CLI, create or safely connect the public repository, push `main`, add description/topics, and verify CI.
 - [ ] Create release signing material through a secure user-approved process, build/sign/verify the release APK, install and test it in airplane mode, and export it to `C:\Users\yasse\Desktop\Sehti-v1.0.0.apk`.
 - [ ] Generate SHA-256, tag `v1.0.0`, and publish source release notes that disclose the medical review status.
@@ -607,7 +628,7 @@ There are currently no known source-compilation, unit-test, lint, or debug-assem
 1. When the API 37.1 AVD is visible to the shell or Android Studio test runner, install the `sehti-m25-accessibility` APKs and run the full expected 29-test suite; then complete real TalkBack and keyboard/focus traversal across onboarding, dashboard, journals, reminders, trackers, library/food/meal screens, Settings deletion, and emergency actions. Fix only verified defects and do not mark accessibility complete until this runs.
 2. Run compact/large-text/RTL and equivalent low-memory/performance validation focused on the longest content screens and Samsung Galaxy A03s constraints; record launch/scroll/memory evidence without claiming unperformed physical-device testing.
 3. Capture at least 20 real fictional-data application screenshots in `docs/screenshots/` across Arabic, Darija, French, RTL/LTR, light/dark, records, reminders, education, food, meal planning, privacy, and emergency states; ensure no private data or device identifiers are included.
-4. Complete dependency/license/security audits and the trilingual README/privacy/security/contribution/change-log/license/third-party documentation, then add a secret-free GitHub Actions build/test workflow.
+4. Create the English, French, and Arabic README files with accurate feature/build/privacy/medical-review/licensing information and screenshot placeholders that do not claim uncaptured images; then add and locally validate a secret-free, least-privilege GitHub Actions build/test workflow.
 5. Re-authenticate GitHub, create or safely connect the public repository, push `main`, verify CI, complete a secure user-approved release-signing flow, install/test the signed offline APK, generate SHA-256 and release notes, tag/publish `v1.0.0`, and export `C:\Users\yasse\Desktop\Sehti-v1.0.0.apk`.
 
 ## Session continuation procedure
@@ -653,3 +674,4 @@ Before ending a session:
 | 2026-12-03 | Fourth source-verified encyclopedia batch and core diabetes/gout/combined coverage | `0ded9ea` | Completed; 22 articles, 19 sources, 89-task gate, all 25 API 37.1 tests, and manual offline Ramadan/IDF workflow passed |
 | 2026-12-10 | Offline Moroccan meal planning, recipes, shopping, seven-day example, and Ramadan precautions | `283e2ad` | Completed; 8 meal modules, 89-task gate, all 27 API 37.1 tests, and manual offline food/weekly/source workflow passed |
 | 2026-12-10 | First accessibility semantics hardening | `669daed` | Implemented; 89-task gate passed, latest 29-test device/TalkBack validation pending due resumed ADB boundary |
+| 2026-12-10 | Dependency, security, privacy, and licensing foundation with packaged legal assets | `7f32990` | Completed; OSV returned zero known records across all audited graphs, 90-task gate passed, and APK legal/permission inspection passed |

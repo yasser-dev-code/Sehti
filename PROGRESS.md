@@ -6,13 +6,13 @@ This file is the authoritative handoff record for continuing Sehti development i
 
 - **Last updated:** 2026-12-10 (Africa/Casablanca)
 - **Project path:** `C:\Users\yasse\Desktop\Sehti`
-- **Current phase:** Phase 4 — quality, accessibility, documentation, release preparation, and delivery; the source-linked educational/food/meal-planning product scope is complete
-- **Overall status:** v1.0.0 release candidate complete; core product/content scope, dependency/license/security documentation, trilingual guides, the full 29-test API 37.1 suite, emulator TalkBack smoke, compact-AVD performance/memory-pressure validation, the 24-image fictional-data screenshot set, public GitHub publication/live CI, permanent production signing, final audits, signed APK verification, offline install, and Desktop export are complete; the GitHub tag/release is the only remaining delivery action, while physical/human and independent professional reviews remain explicitly external
+- **Current phase:** v1.0.0 delivered; future maintenance and explicitly external physical/human/professional review remain
+- **Overall status:** Released; the complete offline/trilingual product scope, testing, documentation, public GitHub source, live CI, permanent production signing, final security/license/permission audits, signed APK verification, offline installation, Desktop export, immutable `v1.0.0` tag, and public GitHub release are complete. Physical Galaxy A03s/human accessibility acceptance and independent medical/translation/legal review remain explicitly unclaimed external work, not unfinished implementation.
 - **Application version target:** 1.0.0 (`versionCode` 1)
 - **Application ID:** `com.yasserdev.sehti`
 - **Minimum Android version:** Android 8.0 / API 26
 - **Primary device target:** Samsung Galaxy A03s (SM-A037F/DS)
-- **Latest committed checkpoint before this update:** `2e130fc` — `docs: record GitHub publication milestone`
+- **Latest committed checkpoint before this update:** `c922838` — `release: prepare Sehti v1.0.0` (tagged `v1.0.0`)
 
 ## Completed features and tasks
 
@@ -407,6 +407,14 @@ This file is the authoritative handoff record for continuing Sehti development i
 - Installed the permanent-key APK on the API 37.1 compact emulator, confirmed non-debuggable package flags, completed cold Arabic first-run launches offline with airplane mode enabled (1.115s and 1.375s observed), and passed a same-key `adb install -r` update test. Airplane mode was restored to disabled and Sehti was force-stopped afterward.
 - Exported `C:\Users\yasse\Desktop\Sehti-v1.0.0.apk`: 1,993,453 bytes, SHA-256 `2DD76D311D06970379CF1087828914BD7C94A2813ADD01EC242C2C1D0C7BC42B`.
 
+### Milestone 33 — tagged and published Sehti v1.0.0 (2026-12-10)
+
+- Added dated English/French/Arabic release notes, linked the release from all three READMEs, finalized the changelog, and reran `ReleaseDocumentationTest`; the focused 33-task gate passed in 21 seconds.
+- Created release commit `c922838` (`release: prepare Sehti v1.0.0`), pushed it to `main`, and verified live GitHub Actions run `48626751047`; `Unit tests, lint, and APK assembly` passed every step in 38 seconds.
+- Created and pushed the annotated immutable tag `v1.0.0` at commit `c9228388e579d6627e4e4335719f7510a3453ee6`.
+- Published the non-draft, non-prerelease GitHub release at `https://github.com/yasser-dev-code/Sehti/releases/tag/v1.0.0` and uploaded `Sehti-v1.0.0.apk`.
+- Verified GitHub's remote asset metadata: 1,993,453 bytes and digest `sha256:2dd76d311d06970379cf1087828914bd7c94a2813add01ec242c2c1d0c7bc42b`, exactly matching the Desktop and locally verified APK.
+
 ## Environment audit
 
 | Component | Observed state | Notes |
@@ -629,6 +637,8 @@ The current Compose 1.13 artifacts require compile SDK 37.1 or newer. Platform 3
 - Legal-documentation APK inspection: debug 15,786,185 bytes / SHA-256 `AC97ED0FDD2D63E4F87FD054BB9D8269CE0F21C2E9FEE948CAA5B85EBFAA2E12`; AndroidTest 1,239,008 bytes / SHA-256 `E3AC2931A44A84732076330BB6D3F576CE4102E4E0AAF8E806BC44D70CFE819F`. Six expected files were present under `assets/legal/`, and the packaged GPL/notice contents exactly matched source.
 - Legal-documentation permission audit: passed. The fresh APK omits `INTERNET`, `CALL_PHONE`, and broad-storage permissions; WorkManager/notification scheduling permissions remain as previously documented.
 - README/CI static validation: all local README targets exist, the branding SVG parses as XML, Google's repository lists `platforms;android-37.1`, and checksum-verified `actionlint` 1.7.12 reports zero workflow findings.
+- Release-documentation focused gate: passed `ReleaseDocumentationTest` in 21 seconds after finalizing the dated changelog, trilingual release notes, README release links, and progress evidence.
+- Release-commit live CI: GitHub Actions run `48626751047` passed unit tests, lint, and debug/test APK assembly in 38 seconds on commit `c922838`.
 - Latest API 37.1 device suite: passed. `AndroidJUnitRunner` reported `OK (29 tests)` in 73.254 seconds, including both accessibility-semantics additions.
 - TalkBack 17 emulator smoke: real service binding, onboarding controls, dashboard keyboard focus, localized core-route activation, settings restoration, and final accessibility-state restoration passed. Audible speech quality, gesture ergonomics with a human user, and physical-device behavior were not measured.
 - Compact-AVD optimized-build validation: `assembleRelease` passed in a disposable mirror; five release cold starts were 1.144–1.541 seconds (median 1.280 seconds), idle total PSS was 31,046 kB, long-library PSS was 29,532 kB, low-memory trim/background process death recovery passed, and retained French/dark/large state survived. Software-renderer scroll jank was 54–66%, with Android Settings at 68% under the same method, so physical rendering performance remains unverified.
@@ -692,12 +702,13 @@ There are currently no known source-compilation, unit-test, lint, or debug-assem
 - [x] Audit dependency licenses for GPL and potential proprietary-distribution concerns. (All shipped runtime families are Apache-2.0 and GPLv3-compatible; EPL JUnit and BSD Hamcrest are test-only; exact notices/licenses are packaged; professional legal review remains required for proprietary distribution.)
 - [x] Re-authenticate GitHub CLI, create or safely connect the public repository, push `main`, add description/topics, and verify CI. (`https://github.com/yasser-dev-code/Sehti`; first live run succeeded in 4m 34s.)
 - [x] Create release signing material through a secure user-approved process, build/sign/verify the release APK, install and test it in airplane mode, and export it to `C:\Users\yasse\Desktop\Sehti-v1.0.0.apk`. (Permanent RSA-4096 key stored outside Git; credential stored in Windows Credential Manager; v2/v3, alignment, non-debuggable, offline launch, same-key update, final audits, and Desktop hash all pass.)
-- [ ] Generate SHA-256, tag `v1.0.0`, and publish source release notes that disclose the medical review status.
+- [x] Generate SHA-256, tag `v1.0.0`, and publish source release notes that disclose the medical review status. (Annotated tag `v1.0.0` points to live-CI-verified commit `c922838`; the public release asset's GitHub digest matches the Desktop APK SHA-256.)
 
 ## Exact next steps
 
-1. Commit and push the final trilingual release documentation and signing/audit evidence, verify the resulting live CI run, tag that verified commit as `v1.0.0`, and publish the GitHub release with `Sehti-v1.0.0.apk` plus the medical/physical-validation boundaries.
-2. When a physical Galaxy A03s-class device and human listener are available, complete spoken Arabic/Darija/French, gesture, contrast, notification privacy, deletion/emergency action, sustained-scroll, startup, memory, and thermal acceptance. Do not repeat the completed 29-test/TalkBack/AVD/screenshot work unless relevant code changes.
+1. Create two encrypted offline backups of the permanent keystore and Credential Manager secret using `C:\Users\yasse\Documents\Codex\Sehti-Release-Signing\BACKUP-INSTRUCTIONS.md`; keep them in separate secure locations. Every future Sehti update must use this same key.
+2. When a physical Galaxy A03s-class device and human listener are available, complete spoken Arabic/Darija/French, gesture, contrast, notification privacy, deletion/emergency action, sustained-scroll, startup, memory, and thermal acceptance. Do not repeat the completed 29-test/TalkBack/AVD/screenshot/release work unless relevant code changes.
+3. Obtain independent qualified medical, professional translation, and legal review before making any clinical-review, regulated-distribution, or proprietary-licensing claim.
 
 ## Session continuation procedure
 
@@ -749,3 +760,4 @@ Before ending a session:
 | 2026-12-10 | Privacy-reviewed fictional-data screenshot set, README galleries, documentation integrity gate, and compact gout-card fix | `9d32f46` | Completed; 24 real PNGs, 90-task gate, all 29 device tests, fixture cleanup, and restored emulator state passed |
 | 2026-12-10 | Public GitHub publication, repository metadata, and first live Android CI run | `docs: record GitHub publication milestone` | Completed; public `main` push passed and Actions run `48620071577` succeeded in 4m 34s |
 | 2026-12-10 | Permanent production signing, full release gate, final audits, offline installation, and Desktop APK export | `release: prepare Sehti v1.0.0` | Completed; 139-task gate, v2/v3 signature, alignment, non-debuggable/offline/same-key install, zero-record OSV query, legal-byte audit, and Desktop SHA-256 passed |
+| 2026-12-10 | Live-CI-verified source tag and public GitHub v1.0.0 release with signed APK | `c922838` / `v1.0.0` | Completed; Actions run `48626751047` passed and GitHub's remote asset digest exactly matches the verified Desktop APK |

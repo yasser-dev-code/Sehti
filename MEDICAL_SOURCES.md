@@ -12,6 +12,8 @@ The offline library currently contains twenty-two original, source-linked articl
 
 The five food-catalog batches contain 120 Moroccan foods and dishes with trilingual identity, category, written green/orange/red explanation, diabetes and gout considerations, portion and preparation guidance, precautions, local search, filters, favorites, recent items, and source links. The color is never shown without its written meaning and is not a personalized allowed/forbidden label. No exact carbohydrate, purine, calorie, or serving values are asserted. All food translations remain `translation_review_pending` and the catalog has not been independently clinically reviewed.
 
+The offline meal-planning section combines those catalogs into eight qualitative Moroccan breakfast, lunch, dinner, and snack modules; four lighter recipe adaptations; shopping and budget guidance; a non-prescriptive seven-day rotation; and a dedicated Ramadan safety boundary. Every module links to named food records and the combined-condition planning article. The section deliberately supplies no universal calories, carbohydrate, protein, fluid, purine, weight-loss, fasting, or medicine target. Kidney and heart disease, pregnancy, allergies, prescribed medicines, and personal diabetes/gout plans are explicit reasons to individualize or avoid an example. Its seven supporting sources are packaged as metadata, while the guidance itself remains available without Internet access and `translation_review_pending`.
+
 ## Editorial method
 
 1. Prefer current clinical guidelines, government health agencies, medical professional societies, and official patient-education material.

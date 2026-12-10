@@ -192,6 +192,56 @@
       "languages": {"ar": "translation_review_pending", "ary": "translation_review_pending", "fr": "translation_review_pending"}
     }
   ],
+  "mealPlanning": [
+    {
+      "id": "breakfast-barley-yogurt", "moment": "breakfast", "affordable": true, "status": "source_verified",
+      "sourceIds": ["HCP-MOROCCAN-FOODS-2026", "WHO-HEALTHY-DIET-2026", "NIDDK-DIAB-HEALTHY-LIVING", "NICE-GOUT-NG219", "NIDDK-CKD-LIQUIDS"],
+      "foodIds": ["barley-bread", "plain-yogurt", "cucumbers", "tomatoes"], "articleIds": ["diabetes-gout-meal-planning"],
+      "languages": {"ar": "translation_review_pending", "ary": "translation_review_pending", "fr": "translation_review_pending"}
+    },
+    {
+      "id": "breakfast-bissara-vegetables", "moment": "breakfast", "affordable": true, "status": "source_verified",
+      "sourceIds": ["HCP-MOROCCAN-FOODS-2026", "WHO-HEALTHY-DIET-2026", "NIDDK-DIAB-HEALTHY-LIVING", "NICE-GOUT-NG219", "NIDDK-CKD-LIQUIDS"],
+      "foodIds": ["bissara", "whole-wheat-bread", "tomatoes", "cucumbers"], "articleIds": ["diabetes-gout-meal-planning"],
+      "languages": {"ar": "translation_review_pending", "ary": "translation_review_pending", "fr": "translation_review_pending"}
+    },
+    {
+      "id": "lunch-vegetable-couscous", "moment": "lunch", "affordable": true, "status": "source_verified",
+      "sourceIds": ["HCP-MOROCCAN-FOODS-2026", "WHO-HEALTHY-DIET-2026", "NIDDK-DIAB-HEALTHY-LIVING", "NICE-GOUT-NG219", "NIDDK-CKD-LIQUIDS"],
+      "foodIds": ["couscous-seven-vegetables", "chickpeas", "zucchini", "carrots"], "articleIds": ["diabetes-gout-meal-planning"],
+      "languages": {"ar": "translation_review_pending", "ary": "translation_review_pending", "fr": "translation_review_pending"}
+    },
+    {
+      "id": "lunch-chicken-vegetable-tagine", "moment": "lunch", "affordable": false, "status": "source_verified",
+      "sourceIds": ["HCP-MOROCCAN-FOODS-2026", "WHO-HEALTHY-DIET-2026", "NIDDK-DIAB-HEALTHY-LIVING", "NICE-GOUT-NG219", "NIDDK-CKD-LIQUIDS"],
+      "foodIds": ["chicken-preserved-lemon-tagine", "chicken", "carrots", "green-beans"], "articleIds": ["diabetes-gout-meal-planning"],
+      "languages": {"ar": "translation_review_pending", "ary": "translation_review_pending", "fr": "translation_review_pending"}
+    },
+    {
+      "id": "dinner-lentil-vegetable-soup", "moment": "dinner", "affordable": true, "status": "source_verified",
+      "sourceIds": ["HCP-MOROCCAN-FOODS-2026", "WHO-HEALTHY-DIET-2026", "NIDDK-DIAB-HEALTHY-LIVING", "NICE-GOUT-NG219", "NIDDK-CKD-LIQUIDS"],
+      "foodIds": ["lentils", "leafy-greens", "tomatoes", "whole-wheat-bread"], "articleIds": ["diabetes-gout-meal-planning"],
+      "languages": {"ar": "translation_review_pending", "ary": "translation_review_pending", "fr": "translation_review_pending"}
+    },
+    {
+      "id": "dinner-sardine-vegetable-tagine", "moment": "dinner", "affordable": true, "status": "source_verified",
+      "sourceIds": ["HCP-MOROCCAN-FOODS-2026", "WHO-HEALTHY-DIET-2026", "NIDDK-DIAB-HEALTHY-LIVING", "NICE-GOUT-NG219", "NIDDK-CKD-LIQUIDS"],
+      "foodIds": ["fish-tagine", "sardines", "zaalouk", "tomatoes"], "articleIds": ["diabetes-gout-meal-planning"],
+      "languages": {"ar": "translation_review_pending", "ary": "translation_review_pending", "fr": "translation_review_pending"}
+    },
+    {
+      "id": "snack-yogurt-fruit", "moment": "snack", "affordable": false, "status": "source_verified",
+      "sourceIds": ["HCP-MOROCCAN-FOODS-2026", "WHO-HEALTHY-DIET-2026", "NIDDK-DIAB-HEALTHY-LIVING", "NICE-GOUT-NG219", "NIDDK-CKD-LIQUIDS"],
+      "foodIds": ["plain-yogurt", "apples", "oranges"], "articleIds": ["diabetes-gout-meal-planning"],
+      "languages": {"ar": "translation_review_pending", "ary": "translation_review_pending", "fr": "translation_review_pending"}
+    },
+    {
+      "id": "snack-fruit-nuts", "moment": "snack", "affordable": true, "status": "source_verified",
+      "sourceIds": ["HCP-MOROCCAN-FOODS-2026", "WHO-HEALTHY-DIET-2026", "NIDDK-DIAB-HEALTHY-LIVING", "NICE-GOUT-NG219", "NIDDK-CKD-LIQUIDS"],
+      "foodIds": ["apples", "oranges", "almonds", "peanuts"], "articleIds": ["diabetes-gout-meal-planning"],
+      "languages": {"ar": "translation_review_pending", "ary": "translation_review_pending", "fr": "translation_review_pending"}
+    }
+  ],
   "foods": [
     {
       "id": "couscous-seven-vegetables",
@@ -820,6 +870,7 @@
   ],
   "notes": [
     "The five food-catalog batches contain 120 source-verified entries with non-diagnostic, trilingual explanations.",
+    "The meal-planning section contains eight qualitative meal modules plus a non-prescriptive seven-day rotation, shopping guidance, recipe adaptations, and Ramadan precautions.",
     "Food colors are explanatory categories, never individualized prescriptions or universal forbidden/allowed labels.",
     "No item currently has clinically_reviewed status."
   ]

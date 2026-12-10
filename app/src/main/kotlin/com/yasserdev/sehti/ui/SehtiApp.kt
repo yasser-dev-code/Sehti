@@ -36,6 +36,7 @@ import com.yasserdev.sehti.ui.screens.EducationLibraryScreen
 import com.yasserdev.sehti.ui.screens.FoodDetailScreen
 import com.yasserdev.sehti.ui.screens.FoodLibraryScreen
 import com.yasserdev.sehti.ui.screens.GlobalSearchScreen
+import com.yasserdev.sehti.ui.screens.MealPlanningScreen
 import com.yasserdev.sehti.ui.theme.SehtiTheme
 
 private const val HOME = "home"
@@ -51,6 +52,7 @@ private const val ARTICLE = "article/{articleId}"
 private const val FOODS = "foods/{favoritesOnly}"
 private const val FOOD = "food/{foodId}"
 private const val GLOBAL_SEARCH = "global_search"
+private const val MEAL_PLANNING = "meal_planning"
 
 @Composable
 fun SehtiApp(viewModel: SehtiViewModel) {
@@ -99,6 +101,7 @@ fun SehtiApp(viewModel: SehtiViewModel) {
                             },
                             onOpenFoods = { navController.navigate("foods/false") },
                             onOpenSavedFoods = { navController.navigate("foods/true") },
+                            onOpenMealPlanning = { navController.navigate(MEAL_PLANNING) },
                             onOpenGlobalSearch = { navController.navigate(GLOBAL_SEARCH) },
                             onOpenGlucoseJournal = { navController.navigate(GLUCOSE_JOURNAL) },
                             onOpenGoutJournal = { navController.navigate(GOUT_JOURNAL) },
@@ -292,6 +295,15 @@ fun SehtiApp(viewModel: SehtiViewModel) {
                             onToggleFavoriteFood = viewModel::toggleFavoriteFood,
                             onOpenArticle = { articleId -> navController.navigate("article/$articleId") },
                             onOpenFood = { foodId -> navController.navigate("food/$foodId") },
+                            onBack = { navController.popBackStack() },
+                        )
+                    }
+                    composable(MEAL_PLANNING) {
+                        MealPlanningScreen(
+                            language = settings.language,
+                            onOpenFoodGuide = { navController.navigate("foods/false") },
+                            onOpenFood = { foodId -> navController.navigate("food/$foodId") },
+                            onOpenArticle = { articleId -> navController.navigate("article/$articleId") },
                             onBack = { navController.popBackStack() },
                         )
                     }

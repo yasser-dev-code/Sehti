@@ -1,0 +1,196 @@
+package com.yasserdev.sehti.localization
+
+import com.yasserdev.sehti.domain.model.AppLanguage
+import com.yasserdev.sehti.domain.model.MealMoment
+
+data class LocalizedPlanningTip(
+    val title: String,
+    val body: String,
+)
+
+data class MealPlanningStrings(
+    val title: String,
+    val homeSummary: String,
+    val introduction: String,
+    val safetyNotice: String,
+    val sourceVerified: String,
+    val clinicalReviewPending: String,
+    val allMeals: String,
+    val affordable: String,
+    val components: String,
+    val adaptation: String,
+    val caution: String,
+    val relatedFoods: String,
+    val openFoodGuide: String,
+    val openFoodDetails: String,
+    val openMealArticle: String,
+    val sevenDayTitle: String,
+    val sevenDayIntro: String,
+    val shoppingTitle: String,
+    val shoppingTips: List<String>,
+    val recipeTitle: String,
+    val recipeTips: List<LocalizedPlanningTip>,
+    val ramadanTitle: String,
+    val ramadanBody: String,
+    val openRamadanArticle: String,
+    val sourcesTitle: String,
+    val sourceDate: String,
+    val verifiedDate: String,
+    val openSource: String,
+    val offlineNotice: String,
+    val breakfast: String,
+    val lunch: String,
+    val dinner: String,
+    val snack: String,
+) {
+    fun momentLabel(moment: MealMoment): String = when (moment) {
+        MealMoment.BREAKFAST -> breakfast
+        MealMoment.LUNCH -> lunch
+        MealMoment.DINNER -> dinner
+        MealMoment.SNACK -> snack
+    }
+}
+
+private val arabic = MealPlanningStrings(
+    title = "أفكار وجبات مغربية",
+    homeSummary = "أفكار مرنة واقتصادية ووصفات أخف ومثال أسبوعي يعمل دون إنترنت.",
+    introduction = "ركّب وجبتك من خضار، ونشويات تناسب خطتك، ومصدر بروتين مناسب لك. بدّل المكونات حسب الموسم والميزانية وما وصفه فريقك الصحي.",
+    safetyNotice = "هذه أمثلة تعليمية وليست حمية أو وصفة طبية ولا تحدد حصة شخصية. السكري والنقرس وأمراض الكلى أو القلب والحمل والحساسية والأدوية قد تغيّر الاختيار. اتبع خطة فريقك الصحي.",
+    sourceVerified = "تم التحقق من المصادر",
+    clinicalReviewPending = "لم تتم مراجعة هذه الأفكار سريرياً أو لغوياً بشكل مستقل بعد",
+    allMeals = "كل الأفكار",
+    affordable = "اختيار اقتصادي مرن",
+    components = "مكونات مقترحة",
+    adaptation = "تعديل أخف",
+    caution = "ما الذي يحتاج تخصيصاً؟",
+    relatedFoods = "أغذية مرتبطة",
+    openFoodGuide = "فتح دليل الأغذية",
+    openFoodDetails = "عرض أول غذاء مرتبط",
+    openMealArticle = "قراءة دليل تخطيط الوجبات",
+    sevenDayTitle = "مثال مرن لسبعة أيام",
+    sevenDayIntro = "هذا المثال للتنويع فقط، وليس جدولاً واجباً ولا يحدد السعرات أو الكربوهيدرات أو السوائل أو البروتين. يمكنك تبديل الأيام أو حذف الوجبة الخفيفة وفق خطتك.",
+    shoppingTitle = "تسوق وتنظيم بميزانية",
+    shoppingTips = listOf(
+        "ابدأ بالخضار والفاكهة الموسمية والقطاني الجافة، وقارن السعر حسب الكمية القابلة للأكل لا حسب شكل العبوة.",
+        "اكتب قائمة من الوجبات التي ستطبخها فعلاً، وافحص ما في البيت، وخزّن البقايا الآمنة بسرعة واستعملها لتقليل الهدر.",
+        "اجعل الماء أو المشروب غير المحلى الخيار المعتاد إذا لم يقيّد فريقك السوائل، ولا تعتبر العصير بديلاً مساوياً للفاكهة الكاملة.",
+        "بدّل الدجاج أو السمك المكلف بالقطاني أو البيض عندما يناسبان خطتك. قيود الكلى أو القلب أو الحساسية تحتاج نصيحة شخصية.",
+    ),
+    recipeTitle = "تعديلات على وصفات مغربية",
+    recipeTips = listOf(
+        LocalizedPlanningTip("حريرة أخف", "زد الطماطم والخضار والقطاني المناسبة، وخفف الدقيق والشعيرية واللحم الدسم والملح. احسب القطاني والنشويات ضمن خطة السكري، وعدّلها مع مرض الكلى."),
+        LocalizedPlanningTip("كسكس أو تفاية أكثر توازناً", "أكثر من الخضار غير المقلية، واجعل كمية حبيبات الكسكس والحمص مناسبة للخطة، وخفف البصل المحلى والزبيب والدهون في التفاية."),
+        LocalizedPlanningTip("طاجين بالخضار أولاً", "ابدأ بخضار كثيرة وبروتين يناسبك، وانزع الدهن الظاهر، وخفف الزيت والملح والزيتون والليمون المصير. لا توجد حصة بروتين واحدة للجميع."),
+        LocalizedPlanningTip("شاي نعناع أقل حلاوة", "اطلب الشاي دون سكر أو خفف السكر تدريجياً، ولا تستبدله بالعسل على أنه بلا سكر. علاج هبوط السكر الطارئ يتبع خطة مختلفة."),
+    ),
+    ramadanTitle = "رمضان والصيام",
+    ramadanBody = "الصيام ليس آمناً للجميع. اطلب تقييماً قبل رمضان وخطة مكتوبة للأدوية والقياس والوجبات والسوائل، ولا تغيّر الدواء بنفسك. إذا كنت حاملاً، أو لديك مرض كلوي أو قلبي، أو نوبات نقرس، أو هبوط/ارتفاع سكر متكرر، فقد تحتاج إلى عدم الصيام. افطر واطلب المساعدة عندما تقول خطة الأمان أو الأعراض ذلك.",
+    openRamadanArticle = "قراءة احتياطات رمضان كاملة",
+    sourcesTitle = "المصادر الداعمة",
+    sourceDate = "نشر/تحديث",
+    verifiedDate = "آخر تحقق",
+    openSource = "فتح المصدر الخارجي",
+    offlineNotice = "كل الأفكار والمثال الأسبوعي داخل التطبيق. فتح المصدر الخارجي اختياري وقد يحتاج الإنترنت.",
+    breakfast = "فطور",
+    lunch = "غداء",
+    dinner = "عشاء",
+    snack = "وجبة خفيفة",
+)
+
+private val darija = MealPlanningStrings(
+    title = "أفكار ديال الماكلة المغربية",
+    homeSummary = "أفكار مرنة واقتصادية، وصفات أخف ومثال ديال سيمانة خدام بلا إنترنت.",
+    introduction = "ركب الوجبة ديالك من الخضرة، ونشويات كتوافق خطتك، وبروتين مناسب ليك. بدل المكونات على حساب الموسم والميزانية وشنو قال الطاقم الصحي.",
+    safetyNotice = "هادشي أمثلة للتثقيف، ماشي ريجيم ولا وصفة طبية وما كيحددش الكمية الشخصية. السكري والنقرس ومرض الكلاوي ولا القلب والحمل والحساسية والدوا يقدرو يبدلو الاختيار. تبع خطة الطاقم الصحي.",
+    sourceVerified = "تأكدنا من المصادر",
+    clinicalReviewPending = "هاد الأفكار ما تراجعوش طبياً ولا لغوياً بشكل مستقل حتى لدابا",
+    allMeals = "كاع الأفكار",
+    affordable = "اختيار اقتصادي ومرن",
+    components = "مكونات مقترحة",
+    adaptation = "تبديل أخف",
+    caution = "شنو خاصو خطة شخصية؟",
+    relatedFoods = "ماكلات مرتبطة",
+    openFoodGuide = "حل دليل الماكلة",
+    openFoodDetails = "شوف أول ماكلة مرتبطة",
+    openMealArticle = "قرا دليل تخطيط الوجبات",
+    sevenDayTitle = "مثال مرن ديال سبعة أيام",
+    sevenDayIntro = "هاد المثال غير باش تنوع، ماشي برنامج مفروض وما كيحددش السعرات ولا النشويات ولا السوائل ولا البروتين. تقدر تبدل الأيام ولا تحيد الكاسكروط على حساب خطتك.",
+    shoppingTitle = "التقدية والتنظيم بميزانية",
+    shoppingTips = listOf(
+        "بدا بخضرة وفاكهة الموسم والقطاني اليابسة، وقارن الثمن على حساب شحال غادي يتاكل ماشي غير شكل العلبة.",
+        "كتب لائحة ديال الوجبات اللي غادي تطيب بصح، شوف شنو كاين فالدار، وحفظ البقايا المأمونة بسرعة واستعملها باش تنقص التبذير.",
+        "خلي الما ولا مشروب بلا سكر هو العادة إلا ما كانش الطاقم محدد السوائل، وما تعتبرش العصير بحال الفاكهة كاملة.",
+        "بدل الدجاج ولا الحوت الغالي بالقطاني ولا البيض ملي كيناسبو خطتك. قيود الكلاوي ولا القلب ولا الحساسية خاصها نصيحة شخصية.",
+    ),
+    recipeTitle = "تبديلات فالوصفات المغربية",
+    recipeTips = listOf(
+        LocalizedPlanningTip("حريرة أخف", "كثر مطيشة والخضرة والقطاني المناسبة، ونقص الدقيق والشعرية واللحم الدسم والملحة. حسب القطاني والنشويات مع خطة السكري وبدلهم إلا كان مرض الكلاوي."),
+        LocalizedPlanningTip("كسكس ولا تفاية متوازنة أكثر", "كثر الخضرة اللي ماشي مقلية، وخلي كمية حبات الكسكس والحمص توافق الخطة، ونقص البصلة المعسلة والزبيب والذهن فالتفاية."),
+        LocalizedPlanningTip("طاجين بالخضرة قبل", "بدا بخضرة كثيرة وبروتين مناسب ليك، حيد الشحمة اللي باينة، ونقص الزيت والملحة والزيتون والحامض المصير. ما كايناش كمية بروتين وحدة لكلشي."),
+        LocalizedPlanningTip("أتاي ناقص حلاوة", "طلب أتاي بلا سكر ولا نقص السكر بشوية، وما تبدلوش بالعسل على أنه بلا سكر. علاج هبوط السكر المستعجل كيتبع خطة مختلفة."),
+    ),
+    ramadanTitle = "رمضان والصيام",
+    ramadanBody = "الصيام ماشي مأمون لكلشي. طلب تقييم قبل رمضان وخطة مكتوبة للدوا والقياس والوجبات والسوائل، وما تبدلش الدوا بوحدك. إلا كنتي حاملة، ولا عندك مرض الكلاوي ولا القلب، ولا نوبات النقرس، ولا هبوط وطلوع السكر كيتعاود، يقدر خاصك ما تصومش. فطر وطلب المساعدة ملي خطة السلامة ولا الأعراض كيقولو هادشي.",
+    openRamadanArticle = "قرا احتياطات رمضان كاملة",
+    sourcesTitle = "المصادر اللي كاتدعم الأفكار",
+    sourceDate = "النشر/التحديث",
+    verifiedDate = "آخر تحقق",
+    openSource = "حل المصدر برا التطبيق",
+    offlineNotice = "الأفكار ومثال السيمانة كاملين داخل التطبيق. حل المصدر برا اختياري ويقدر يحتاج الإنترنت.",
+    breakfast = "لفطور",
+    lunch = "لغدا",
+    dinner = "لعشا",
+    snack = "كاسكروط",
+)
+
+private val french = MealPlanningStrings(
+    title = "Idées de repas marocains",
+    homeSummary = "Idées flexibles et abordables, recettes allégées et semaine exemple hors ligne.",
+    introduction = "Composez le repas avec des légumes, un féculent adapté à votre plan et une protéine qui vous convient. Interchangez selon saison, budget et consignes de l’équipe soignante.",
+    safetyNotice = "Exemples éducatifs, ni régime, ni prescription, ni portion personnelle. Diabète, goutte, maladie rénale ou cardiaque, grossesse, allergies et médicaments peuvent modifier les choix. Suivez le plan de votre équipe.",
+    sourceVerified = "Sources vérifiées",
+    clinicalReviewPending = "Idées pas encore revues cliniquement ou linguistiquement de façon indépendante",
+    allMeals = "Toutes les idées",
+    affordable = "Option abordable et flexible",
+    components = "Composants proposés",
+    adaptation = "Adaptation plus légère",
+    caution = "À personnaliser",
+    relatedFoods = "Aliments associés",
+    openFoodGuide = "Ouvrir le guide alimentaire",
+    openFoodDetails = "Voir le premier aliment associé",
+    openMealArticle = "Lire le guide de planification",
+    sevenDayTitle = "Exemple flexible sur sept jours",
+    sevenDayIntro = "Cet exemple sert uniquement à varier. Il n’est pas obligatoire et ne fixe ni calories, ni glucides, ni liquides, ni protéines. Inversez les jours ou retirez la collation selon votre plan.",
+    shoppingTitle = "Courses et organisation à petit budget",
+    shoppingTips = listOf(
+        "Commencez par les légumes et fruits de saison et les légumineuses sèches ; comparez le prix de la part réellement comestible, pas seulement l’emballage.",
+        "Listez les repas réellement prévus, vérifiez les réserves et refroidissez rapidement les restes sûrs pour les réutiliser et limiter le gaspillage.",
+        "Faites de l’eau ou d’une boisson non sucrée le choix habituel si l’équipe ne limite pas les liquides ; un jus n’équivaut pas à un fruit entier.",
+        "Remplacez parfois poulet ou poisson coûteux par légumineuses ou œufs s’ils conviennent. Reins, cœur ou allergies demandent un conseil personnel.",
+    ),
+    recipeTitle = "Adapter des recettes marocaines",
+    recipeTips = listOf(
+        LocalizedPlanningTip("Harira plus légère", "Augmentez tomate, légumes et légumineuses adaptées ; réduisez farine, vermicelles, viande grasse et sel. Intégrez légumineuses et féculents au plan du diabète et adaptez en cas de maladie rénale."),
+        LocalizedPlanningTip("Couscous ou tfaya plus équilibré", "Augmentez les légumes non frits, adaptez semoule et pois chiches au plan, et réduisez oignons sucrés, raisins secs et matières grasses de la tfaya."),
+        LocalizedPlanningTip("Tajine centré sur les légumes", "Commencez par beaucoup de légumes et une protéine adaptée, retirez le gras visible et réduisez huile, sel, olives et citron confit. Aucune portion de protéines ne convient à tous."),
+        LocalizedPlanningTip("Thé à la menthe moins sucré", "Demandez-le sans sucre ou réduisez progressivement le sucre, sans le remplacer par du miel supposé neutre. Le traitement urgent d’une hypoglycémie suit un plan différent."),
+    ),
+    ramadanTitle = "Ramadan et jeûne",
+    ramadanBody = "Le jeûne n’est pas sûr pour tous. Demandez une évaluation avant le Ramadan et un plan écrit pour médicaments, mesures, repas et liquides ; ne modifiez jamais seul un traitement. Grossesse, maladie rénale ou cardiaque, crises de goutte ou hypo/hyperglycémies répétées peuvent conduire à ne pas jeûner. Rompez le jeûne et demandez de l’aide quand le plan de sécurité ou les symptômes l’indiquent.",
+    openRamadanArticle = "Lire toutes les précautions du Ramadan",
+    sourcesTitle = "Sources à l’appui",
+    sourceDate = "Publication/mise à jour",
+    verifiedDate = "Dernière vérification",
+    openSource = "Ouvrir la source externe",
+    offlineNotice = "Toutes les idées et la semaine exemple sont incluses. Ouvrir une source externe est facultatif et peut nécessiter Internet.",
+    breakfast = "Petit-déjeuner",
+    lunch = "Déjeuner",
+    dinner = "Dîner",
+    snack = "Collation",
+)
+
+fun mealPlanningStringsFor(language: AppLanguage): MealPlanningStrings = when (language) {
+    AppLanguage.ARABIC -> arabic
+    AppLanguage.DARIJA -> darija
+    AppLanguage.FRENCH -> french
+}

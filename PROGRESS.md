@@ -4,15 +4,15 @@ This file is the authoritative handoff record for continuing Sehti development i
 
 ## Current snapshot
 
-- **Last updated:** 2026-12-03 (Africa/Casablanca)
+- **Last updated:** 2026-12-10 (Africa/Casablanca)
 - **Project path:** `C:\Users\yasse\Desktop\Sehti`
-- **Current phase:** Phase 3 — source-linked offline educational content and discovery; the 120-entry Moroccan food target and core diabetes/gout/combined encyclopedia coverage are complete
-- **Overall status:** Active development; core journals/reminders/trackers, 22 source-verified trilingual articles, a 120-entry source-verified Moroccan food guide, cross-catalog offline search, and executable content/source integrity checks are complete; the next product priority is the Moroccan meal-ideas, recipes, shopping, and non-prescriptive seven-day example section
+- **Current phase:** Phase 4 — quality, accessibility, documentation, release preparation, and delivery; the source-linked educational/food/meal-planning product scope is complete
+- **Overall status:** Active development; core journals/reminders/trackers, 22 source-verified trilingual articles, a 120-entry source-verified Moroccan food guide, cross-catalog offline search, and the qualitative Moroccan meal-planning section are complete; the next priorities are accessibility/low-end validation, screenshots, audits, documentation, CI, and release preparation
 - **Application version target:** 1.0.0 (`versionCode` 1)
 - **Application ID:** `com.yasserdev.sehti`
 - **Minimum Android version:** Android 8.0 / API 26
 - **Primary device target:** Samsung Galaxy A03s (SM-A037F/DS)
-- **Latest implementation commit:** `0ded9ea` — `feat: add meal planning and Ramadan health guidance`
+- **Latest implementation commit:** `283e2ad` — `feat: add offline Moroccan meal planning`
 
 ## Completed features and tasks
 
@@ -299,6 +299,20 @@ This file is the authoritative handoff record for continuing Sehti development i
 - Manually enabled airplane mode, disabled Wi-Fi, and cold-launched the retained French/dark/large state. Sehti displayed `Hors ligne`; local `ramadan` search opened `Jeûne du Ramadan avec diabète et goutte`; the pre-Ramadan assessment, no-self-adjustment rule, stop-fast safety wording, renal/cardiac fluid boundary, review label, and packaged IDF/IDF-DAR source metadata rendered offline. Airplane mode was restored to off and Wi-Fi reconnected to usable `AndroidWifi`.
 - Created implementation checkpoint commit `0ded9ea`.
 
+### Milestone 24 — offline Moroccan meal planning (2026-12-10)
+
+- Added eight trilingual, source-verified, culturally familiar meal modules: two breakfasts, two lunches, two dinners, and two optional snacks. Five are explicitly marked as affordable/flexible choices. Every module links directly to existing offline food records and the combined-condition meal-planning article.
+- Added a clearly non-prescriptive seven-day rotation, four lighter Moroccan recipe adaptations (harira, couscous/tfaya, tajine, and mint tea), four shopping/budget principles, seasonal substitutions, safe-leftover guidance, and a dedicated Ramadan card that links to the complete fasting-safety article.
+- Preserved strict medical boundaries throughout: no calories, carbohydrate grams, protein target, fluid target, purine number, weight-loss target, fasting decision, or medicine adjustment. Diabetes medicines, gout, kidney/heart disease, pregnancy, allergies, and personal care plans are explicit reasons to adapt or avoid an example.
+- Added a packaged seven-source registry for meal planning using the existing HCP/FAO Moroccan food table, WHO healthy-diet principles, NIDDK diabetes/kidney guidance, NICE gout guidance, and IDF/IDF-DAR fasting guidance. The medical inventory now records every meal idea's exact source, food, article, review, and translation links.
+- Added home-dashboard/navigation integration, meal-moment filters, affordable labels, related-food deep links, complete source metadata, offline/review-status notices, and compact large-text scrolling behavior without adding persistence, network access, or private user data.
+- Added JVM integrity tests for all eight ideas, three complete translations, balanced meal moments, qualitative/no-invented-number wording, exact food/article/source resolution, seven valid sample days, approved source hosts, and exact medical-inventory parity. Added trilingual localization checks and two Compose device tests for safety, food deep-linking, weekly-plan, Ramadan, and source reachability.
+- Focused `testDebugUnitTest compileDebugAndroidTestKotlin` passed in 1m 45s with all 39 tasks. The full `testDebugUnitTest lintDebug assembleDebug assembleDebugAndroidTest` gate passed in 4m 05s with all 89 tasks executed.
+- The first device run exposed only two ambiguous/off-screen selectors in the new tests; anchoring scroll actions to `MEAL_PLANNING_LIST_TEST_TAG` fixed the tests without changing app behavior. Rebuilt `assembleDebugAndroidTest` passed all 52 tasks, and the final API 37.1 suite reported `OK (27 tests)` in 63.331 seconds.
+- Final debug APK: 15,758,483 bytes, SHA-256 `CB90CBA737F3AB1093B6F3B009B0AF3B525888BE25FD8BED66D5F1B2FA9E76DD`. AndroidTest APK: 1,232,776 bytes, SHA-256 `76EFFB71B0D8CF1C72B6A81FEE2283B2C6E0E1D3C77A5E09C8F8AA211C83A1B5`.
+- Manual airplane-mode walkthrough passed in retained French/dark/large state with Wi-Fi disabled. Sehti showed `Hors ligne`; the dashboard opened the new section; the educational/non-prescriptive and independent-review boundaries were readable; the first meal exposed its diabetes/kidney qualification and related food list; its button opened the packaged `Pain d’orge` detail offline; the seven-day rotation rendered through Sunday; and the packaged IDF/IDF-DAR source titles, publishers, and verification dates remained reachable offline. The emulator later stopped during the multi-day session interruption; no device process is assumed to remain running.
+- Created implementation checkpoint commit `283e2ad`.
+
 ## Environment audit
 
 | Component | Observed state | Notes |
@@ -338,6 +352,7 @@ The current Compose 1.13 artifacts require compile SDK 37.1 or newer. Platform 3
 - Food colors are explanatory navigation aids, not a score or personalized prescription. The UI must render the written meaning beside every color, avoid universal safe/forbidden language, and defer medicine, kidney/heart, fluid, and meal-plan decisions to the user's care team.
 - Food favorites and the 10 most recent food IDs are local DataStore content preferences, parallel to article favorites/recent history. They survive health-record deletion and never infer a diagnosis or recommendation.
 - Cross-catalog global search remains entirely local and indexes article and food translations together without persisting or transmitting queries. Category/level/favorite filtering remains specific to the food library so global results stay simple on the Galaxy A03s-class compact viewport.
+- Meal planning is an immutable offline content catalog rather than a user diet generator or health record. Its modular ideas resolve to existing food/article/source IDs, and its seven-day rotation is explicitly interchangeable and optional. This avoids storing inferred conditions or presenting a universal menu while keeping every claim traceable and every deep link usable without Internet access.
 - GPL-3.0-only is the project-code license, with separate commercial licensing information and contributor/relicensing safeguards documented explicitly.
 - Build stack pinned after official-source verification on 2026-12-01: Android Gradle Plugin 9.5.0, Gradle 9.6.0, Kotlin/Compose compiler 2.4.21, Compose BOM 2026.11.01, KSP 2.3.14, Navigation 2.10.2, DataStore 1.2.1, Room 2.8.5, and WorkManager 2.12.0.
 - `compileSdk` is Android 37.1 because the pinned Compose 1.13 artifacts require it. `targetSdk` remains 37 because compile API access and runtime-behavior opt-in are separate decisions. Android Studio Rabbit 2 supports AGP through 9.5, and AGP 9.5 requires Gradle 9.6.
@@ -502,6 +517,11 @@ The current Compose 1.13 artifacts require compile SDK 37.1 or newer. Platform 3
 - Fourth encyclopedia-batch API 37.1 suite: passed. `AndroidJUnitRunner` reported `OK (25 tests)` in 49.799 seconds.
 - Final fourth-encyclopedia-batch debug APK: 15,709,331 bytes; SHA-256 `99CF524C23FADAEA71B45789797B5323292FFA12AE4545F007C2C51E509A6604`. AndroidTest APK: 1,228,948 bytes; SHA-256 `D89EFF872A69EF8FDDA80491C88B681C9A623FEE5509E72DD77990AB9A7FD1EE`.
 - Manual fourth encyclopedia-batch offline check: passed in retained French/dark/large state. With airplane mode on and Wi-Fi disabled, Sehti showed `Hors ligne`; `ramadan` found the dedicated combined-condition fasting article; its risk-assessment, medicine, meal, hydration, acute-symptom, review-status, and packaged IDF/IDF-DAR source information rendered offline. Connectivity was restored afterward.
+- Meal-planning focused gate: `testDebugUnitTest compileDebugAndroidTestKotlin` passed in 1m 45s with all 39 tasks executed. The first attempt stopped before compilation because PowerShell passed the AAPT override as a task; the corrected `--project-prop` invocation was used for every successful gate.
+- Meal-planning full regression gate: `testDebugUnitTest lintDebug assembleDebug assembleDebugAndroidTest` passed in 4m 05s with all 89 tasks executed.
+- Meal-planning API 37.1 suite: final run passed. `AndroidJUnitRunner` reported `OK (27 tests)` in 63.331 seconds. The preceding run passed every existing test and exposed only two new-test selector defects; both were corrected by targeting the tagged vertical list and scrolling the lazy item into composition.
+- Final meal-planning debug APK: 15,758,483 bytes; SHA-256 `CB90CBA737F3AB1093B6F3B009B0AF3B525888BE25FD8BED66D5F1B2FA9E76DD`. AndroidTest APK: 1,232,776 bytes; SHA-256 `76EFFB71B0D8CF1C72B6A81FEE2283B2C6E0E1D3C77A5E09C8F8AA211C83A1B5`.
+- Manual meal-planning airplane-mode check: passed in retained French/dark/large state with Wi-Fi disabled. The home route, non-prescriptive/review boundary, qualitative meal content, affordable label, food deep-link, seven-day rotation, and packaged IDF/IDF-DAR source metadata were observed offline. The emulator was no longer running when the interrupted session resumed on 2026-12-10; stable build artifacts and hashes remained intact.
 
 ### Not yet run
 
@@ -548,7 +568,7 @@ There are currently no known source-compilation, unit-test, lint, or debug-assem
 - [x] Gout encyclopedia with article-level citations and review status. (Core requested coverage now includes causes/urate, diagnosis, flares/red flags, prescribed treatment/follow-up, diet/purines/hydration/weight, activity/joint protection, kidney stones, prevention, misconceptions, and medicine/fasting qualifications. Independent clinical/translation review remains required.)
 - [x] Combined diabetes/gout guidance with kidney-health qualifications. (Balanced eating, portions, sugary drinks/refined carbohydrates/purines, activity, hydration, medicines, meal planning, protein/dairy, weight/extreme diets, kidney health, and Ramadan/fasting safety are packaged offline with individualized-care boundaries. Independent clinical/translation review remains required.)
 - [x] Moroccan food encyclopedia (120/120 source-verified entries complete with trilingual identity, exact citations, qualitative diabetes/gout/kidney guidance, filters, favorites, recent items, offline detail UI, executable integrity checks, full regression/device gates, and real airplane-mode discovery. Independent clinical and translation review remain release-quality requirements and no content is labeled clinically reviewed.)
-- [ ] Moroccan meal ideas, healthier recipes, sample seven-day plan, shopping guidance, and Ramadan precautions.
+- [x] Moroccan meal ideas, healthier recipes, sample seven-day plan, shopping guidance, and Ramadan precautions. (Eight trilingual qualitative modules, five affordable/flexible choices, four recipe adaptations, a non-prescriptive seven-day rotation, shopping guidance, Ramadan safety, exact catalog/source links, 89-task/device gates, and a real airplane-mode walkthrough pass. Independent clinical/translation review remains required.)
 - [x] Global trilingual offline search with Arabic normalization, article/food results, favorites, filters, alphabetical browsing, and recent items. (Cross-language JVM coverage, compact 25-test device suite, and manual airplane-mode food/article persistence checks pass.)
 
 ### P2 — quality, documentation, and delivery
@@ -568,11 +588,11 @@ There are currently no known source-compilation, unit-test, lint, or debug-assem
 
 ## Exact next steps
 
-1. Implement the source-linked Moroccan meal-planning section: culturally familiar breakfast/lunch/dinner/snack ideas, affordable substitutions, healthier recipe adaptations, shopping guidance, a clearly non-prescriptive seven-day example, and Ramadan precautions.
-2. Keep every meal example qualitative and modular: no universal calorie, carbohydrate, fluid, protein, purine, weight-loss, fasting, or medicine target; include diabetes/gout/kidney/heart/pregnancy qualifications and direct links into the existing 120-food and 22-article catalogs.
-3. Add exact meal/source/translation/review-status integrity tests plus compact UI/search/navigation tests, then run the focused/full/device/airplane-mode verification gates and record the real results.
-4. Complete TalkBack/semantics, compact/large-text/RTL coverage, physical or equivalent low-memory/performance checks, dependency/license/security audits, and at least 20 fictional-data screenshots.
-5. Finish the trilingual README/privacy/security/contribution/change-log/license/third-party documentation and secret-free CI; then re-authenticate GitHub, complete a secure user-approved release-signing flow, verify/install the signed offline APK, publish `v1.0.0`, and export `C:\Users\yasse\Desktop\Sehti-v1.0.0.apk`.
+1. Complete TalkBack/semantics and keyboard/focus checks across onboarding, dashboard, journals, reminders, trackers, library/food/meal screens, Settings deletion, and emergency actions; fix only verified accessibility defects and extend automated semantics coverage where stable.
+2. Run compact/large-text/RTL and equivalent low-memory/performance validation focused on the longest content screens and Samsung Galaxy A03s constraints; record launch/scroll/memory evidence without claiming unperformed physical-device testing.
+3. Capture at least 20 real fictional-data application screenshots in `docs/screenshots/` across Arabic, Darija, French, RTL/LTR, light/dark, records, reminders, education, food, meal planning, privacy, and emergency states; ensure no private data or device identifiers are included.
+4. Complete dependency/license/security audits and the trilingual README/privacy/security/contribution/change-log/license/third-party documentation, then add a secret-free GitHub Actions build/test workflow.
+5. Re-authenticate GitHub, create or safely connect the public repository, push `main`, verify CI, complete a secure user-approved release-signing flow, install/test the signed offline APK, generate SHA-256 and release notes, tag/publish `v1.0.0`, and export `C:\Users\yasse\Desktop\Sehti-v1.0.0.apk`.
 
 ## Session continuation procedure
 
@@ -615,3 +635,4 @@ Before ending a session:
 | 2026-12-03 | Final source-verified Moroccan food batch and 120-entry catalog target | `d040361` | Completed; 120 foods, 89-task gate, all 25 API 37.1 tests, and manual offline couscous-tfaya workflow passed |
 | 2026-12-03 | Third source-verified health-encyclopedia batch and cross-language title-priority search correction | `bbcc2e8` | Completed; 16 articles, 17 sources, 89-task gate, all 25 API 37.1 tests, and manual offline activity/source workflow passed |
 | 2026-12-03 | Fourth source-verified encyclopedia batch and core diabetes/gout/combined coverage | `0ded9ea` | Completed; 22 articles, 19 sources, 89-task gate, all 25 API 37.1 tests, and manual offline Ramadan/IDF workflow passed |
+| 2026-12-10 | Offline Moroccan meal planning, recipes, shopping, seven-day example, and Ramadan precautions | `283e2ad` | Completed; 8 meal modules, 89-task gate, all 27 API 37.1 tests, and manual offline food/weekly/source workflow passed |

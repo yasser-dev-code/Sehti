@@ -14,6 +14,8 @@
 
 Translations: **English** · [Français](README.fr.md) · [العربية](README.ar.md)
 
+Release: [Sehti v1.0.0](https://github.com/yasser-dev-code/Sehti/releases/tag/v1.0.0) · [release notes and SHA-256](RELEASE_NOTES.md)
+
 ## Why Sehti
 
 Sehti was designed for Arabic-speaking families, with particular attention to Moroccan culture and entry-level Android phones such as the Samsung Galaxy A03s. All reading, searching, journals, charts, reminders, and settings work on first launch without an account or Internet connection.

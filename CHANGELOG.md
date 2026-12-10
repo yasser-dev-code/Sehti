@@ -4,6 +4,10 @@ All notable changes to Sehti will be documented here. The format follows [Keep a
 
 ## [Unreleased]
 
+No changes yet.
+
+## [1.0.0] - 2026-12-10
+
 ### Added
 
 - Offline-first native Android application in Arabic, Moroccan Darija, and French.
@@ -21,13 +25,10 @@ All notable changes to Sehti will be documented here. The format follows [Keep a
 ### Security
 
 - Disabled cloud backup and device transfer for app data, omitted Internet and broad-storage permissions, and added formula-injection mitigation for CSV text fields.
-- Completed a point-in-time OSV audit on 2026-12-10 with no known records returned for the exact resolved release, instrumentation, or unit-test Maven graphs.
+- Completed the final point-in-time OSV audit on 2026-12-10: 176 unique Maven coordinates across the exact 142-coordinate release, 118-coordinate instrumentation, and 151-coordinate unit-test graphs returned zero vulnerability records.
+- Signed the optimized, non-debuggable APK with the permanent RSA-4096 Sehti release identity; APK Signature Schemes v2/v3 and 16 KiB ZIP alignment verify successfully.
 
-### Known pre-release work
+### Known limitations and external review
 
-- Complete physical-device/human accessibility and sustained-performance checks, production release signing, and final publication validation. Emulator TalkBack, compact-AVD startup/memory-pressure measurements, and the fictional-data screenshot set are complete.
+- Physical Galaxy A03s sustained-performance, thermal, notification-delivery, and human spoken-accessibility acceptance remain external checks. Emulator TalkBack, the complete 29-test device suite, compact-AVD startup/memory-pressure measurements, and the fictional-data screenshot set are complete.
 - Obtain independent clinical, translation, and legal review. No content is represented as clinically reviewed.
-
-## [1.0.0] - Unreleased
-
-The first production tag will be created only after release signing and final validation are complete.

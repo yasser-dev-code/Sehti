@@ -23,6 +23,7 @@ import androidx.compose.material3.TopAppBar
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import com.yasserdev.sehti.domain.model.AppLanguage
@@ -241,7 +242,13 @@ private fun DashboardCard(item: DashboardItem) {
     Card(
         modifier = Modifier
             .fillMaxWidth()
-            .then(if (item.onClick != null) Modifier.clickable(onClick = item.onClick) else Modifier),
+            .then(
+                if (item.onClick != null) {
+                    Modifier.clickable(role = Role.Button, onClick = item.onClick)
+                } else {
+                    Modifier
+                },
+            ),
         shape = RoundedCornerShape(20.dp),
         colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surface),
         elevation = CardDefaults.cardElevation(defaultElevation = 2.dp),

@@ -25,6 +25,7 @@ import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.testTag
+import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import com.yasserdev.sehti.data.content.EducationCatalog
@@ -130,7 +131,7 @@ private fun ArticleSearchCard(
 ) {
     val localized = article.localized(language)
     Card(
-        modifier = Modifier.fillMaxWidth().clickable { onOpenArticle(article.id) },
+        modifier = Modifier.fillMaxWidth().clickable(role = Role.Button) { onOpenArticle(article.id) },
         shape = RoundedCornerShape(18.dp),
     ) {
         Column(Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(6.dp)) {

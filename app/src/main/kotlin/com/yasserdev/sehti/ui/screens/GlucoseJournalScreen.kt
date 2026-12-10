@@ -41,6 +41,8 @@ import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.geometry.Size
 import androidx.compose.ui.graphics.Path
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.semantics.contentDescription
+import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.unit.dp
@@ -340,10 +342,17 @@ private fun GlucoseTrendCard(
                     color = MaterialTheme.colorScheme.onSurfaceVariant,
                 )
             } else {
+                val chartDescription = listOf(
+                    strings.glucoseTrends,
+                    "${strings.minimum}: ${formatTrendValue(summary.minimumMgDl, displayUnit)}",
+                    "${strings.average}: ${formatTrendValue(summary.averageMgDl, displayUnit)}",
+                    "${strings.maximum}: ${formatTrendValue(summary.maximumMgDl, displayUnit)}",
+                ).joinToString(". ")
                 Canvas(
                     modifier = Modifier
                         .fillMaxWidth()
-                        .height(180.dp),
+                        .height(180.dp)
+                        .semantics { contentDescription = chartDescription },
                 ) {
                     val values = summary.entries.map { it.valueMgDl }
                     val bounds = buildList {
@@ -415,12 +424,15 @@ private fun TrendMetric(label: String, valueMgDl: Double?, displayUnit: GlucoseU
     Column(horizontalAlignment = Alignment.CenterHorizontally) {
         Text(label, style = MaterialTheme.typography.labelMedium)
         Text(
-            text = valueMgDl?.let { "${GlucoseConverter.formatted(it, displayUnit)} ${displayUnit.symbol}" } ?: "—",
+            text = formatTrendValue(valueMgDl, displayUnit),
             style = MaterialTheme.typography.bodyMedium,
             fontWeight = FontWeight.Bold,
         )
     }
 }
+
+private fun formatTrendValue(valueMgDl: Double?, displayUnit: GlucoseUnit): String =
+    valueMgDl?.let { "${GlucoseConverter.formatted(it, displayUnit)} ${displayUnit.symbol}" } ?: "—"
 
 @Composable
 private fun GlucoseTargetDialog(

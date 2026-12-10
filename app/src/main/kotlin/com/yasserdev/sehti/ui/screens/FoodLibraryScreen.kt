@@ -36,6 +36,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.LocalUriHandler
 import androidx.compose.ui.platform.testTag
+import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import com.yasserdev.sehti.data.content.MoroccanFoodCatalog
@@ -197,7 +198,7 @@ internal fun FoodResultCard(
     val strings = foodStringsFor(language)
     val localized = food.localized(language)
     Card(
-        modifier = Modifier.fillMaxWidth().clickable { onOpenFood(food.id) },
+        modifier = Modifier.fillMaxWidth().clickable(role = Role.Button) { onOpenFood(food.id) },
         shape = RoundedCornerShape(18.dp),
     ) {
         Column(

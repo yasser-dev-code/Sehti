@@ -7,12 +7,12 @@ This file is the authoritative handoff record for continuing Sehti development i
 - **Last updated:** 2026-12-10 (Africa/Casablanca)
 - **Project path:** `C:\Users\yasse\Desktop\Sehti`
 - **Current phase:** Phase 4 — quality, accessibility, documentation, release preparation, and delivery; the source-linked educational/food/meal-planning product scope is complete
-- **Overall status:** Active development; core product/content scope, dependency/license/security documentation, trilingual project guides, local CI, the full 29-test API 37.1 suite, emulator TalkBack keyboard smoke, and measured compact-AVD release performance/memory-pressure validation are complete; the next actionable priority is the fictional-data screenshot set, while physical/human accessibility and sustained Galaxy A03s performance remain externally blocked
+- **Overall status:** Active development; core product/content scope, dependency/license/security documentation, trilingual guides/CI, the full 29-test API 37.1 suite, emulator TalkBack smoke, compact-AVD release performance/memory-pressure validation, and a privacy-reviewed 24-image fictional-data screenshot set are complete; remaining work is blocked on physical/human validation, GitHub re-authentication/live CI, and user-approved production signing
 - **Application version target:** 1.0.0 (`versionCode` 1)
 - **Application ID:** `com.yasserdev.sehti`
 - **Minimum Android version:** Android 8.0 / API 26
 - **Primary device target:** Samsung Galaxy A03s (SM-A037F/DS)
-- **Latest committed checkpoint before this update:** `9a69377` — `docs: record device accessibility checkpoint`
+- **Latest committed checkpoint before this update:** `9d32f46` — `docs: add fictional-data screenshot evidence`
 
 ## Completed features and tasks
 
@@ -374,6 +374,19 @@ This file is the authoritative handoff record for continuing Sehti development i
 - Reinstalled the milestone-26 debug APK, force-stopped Sehti, restored notification permission to ungranted with its original sensitive flags, and confirmed accessibility is disabled with no enabled service. The authoritative worktree remained clean and no generated APK, keystore, export, or device data entered Git.
 - No application defect was justified by the renderer-confounded frame data, so no source code changed. Physical sustained-scroll/startup/thermal testing on a Galaxy A03s-class device remains required.
 
+### Milestone 30 — real fictional-data screenshots and compact gout-card correction (2026-12-10)
+
+- Created a temporary instrumentation fixture only in the disposable build mirror. It seeded clearly labeled fictional glucose/gout records, medication and care reminders, water entries/goal, and checklist completions through the real repositories; no fixture source or APK entered Git.
+- Captured and visually inspected 27 real application images on the 720 × 1280 API 37.1 AVD, rejected three awkward/intermediate captures, and committed 24 privacy-reviewed PNGs (2,376,626 bytes total) under `docs/screenshots/`.
+- The final set covers French LTR/dark, Arabic RTL/light, Moroccan Darija RTL/dark, one large-text view, dashboard/settings, glucose/gout, reminders/care events, hydration, checklist, emergency, education, meal planning, food guidance, and global search. All records are fictional; no patient/account name, phone number, export, device serial, advertising identifier, credential, key, or notification content is shown.
+- Visual review exposed a real compact-layout defect: a long French affected-joint label squeezed gout-card edit text into a vertical column. Moved gout and uric-acid edit/delete actions to their own full-width trailing row, preserving complete titles and natural RTL/LTR action order. The replacement compact screenshot passed visual inspection.
+- Replaced all three README placeholders with curated six-image galleries and linked a screenshot evidence note that documents fixture/privacy/offline/review boundaries. Updated the changelog accordingly.
+- Added `ReleaseDocumentationTest`: requires at least 20 uniquely named 720 × 1280 PNGs with valid PNG signatures, verifies every curated README link exists, and enforces English/French/Arabic independent-medical-review disclosures plus screenshot/changelog boundaries.
+- Fresh post-fix full gate passed: `testDebugUnitTest lintDebug assembleDebug assembleDebugAndroidTest` completed all 90 tasks in 3m 47s. Debug APK: 15,786,185 bytes, SHA-256 `0AB73867C2372E87B7CB3B34E3187D28138952F7E7F40841CA455D4F1C1B2896`; AndroidTest APK: 1,239,008 bytes, SHA-256 `E3AC2931A44A84732076330BB6D3F576CE4102E4E0AAF8E806BC44D70CFE819F`.
+- Reinstalled those APKs and reran the complete API 37.1 suite after the source fix: `OK (29 tests)` in 78.334 seconds. A focused release-documentation test plus lint rerun passed in 51 seconds with 42 tasks (7 executed, 35 up-to-date).
+- Ran the temporary cleanup fixture successfully, which canceled staged reminders and deleted every fictional Room record plus glucose/water goals. Restored French/dark/large preferences, ungranted notification permission with original flags, disabled accessibility/no service, and force-stopped Sehti.
+- Created implementation/documentation commit `9d32f46`.
+
 ## Environment audit
 
 | Component | Observed state | Notes |
@@ -599,6 +612,7 @@ The current Compose 1.13 artifacts require compile SDK 37.1 or newer. Platform 3
 - Latest API 37.1 device suite: passed. `AndroidJUnitRunner` reported `OK (29 tests)` in 73.254 seconds, including both accessibility-semantics additions.
 - TalkBack 17 emulator smoke: real service binding, onboarding controls, dashboard keyboard focus, localized core-route activation, settings restoration, and final accessibility-state restoration passed. Audible speech quality, gesture ergonomics with a human user, and physical-device behavior were not measured.
 - Compact-AVD optimized-build validation: `assembleRelease` passed in a disposable mirror; five release cold starts were 1.144–1.541 seconds (median 1.280 seconds), idle total PSS was 31,046 kB, long-library PSS was 29,532 kB, low-memory trim/background process death recovery passed, and retained French/dark/large state survived. Software-renderer scroll jank was 54–66%, with Android Settings at 68% under the same method, so physical rendering performance remains unverified.
+- Screenshot/compact-card full regression gate: passed all 90 tasks in 3m 47s. The post-fix device suite reported `OK (29 tests)` in 78.334 seconds. The new PNG/link/review-disclosure integrity test and lint passed again in a focused 51-second run.
 
 ### Not yet run
 
@@ -653,10 +667,10 @@ There are currently no known source-compilation, unit-test, lint, or debug-assem
 
 - [ ] Automated test suite for domain logic, storage, search, localization, reminders, journals, exports, deletion, UI/navigation, and offline constraints.
 - [ ] Translation completeness and RTL/LTR validation.
-- [ ] Medical-reference integrity, missing-citation, and duplicate-content validation. (Executable checks now cover every readable article and all 120 foods with exact inventory citations, source hosts, review states, translation presence, duplicate IDs/names, and unsupported numeric claims; extend the contract to recipes, screenshots, and release documentation.)
+- [x] Medical-reference integrity, missing-citation, and duplicate-content validation. (Executable checks cover every readable article, all 120 foods, and all eight meal modules with exact inventory/source links, review states, translation presence, duplicate IDs/names, and unsupported numeric-claim checks. Release-documentation tests now also enforce the real screenshot set, README links, and independent-review disclosures.)
 - [ ] Accessibility and low-end performance checks. (Static semantics audit, full 29-test AVD suite, real TalkBack 17 emulator keyboard/focus smoke, optimized cold-start/memory measurements, low-memory trim, and process-death restoration are complete. Software-renderer frame data is control-confounded; physical-device sustained performance and human spoken-output/gesture acceptance remain.)
 - [x] Create/configure a compact API-compatible AVD and run the current Room/Compose instrumentation suite.
-- [ ] Capture at least 20 real application screenshots in `docs/screenshots/` using fictional data.
+- [x] Capture at least 20 real application screenshots in `docs/screenshots/` using fictional data. (24 privacy-reviewed 720 × 1280 PNGs cover the requested French/Arabic/Darija, RTL/LTR, light/dark, records, reminders, education, food, meal, search, privacy/settings, and emergency surfaces; the temporary fixture and all staged data were removed.)
 - [x] Complete README files (English/French/Arabic), privacy, security, medical-source, contribution, change log, licensing, and third-party notices. (The screenshot sections truthfully remain placeholders until the separate real-screenshot task is complete.)
 - [x] Add a secret-free GitHub Actions build/test workflow. (Least-privilege workflow and local `actionlint` validation complete; live GitHub-hosted execution awaits publication.)
 - [x] Audit dependency licenses for GPL and potential proprietary-distribution concerns. (All shipped runtime families are Apache-2.0 and GPLv3-compatible; EPL JUnit and BSD Hamcrest are test-only; exact notices/licenses are packaged; professional legal review remains required for proprietary distribution.)
@@ -666,10 +680,9 @@ There are currently no known source-compilation, unit-test, lint, or debug-assem
 
 ## Exact next steps
 
-1. Capture at least 20 real fictional-data application screenshots in `docs/screenshots/` across Arabic, Darija, French, RTL/LTR, light/dark, records, reminders, education, food, meal planning, privacy, and emergency states; ensure no private data or device identifiers are included.
-2. Replace the honest README screenshot placeholders with a curated, privacy-reviewed subset and extend the medical-reference integrity contract to screenshot/release documentation.
-3. When a physical Galaxy A03s-class device and human listener are available, complete spoken Arabic/Darija/French, gesture, contrast, notification privacy, deletion/emergency action, sustained-scroll, startup, memory, and thermal acceptance. Do not repeat the completed 29-test/TalkBack/AVD performance work unless relevant code changes.
-4. Re-authenticate GitHub, create or safely connect the public repository, push `main`, and verify live CI. Then complete a secure user-approved production-signing flow, install/test the signed APK offline, rerun final dependency/license/permission audits, generate SHA-256/release notes, tag/publish `v1.0.0`, and export `C:\Users\yasse\Desktop\Sehti-v1.0.0.apk`.
+1. Re-authenticate GitHub CLI for `yasser-dev-code`, create or safely connect the public Sehti repository, push `main`, add the description/topics, and verify the pinned workflow live. Never expose or commit a token.
+2. When a physical Galaxy A03s-class device and human listener are available, complete spoken Arabic/Darija/French, gesture, contrast, notification privacy, deletion/emergency action, sustained-scroll, startup, memory, and thermal acceptance. Do not repeat the completed 29-test/TalkBack/AVD/screenshot work unless relevant code changes.
+3. Obtain user approval for a secure production keystore/password flow. Then rebuild, sign, verify, install/test offline, rerun final dependency/license/permission audits, generate SHA-256 and release notes, tag/publish `v1.0.0`, and export `C:\Users\yasse\Desktop\Sehti-v1.0.0.apk`.
 
 ## Session continuation procedure
 
@@ -718,3 +731,4 @@ Before ending a session:
 | 2026-12-10 | Trilingual README files, repository branding, and pinned least-privilege Android CI | `ea77113` | Implemented; local links/SVG/SDK package checks passed and checksum-verified actionlint reported zero findings; live CI awaits GitHub push |
 | 2026-12-10 | Full 29-test API 37.1 suite and real TalkBack 17 emulator keyboard/focus smoke | `ba5b4c1` | Passed; preferences and accessibility/notification state restored, physical/human validation still pending |
 | 2026-12-10 | Compact-AVD optimized startup, memory pressure, process-death, and renderer-control validation | `docs: record compact performance validation` | Release build/install checks passed with a disposable debug signature; 1.280-second median cold start and ~31 MB PSS measured; physical renderer/thermal validation remains pending |
+| 2026-12-10 | Privacy-reviewed fictional-data screenshot set, README galleries, documentation integrity gate, and compact gout-card fix | `9d32f46` | Completed; 24 real PNGs, 90-task gate, all 29 device tests, fixture cleanup, and restored emulator state passed |

@@ -7,12 +7,12 @@ This file is the authoritative handoff record for continuing Sehti development i
 - **Last updated:** 2026-12-10 (Africa/Casablanca)
 - **Project path:** `C:\Users\yasse\Desktop\Sehti`
 - **Current phase:** Phase 4 — quality, accessibility, documentation, release preparation, and delivery; the source-linked educational/food/meal-planning product scope is complete
-- **Overall status:** Active development; core journals/reminders/trackers, 22 source-verified trilingual articles, a 120-entry source-verified Moroccan food guide, cross-catalog offline search, qualitative Moroccan meal planning, dependency/license/security documentation, trilingual project guides, and the local CI definition are complete; the next priorities are accessibility/low-end validation, screenshots, live GitHub CI verification, and release preparation
+- **Overall status:** Active development; core product/content scope, dependency/license/security documentation, trilingual project guides, local CI, the full 29-test API 37.1 suite, and an emulator TalkBack keyboard smoke pass are complete; the next priorities are physical/human accessibility and low-end performance validation, screenshots, live GitHub CI verification, and release preparation
 - **Application version target:** 1.0.0 (`versionCode` 1)
 - **Application ID:** `com.yasserdev.sehti`
 - **Minimum Android version:** Android 8.0 / API 26
 - **Primary device target:** Samsung Galaxy A03s (SM-A037F/DS)
-- **Latest implementation commit:** `ea77113` — `docs: add trilingual project guides and CI`
+- **Latest implementation commit:** `ba5b4c1` — `docs: record emulator accessibility validation`
 
 ## Completed features and tasks
 
@@ -350,6 +350,18 @@ This file is the authoritative handoff record for continuing Sehti development i
 - No application source or dependency changed after milestone 26, so the successful 90-task application gate and inspected APK evidence remain current; no redundant rebuild was claimed for this documentation-only commit. Live GitHub-hosted execution remains pending until the repository is pushed.
 - Created implementation checkpoint commit `ea77113`.
 
+### Milestone 28 — complete device suite and emulator TalkBack keyboard smoke (2026-12-10)
+
+- The shell regained access to the already configured `emulator-5554`. Installed the milestone-26 stable-key debug and instrumentation APKs without replacing application data.
+- Ran the complete API 37.1 instrumentation suite. `AndroidJUnitRunner` reported `OK (29 tests)` in 73.254 seconds, including the new dashboard role/click semantics test and localized glucose-chart spoken-summary test plus every existing DAO, migration, journal, reminder, tracker, library, search, meal, privacy, and deletion test.
+- Enabled the installed real TalkBack 17.0 service temporarily and confirmed it was bound with spoken, haptic, and audible feedback types. This was not a mocked accessibility service.
+- Backed up only `files/datastore/sehti_settings.preferences_pb`, removed it temporarily to expose Arabic-default onboarding, and verified keyboard focus reaches Arabic, Darija, French, and the continue action. Restored the exact 437-byte preference file immediately; the retained French dashboard and settings returned, and the temporary backup was removed. Room and WorkManager data were not cleared.
+- Used TalkBack keyboard focus and its `Alt+Enter` activation shortcut to enter Settings, the education library, the Moroccan food guide, meal planning, global search, glucose journal, gout/uric-acid journal, medication/appointment reminders, water tracker, daily checklist, and emergency guidance. Each inspected destination exposed localized content and a focused `Retour` control; the emergency focus rectangle was captured as local-only evidence outside Git.
+- The accessibility route pass used label-driven focus checks rather than fixed Tab indexes because TalkBack legitimately restores accessibility focus between launches. This avoided counting timing artifacts as failures.
+- Restored the pre-test device state: accessibility service list is `null`, `accessibility_enabled` is `0`, temporary notification grants/flags were removed, Sehti is force-stopped, the settings backup is absent, and no test data or screenshot was added to Git.
+- This is an emulator TalkBack and hardware-keyboard smoke test, not certification of speech quality or a substitute for a user evaluation. A physical Galaxy A03s-class device, human listening/gesture review, and measured low-end performance remain pending.
+- Updated all three README files with the real 29-test/TalkBack status and created documentation checkpoint commit `ba5b4c1`.
+
 ## Environment audit
 
 | Component | Observed state | Notes |
@@ -572,11 +584,13 @@ The current Compose 1.13 artifacts require compile SDK 37.1 or newer. Platform 3
 - Legal-documentation APK inspection: debug 15,786,185 bytes / SHA-256 `AC97ED0FDD2D63E4F87FD054BB9D8269CE0F21C2E9FEE948CAA5B85EBFAA2E12`; AndroidTest 1,239,008 bytes / SHA-256 `E3AC2931A44A84732076330BB6D3F576CE4102E4E0AAF8E806BC44D70CFE819F`. Six expected files were present under `assets/legal/`, and the packaged GPL/notice contents exactly matched source.
 - Legal-documentation permission audit: passed. The fresh APK omits `INTERNET`, `CALL_PHONE`, and broad-storage permissions; WorkManager/notification scheduling permissions remain as previously documented.
 - README/CI static validation: all local README targets exist, the branding SVG parses as XML, Google's repository lists `platforms;android-37.1`, and checksum-verified `actionlint` 1.7.12 reports zero workflow findings.
+- Latest API 37.1 device suite: passed. `AndroidJUnitRunner` reported `OK (29 tests)` in 73.254 seconds, including both accessibility-semantics additions.
+- TalkBack 17 emulator smoke: real service binding, onboarding controls, dashboard keyboard focus, localized core-route activation, settings restoration, and final accessibility-state restoration passed. Audible speech quality, gesture ergonomics with a human user, and physical-device behavior were not measured.
 
 ### Not yet run
 
 - Release build/signing verification.
-- TalkBack/semantics and physical low-end performance validation remain. The complete fictional glucose, gout/export, and reminder/reboot/notification/delete-all workflows are verified on the compact API 37.1 AVD.
+- Human-evaluated spoken TalkBack output, gesture ergonomics, and physical low-end performance validation remain. The full 29-test suite and a real TalkBack keyboard/focus smoke now pass on the compact API 37.1 AVD.
 - Accessibility, performance, and low-memory validation.
 - Re-run dependency vulnerability, license, and permission audits against the final release graph after any dependency change and immediately before release signing.
 
@@ -585,7 +599,7 @@ No unexecuted test is considered passing.
 ## Current errors and blockers
 
 1. **GitHub authentication:** `gh auth status` reports an invalid token for `yasser-dev-code` (HTTP 401). Local development and commits can continue. Re-authentication will be requested only when remote repository work is ready.
-2. **Codex emulator/ADB sandbox boundary:** the configured AVD boots when started from Android Studio, but direct shell launch cannot access Windows Hypervisor Platform, and Gradle's sandboxed Java child cannot execute `adb.exe`. Direct ADB install/instrument commands worked when an endpoint was already visible in earlier sessions; on 2026-12-10 the resumed sandbox could not attach to Android Studio's host-side ADB daemon or emulator port, so the latest 29-test accessibility suite remains pending. Normal local Android Studio execution should not have this restriction.
+2. **Physical-device and human accessibility validation:** the compact API 37.1 AVD now passes all 29 device tests and the TalkBack 17 keyboard/focus smoke. No physical Samsung Galaxy A03s is connected, and automation cannot judge pronunciation, speech clarity, gesture comfort, or sustained low-end performance; those claims remain blocked on human/device access.
 3. **Release signing credentials:** no release keystore/password has been provided. Do not create or commit signing secrets without a secure user-approved flow. This blocks only the final signed release.
 4. **Independent medical review:** content may be researched and source-verified, but it must not be described as clinically reviewed until a qualified healthcare professional completes that review.
 5. **Independent legal review:** the GPL/commercial/contributor and third-party files are an engineering compliance foundation, not legal advice. Professional review remains required before relying on proprietary relicensing, external contributor agreements, trademark claims, or regulated commercial distribution.
@@ -627,7 +641,7 @@ There are currently no known source-compilation, unit-test, lint, or debug-assem
 - [ ] Automated test suite for domain logic, storage, search, localization, reminders, journals, exports, deletion, UI/navigation, and offline constraints.
 - [ ] Translation completeness and RTL/LTR validation.
 - [ ] Medical-reference integrity, missing-citation, and duplicate-content validation. (Executable checks now cover every readable article and all 120 foods with exact inventory citations, source hosts, review states, translation presence, duplicate IDs/names, and unsupported numeric claims; extend the contract to recipes, screenshots, and release documentation.)
-- [ ] Accessibility and low-end performance checks.
+- [ ] Accessibility and low-end performance checks. (Static semantics audit, full 29-test AVD suite, and real TalkBack 17 emulator keyboard/focus smoke pass; physical-device, human spoken-output/gesture, and measured performance checks remain.)
 - [x] Create/configure a compact API-compatible AVD and run the current Room/Compose instrumentation suite.
 - [ ] Capture at least 20 real application screenshots in `docs/screenshots/` using fictional data.
 - [x] Complete README files (English/French/Arabic), privacy, security, medical-source, contribution, change log, licensing, and third-party notices. (The screenshot sections truthfully remain placeholders until the separate real-screenshot task is complete.)
@@ -639,7 +653,7 @@ There are currently no known source-compilation, unit-test, lint, or debug-assem
 
 ## Exact next steps
 
-1. When the API 37.1 AVD is visible to the shell or Android Studio test runner, install the `sehti-m25-accessibility` APKs and run the full expected 29-test suite; then complete real TalkBack and keyboard/focus traversal across onboarding, dashboard, journals, reminders, trackers, library/food/meal screens, Settings deletion, and emergency actions. Fix only verified defects and do not mark accessibility complete until this runs.
+1. Complete the remaining accessibility acceptance on a physical Galaxy A03s-class device with a human listener: verify Arabic/Darija/French pronunciation, spoken chart/card descriptions, gesture order, keyboard activation, large text, contrast, notification privacy, Settings deletion, and emergency dial actions. The API 37.1 29-test suite and emulator TalkBack keyboard/focus smoke must not be repeated unless relevant code changes.
 2. Run compact/large-text/RTL and equivalent low-memory/performance validation focused on the longest content screens and Samsung Galaxy A03s constraints; record launch/scroll/memory evidence without claiming unperformed physical-device testing.
 3. Capture at least 20 real fictional-data application screenshots in `docs/screenshots/` across Arabic, Darija, French, RTL/LTR, light/dark, records, reminders, education, food, meal planning, privacy, and emergency states; ensure no private data or device identifiers are included.
 4. After screenshots are captured, replace the honest README screenshot placeholders with a curated, privacy-reviewed subset and extend the medical-reference integrity contract to screenshot/release documentation. The dependency/legal/security and trilingual documentation/CI implementation are otherwise complete; rerun their audits only after relevant changes or immediately before release.
@@ -690,3 +704,4 @@ Before ending a session:
 | 2026-12-10 | First accessibility semantics hardening | `669daed` | Implemented; 89-task gate passed, latest 29-test device/TalkBack validation pending due resumed ADB boundary |
 | 2026-12-10 | Dependency, security, privacy, and licensing foundation with packaged legal assets | `7f32990` | Completed; OSV returned zero known records across all audited graphs, 90-task gate passed, and APK legal/permission inspection passed |
 | 2026-12-10 | Trilingual README files, repository branding, and pinned least-privilege Android CI | `ea77113` | Implemented; local links/SVG/SDK package checks passed and checksum-verified actionlint reported zero findings; live CI awaits GitHub push |
+| 2026-12-10 | Full 29-test API 37.1 suite and real TalkBack 17 emulator keyboard/focus smoke | `ba5b4c1` | Passed; preferences and accessibility/notification state restored, physical/human validation still pending |

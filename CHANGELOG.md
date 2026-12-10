@@ -15,6 +15,7 @@ All notable changes to Sehti will be documented here. The format follows [Keep a
 - Eight qualitative Moroccan meal-planning modules, healthier recipe adaptations, shopping guidance, a seven-day example, and Ramadan precautions.
 - Room schema migrations through version 5, automated unit/lint/assembly gates, and compact-emulator instrumentation coverage.
 - Accessibility semantics for custom charts and interactive content cards.
+- A privacy-reviewed set of 24 real compact-emulator screenshots using explicitly fictional data across French, Arabic, and Moroccan Darija.
 - Privacy, security, contribution, commercial-license, and third-party dependency documentation.
 
 ### Security
@@ -24,7 +25,7 @@ All notable changes to Sehti will be documented here. The format follows [Keep a
 
 ### Known pre-release work
 
-- Complete real TalkBack, low-memory/performance, screenshot, release-signing, and final publication validation.
+- Complete physical-device/human accessibility and sustained-performance checks, production release signing, and final publication validation. Emulator TalkBack, compact-AVD startup/memory-pressure measurements, and the fictional-data screenshot set are complete.
 - Obtain independent clinical, translation, and legal review. No content is represented as clinically reviewed.
 
 ## [1.0.0] - Unreleased

@@ -566,21 +566,18 @@ private fun GoutFlareCard(
         shape = RoundedCornerShape(18.dp),
     ) {
         Column(Modifier.padding(16.dp)) {
+            Text(
+                text = entry.affectedJoint,
+                style = MaterialTheme.typography.titleLarge,
+                fontWeight = FontWeight.Bold,
+                color = MaterialTheme.colorScheme.primary,
+            )
             Row(
                 modifier = Modifier.fillMaxWidth(),
-                horizontalArrangement = Arrangement.SpaceBetween,
-                verticalAlignment = Alignment.CenterVertically,
+                horizontalArrangement = Arrangement.End,
             ) {
-                Text(
-                    text = entry.affectedJoint,
-                    style = MaterialTheme.typography.titleLarge,
-                    fontWeight = FontWeight.Bold,
-                    color = MaterialTheme.colorScheme.primary,
-                )
-                Row {
-                    TextButton(onClick = onEdit) { Text(strings.edit) }
-                    TextButton(onClick = onDelete) { Text(strings.delete) }
-                }
+                TextButton(onClick = onEdit) { Text(strings.edit) }
+                TextButton(onClick = onDelete) { Text(strings.delete) }
             }
             Text("${strings.painSeverity}: ${entry.painSeverity}")
             if (entry.hasSwelling) {
@@ -613,22 +610,19 @@ private fun UricAcidCard(
         shape = RoundedCornerShape(18.dp),
     ) {
         Column(Modifier.padding(16.dp)) {
+            Text(
+                text = "${UricAcidConverter.formatted(entry.valueMgDl, displayUnit)} " +
+                    displayUnit.symbol,
+                style = MaterialTheme.typography.headlineSmall,
+                fontWeight = FontWeight.Bold,
+                color = MaterialTheme.colorScheme.primary,
+            )
             Row(
                 modifier = Modifier.fillMaxWidth(),
-                horizontalArrangement = Arrangement.SpaceBetween,
-                verticalAlignment = Alignment.CenterVertically,
+                horizontalArrangement = Arrangement.End,
             ) {
-                Text(
-                    text = "${UricAcidConverter.formatted(entry.valueMgDl, displayUnit)} " +
-                        displayUnit.symbol,
-                    style = MaterialTheme.typography.headlineSmall,
-                    fontWeight = FontWeight.Bold,
-                    color = MaterialTheme.colorScheme.primary,
-                )
-                Row {
-                    TextButton(onClick = onEdit) { Text(strings.edit) }
-                    TextButton(onClick = onDelete) { Text(strings.delete) }
-                }
+                TextButton(onClick = onEdit) { Text(strings.edit) }
+                TextButton(onClick = onDelete) { Text(strings.delete) }
             }
             Text(
                 text = formatJournalTime(entry.measuredAt, language),

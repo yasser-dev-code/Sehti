@@ -35,7 +35,13 @@ L’application ne demande pas l’autorisation `INTERNET` et n’intègre ni pu
 
 ## Captures d’écran
 
-Le jeu requis de captures avec données fictives est encore en cours de réalisation et de contrôle de confidentialité. Aucun mockup ni donnée privée ne le remplace. Les vraies captures de l’application seront ajoutées dans `docs/screenshots/` avant la version 1.0.0.
+Vingt-quatre captures réelles sur émulateur compact ont été contrôlées du point de vue de la confidentialité. Tous les dossiers et rappels affichés sont explicitement fictifs ; aucun mockup ni donnée privée n’est utilisé. Consultez [le jeu complet et les notes de capture](docs/screenshots/README.md).
+
+| Accueil arabe | Accueil en darija | Journal de glycémie français |
+| --- | --- | --- |
+| ![Accueil clair en arabe RTL](docs/screenshots/25-home-ar-light.png) | ![Accueil sombre en darija marocaine RTL](docs/screenshots/27-home-darija-dark.png) | ![Journal de glycémie sombre avec objectif fictif](docs/screenshots/07-glucose-target-fr-dark.png) |
+| Historique de goutte | Bibliothèque santé hors ligne | Guide alimentaire marocain |
+| ![Historique de goutte sombre avec données fictives](docs/screenshots/10-gout-history-fr-dark.png) | ![Bibliothèque santé française reliée aux sources](docs/screenshots/17-education-library-fr-dark.png) | ![Guide français des aliments marocains](docs/screenshots/21-food-library-fr-dark.png) |
 
 ## Langues
 

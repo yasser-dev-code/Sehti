@@ -37,7 +37,13 @@ The application requests no `INTERNET` permission and includes no advertising, a
 
 ## Screenshots
 
-The required fictional-data screenshot set is still being captured and privacy-reviewed. No mockups or private user data are substituted here. Real application screenshots will be added under `docs/screenshots/` before the 1.0.0 release.
+Twenty-four real compact-emulator screenshots have been privacy-reviewed. All displayed records and reminders are explicitly fictional; no mockup or private user data is used. See the [complete screenshot evidence and capture notes](docs/screenshots/README.md).
+
+| Arabic dashboard | Darija dashboard | French glucose journal |
+| --- | --- | --- |
+| ![Arabic RTL light dashboard](docs/screenshots/25-home-ar-light.png) | ![Moroccan Darija RTL dark dashboard](docs/screenshots/27-home-darija-dark.png) | ![French dark glucose journal with fictional target](docs/screenshots/07-glucose-target-fr-dark.png) |
+| French gout history | Offline health library | Moroccan food guide |
+| ![French dark gout history with fictional data](docs/screenshots/10-gout-history-fr-dark.png) | ![French offline source-linked health library](docs/screenshots/17-education-library-fr-dark.png) | ![French Moroccan food guide](docs/screenshots/21-food-library-fr-dark.png) |
 
 ## Languages
 
